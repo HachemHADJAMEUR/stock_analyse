@@ -1,0 +1,117 @@
+{
+  "snapshotDate": "2026-07-17",
+  "note": "Données collectées le 17/07/2026 (sources : Boursorama, stockanalysis.com, Zonebourse, communiqués sociétés, MacroTrends). Prix en devise locale.",
+  "companies": [
+    {
+      "name": "EssilorLuxottica", "ticker": "EL.PA", "currency": "EUR",
+      "price": 166.70, "priceDate": "2026-07-17", "baselinePrice": 171.10, "baselineDate": "2026-05-14",
+      "marketCap": "77,4 Md EUR", "per2026e": 23.84, "yield2026e": 0.0239, "dividend": 4.00,
+      "sector": "Santé", "zone": "France", "pea": true, "sharia": "ok (dette/capi ~15%)",
+      "scores": { "business": 9, "moat": 9, "resilience": 8, "croissance": 7, "rentabilite": 7, "valorisation": 6, "risque": 7, "global": 7.6 },
+      "nextEvent": "2026-07-28 Résultats S1",
+      "history": { "ca_MdEUR": { "2021": 21.5, "2022": 24.5, "2023": 25.4, "2024": 26.5, "2025": 28.5 }, "resultatNet_MdEUR": { "2022": 2.15, "2023": 2.29, "2024": 2.36, "2025": 2.31 } },
+      "checkNotes": "Plus bas de 2 ans. Goldman: achat->neutre (obj 230->200). Jefferies obj 300->250, croissance orga T2 attendue ~10%. Meta Glasses 299$."
+    },
+    {
+      "name": "Vusion", "ticker": "VU.PA", "currency": "EUR",
+      "price": 115.90, "priceDate": "2026-07-17", "baselinePrice": 115.90, "baselineDate": "2026-07-17",
+      "marketCap": "1 956 M EUR", "per2026e": 15.06, "yield2026e": 0.0074, "dividend": 0.90,
+      "sector": "Tech retail / IoT", "zone": "France", "pea": true, "sharia": "ok (trésorerie nette +439 M EUR)",
+      "scores": { "business": 7, "moat": 6, "resilience": 5, "croissance": 9, "rentabilite": 6, "valorisation": 8, "risque": 5, "global": 6.6 },
+      "nextEvent": "2026-07-30 Résultats S1",
+      "history": { "caAjuste_MEUR": { "2021": 423, "2022": 621, "2023": 805, "2024": 1010, "2025": 1527 }, "rnAjuste_MEUR": { "2021": 2, "2022": 18.7, "2023": 34.6, "2024": 53.4, "2025": 98.7 }, "ebitdaAjuste_MEUR": { "2023": 102, "2024": 160, "2025": 277 } },
+      "checkNotes": "52sem: 114,30-147. Bookings 2025: 1,7 Md (+5%). VAS 211 M (x2), récurrents 83 M (+45%). Guidance 2026: CA +15-20%, VAS ~+40%."
+    },
+    {
+      "name": "Air Liquide", "ticker": "AI.PA", "currency": "EUR",
+      "price": 176.46, "priceDate": "2026-07-17", "baselinePrice": 176.46, "baselineDate": "2026-07-17",
+      "marketCap": "112,6 Md EUR", "per2026e": 27.92, "yield2026e": 0.0199, "dividend": 3.70,
+      "sector": "Industrie", "zone": "France", "pea": true, "sharia": "ok (dette/capi ~10%)",
+      "scores": { "business": 8, "moat": 9, "resilience": 9, "croissance": 6, "rentabilite": 7, "valorisation": 5, "risque": 8, "global": 7.4 },
+      "nextEvent": "2026-07-28 Résultats S1",
+      "checkNotes": "+9,3% YTD, proche des plus hauts."
+    },
+    {
+      "name": "Schneider Electric", "ticker": "SU.PA", "currency": "EUR",
+      "price": 264.35, "priceDate": "2026-07-16", "baselinePrice": 264.35, "baselineDate": "2026-07-17",
+      "marketCap": "~155 Md EUR", "per2026e": "~28", "yield2026e": 0.015, "dividend": 4.20,
+      "sector": "Industrie", "zone": "France", "pea": true, "sharia": "ok (dette/capi ~7%)",
+      "scores": { "business": 8, "moat": 8, "resilience": 7, "croissance": 8, "rentabilite": 8, "valorisation": 5, "risque": 7, "global": 7.3 },
+      "nextEvent": "2026-07-30 Résultats S1",
+      "checkNotes": "T1 2026: +11% organique, record data centers. Objectif analystes moyen 308,79. Consensus 22 achat / 1 vente."
+    },
+    {
+      "name": "ASML", "ticker": "ASML.AS", "currency": "EUR",
+      "price": 1537.00, "priceDate": "2026-07-17", "baselinePrice": 1537.00, "baselineDate": "2026-07-17",
+      "marketCap": "596,6 Md EUR", "per2026e": 48.61, "yield2026e": 0.0055,
+      "sector": "Semi-conducteurs", "zone": "Europe hors France (NL)", "pea": true, "sharia": "ok (trésorerie nette +)",
+      "scores": { "business": 9, "moat": 10, "resilience": 6, "croissance": 9, "rentabilite": 9, "valorisation": 4, "risque": 6, "global": 7.6 },
+      "nextEvent": "mi-octobre 2026 Résultats T3",
+      "checkNotes": "T2 record (15/07): CA 9,33 Md (vs 7,69), RN 2,92 Md, BPA 7,59, MB 54%. Guidance 2026 relevée: CA 43-45 Md, MB 54-56%. ~31x bénéfices 2027e."
+    },
+    {
+      "name": "Microsoft", "ticker": "MSFT", "currency": "USD",
+      "price": 401.10, "priceDate": "2026-07-16", "baselinePrice": 401.10, "baselineDate": "2026-07-17",
+      "marketCap": "~2 980 Md USD", "perTtm": 23.6, "perForward": 21.7, "yield": 0.008,
+      "sector": "Software / Cloud", "zone": "USA", "pea": false, "sharia": "ok (dette/capi ~2%)",
+      "scores": { "business": 10, "moat": 10, "resilience": 9, "croissance": 8, "rentabilite": 9, "valorisation": 7, "risque": 8, "global": 8.7 },
+      "nextEvent": "2026-07-29 FY26 Q4",
+      "checkNotes": "-29% vs plus haut historique. PER < Nasdaq-100 (34,5x). Doute marché sur ROI capex IA."
+    },
+    {
+      "name": "Johnson & Johnson", "ticker": "JNJ", "currency": "USD",
+      "price": 253.85, "priceDate": "2026-07-15", "baselinePrice": 253.85, "baselineDate": "2026-07-17",
+      "marketCap": "~610 Md USD", "perTtm": 27.6, "yield": 0.021, "dividendAnnual": 5.36,
+      "sector": "Santé", "zone": "USA", "pea": false, "sharia": "ok (dette/capi ~6%)",
+      "scores": { "business": 8, "moat": 8, "resilience": 9, "croissance": 6, "rentabilite": 8, "valorisation": 6, "risque": 8, "global": 7.6 },
+      "nextEvent": "mi-octobre 2026 Résultats Q3",
+      "checkNotes": "Record 269$. Q2 publié mi-07: BPA 2,90 > 2,84 attendu, CA 25,31 Md > 25,06. Guidance relevée. 64e année de hausse du dividende (1,34/trim)."
+    },
+    {
+      "name": "Novo Nordisk", "ticker": "NOVO-B.CO", "currency": "DKK",
+      "price": 335.80, "priceDate": "2026-07-17", "baselinePrice": 335.80, "baselineDate": "2026-07-17",
+      "marketCap": "~1 480 Md DKK (~200 Md EUR)", "perTtm": 12.0, "yield": 0.0366, "dividendAnnual": 11.70,
+      "sector": "Santé", "zone": "Europe hors France (DK)", "pea": "en principe (UE) - à confirmer courtier", "sharia": "ok (dette faible)",
+      "scores": { "business": 8, "moat": 8, "resilience": 7, "croissance": 7, "rentabilite": 9, "valorisation": 9, "risque": 6, "global": 7.7 },
+      "nextEvent": "2026-08-05 Résultats T2 (+ acompte dividende 14/08)",
+      "checkNotes": "52sem: 224,25-464,60. PER ~12 vs secteur ~22. T1 > attentes. Wegovy oral approuvé en Europe."
+    },
+    {
+      "name": "Vinci", "ticker": "DG.PA", "currency": "EUR",
+      "price": 139.60, "priceDate": "2026-07-17", "baselinePrice": 139.60, "baselineDate": "2026-07-17",
+      "marketCap": "~81 Md EUR", "per2026e": "<13", "yield2026e": 0.0445,
+      "sector": "Infrastructures / Énergie", "zone": "France", "pea": true,
+      "sharia": "LIMITE - dette nette ~25-27% capi + duty-free aéroports. Valider via screener (Zoya/Musaffa).",
+      "scores": { "business": 8, "moat": 8, "resilience": 8, "croissance": 6, "rentabilite": 7, "valorisation": 8, "risque": 7, "global": 7.4 },
+      "nextEvent": "fin juillet 2026 Résultats S1 (~31/07)",
+      "checkNotes": "Objectif FCF ~6 Md 2026. Dividende semestriel. PER historiquement bas (habituel 14-16x)."
+    },
+    {
+      "name": "Nvidia", "ticker": "NVDA", "currency": "USD",
+      "price": 202.81, "priceDate": "2026-07-17", "baselinePrice": 202.81, "baselineDate": "2026-07-17",
+      "marketCap": "~5 000 Md USD", "perTtm": 31.6, "perForward": 24.0, "yield": 0.0004,
+      "sector": "Semi-conducteurs", "zone": "USA", "pea": false, "sharia": "ok (dette minime)",
+      "scores": { "business": 9, "moat": 9, "resilience": 5, "croissance": 10, "rentabilite": 10, "valorisation": 6, "risque": 5, "global": 7.7 },
+      "nextEvent": "2026-08-26 Q2 FY27",
+      "checkNotes": "PER -28% sous sa moyenne 12 mois (44x). Marges nettes > 50%."
+    },
+    {
+      "name": "Constellation Energy", "ticker": "CEG", "currency": "USD",
+      "price": 252.39, "priceDate": "2026-07-17", "baselinePrice": 252.39, "baselineDate": "2026-07-17",
+      "marketCap": "~90 Md USD", "perTtm": 21.56, "perForward": 21.74, "yield": 0.0068, "dividendAnnual": 1.71,
+      "sector": "Infrastructures / Énergie", "zone": "USA", "pea": false, "sharia": "ok (dette/capi ~10%)",
+      "scores": { "business": 8, "moat": 8, "resilience": 7, "croissance": 7, "rentabilite": 7, "valorisation": 7, "risque": 6, "global": 7.1 },
+      "nextEvent": "2026-08-06 Résultats Q2",
+      "checkNotes": "-12% vs plus haut mai (287,75). Objectif analystes moyen 357,81 (+42%), 23 analystes, consensus achat. T1: BPA aj. 2,74 vs 2,14 (+28%). ~31 700 MW. PPA data centers (Microsoft/Three Mile Island)."
+    },
+    {
+      "name": "Soitec", "ticker": "SOI.PA", "currency": "EUR",
+      "price": 87.34, "priceDate": "2026-07-17", "baselinePrice": 87.34, "baselineDate": "2026-07-17",
+      "marketCap": "3 124 M EUR", "perTtm": "n.s. (perte)", "yield": 0,
+      "sector": "Semi-conducteurs", "zone": "France", "pea": true, "sharia": "ok (dette modérée)",
+      "scores": { "business": 5, "moat": 7, "resilience": 3, "croissance": 6, "rentabilite": 3, "valorisation": 4, "risque": 3, "global": 4.4 },
+      "nextEvent": "fin juillet 2026 CA T1 2026-27",
+      "checkNotes": "+130,7% YTD (spéculatif). FY25-26 (clos 31/03/26): CA 592 M (-34%), perte nette -220 M, FCF +63 M. Photonics-SOI > 100 M USD. FD-SOI+Photonics +25% combinés."
+    }
+  ]
+}
