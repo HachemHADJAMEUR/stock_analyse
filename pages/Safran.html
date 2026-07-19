@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safran — fiche détaillée</title>
+<style>
+  :root {
+    --page:#f9f9f7; --surface:#fcfcfb; --ink:#0b0b0b; --ink-2:#52514e; --muted:#898781;
+    --grid:#e1e0d9; --border:rgba(11,11,11,.10);
+    --accent:#2a78d6; --accent-wash:rgba(42,120,214,.10);
+    --good-rgb:12,163,12; --crit-rgb:208,59,59; --good:#0ca30c; --good-text:#006300;
+    --warning:#fab219; --serious:#ec835a; --critical:#d03b3b;
+    --chip-good-bg:rgba(12,163,12,.12); --chip-warn-bg:rgba(250,178,25,.16);
+    --chip-serious-bg:rgba(236,131,90,.16); --chip-crit-bg:rgba(208,59,59,.12);
+  }
+  @media (prefers-color-scheme: dark) { :root {
+    --page:#0d0d0d; --surface:#1a1a19; --ink:#fff; --ink-2:#c3c2b7; --muted:#898781;
+    --grid:#2c2c2a; --border:rgba(255,255,255,.10);
+    --accent:#3987e5; --accent-wash:rgba(57,135,229,.14);
+    --good-text:#0ca30c; --chip-good-bg:rgba(12,163,12,.18); --chip-crit-bg:rgba(208,59,59,.20);
+  } }
+  :root[data-theme="dark"] {
+    --page:#0d0d0d; --surface:#1a1a19; --ink:#fff; --ink-2:#c3c2b7; --muted:#898781;
+    --grid:#2c2c2a; --border:rgba(255,255,255,.10);
+    --accent:#3987e5; --accent-wash:rgba(57,135,229,.14);
+    --good-text:#0ca30c; --chip-good-bg:rgba(12,163,12,.18); --chip-crit-bg:rgba(208,59,59,.20);
+  }
+  :root[data-theme="light"] {
+    --page:#f9f9f7; --surface:#fcfcfb; --ink:#0b0b0b; --ink-2:#52514e; --muted:#898781;
+    --grid:#e1e0d9; --border:rgba(11,11,11,.10);
+    --accent:#2a78d6; --accent-wash:rgba(42,120,214,.10); --good-text:#006300;
+    --chip-good-bg:rgba(12,163,12,.12); --chip-crit-bg:rgba(208,59,59,.12);
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--page); color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:900px; margin:0 auto; padding:32px 20px 64px; }
+  .topnav { display:flex; justify-content:space-between; gap:10px; font-size:13px; margin-bottom:18px; flex-wrap:wrap; }
+  .topnav a { color:var(--accent); text-decoration:none; }
+  .topnav a:hover { text-decoration:underline; }
+  .eyebrow { font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); font-weight:600; margin:0 0 6px; }
+  h1 { font-size:clamp(26px,4.5vw,36px); line-height:1.15; margin:0 0 4px; letter-spacing:-.01em; }
+  .sub { color:var(--ink-2); margin:0 0 4px; font-size:14px; }
+  .profile { display:inline-block; font-size:12.5px; font-weight:600; background:var(--accent-wash); border-radius:999px; padding:3px 12px; margin:8px 0 4px; }
+  .price-row { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin:10px 0 2px; }
+  .price { font-size:34px; font-weight:600; line-height:1; }
+  .delta { font-size:14px; font-weight:600; color:var(--ink-2); }
+  .asof { font-size:12.5px; color:var(--muted); margin-bottom:8px; }
+  .chip { display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600; border-radius:999px; padding:3px 12px; white-space:nowrap; }
+  .chip::before { content:""; width:7px; height:7px; border-radius:50%; }
+  .chip.good { background:var(--chip-good-bg); } .chip.good::before { background:var(--good); }
+  .chip.warn { background:var(--chip-warn-bg); } .chip.warn::before { background:var(--warning); }
+  .chip.serious { background:var(--chip-serious-bg); } .chip.serious::before { background:var(--serious); }
+  .chip.crit { background:var(--chip-crit-bg); } .chip.crit::before { background:var(--critical); }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; margin:16px 0; }
+  .stat { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:10px 12px; }
+  .stat .l { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
+  .stat .v { font-size:16px; font-weight:600; font-variant-numeric:tabular-nums; }
+  .scorebar { display:flex; gap:4px; flex-wrap:wrap; margin:14px 0 4px; }
+  .scorebar .cell { display:flex; flex-direction:column; align-items:center; justify-content:center;
+    min-width:74px; border-radius:8px; padding:7px 6px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .scorebar .cell small { font-weight:600; font-size:10px; opacity:.85; letter-spacing:.03em; text-transform:uppercase; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:18px 22px; margin-top:18px; }
+  .card.sharia { border-left:4px solid var(--accent); }
+  .fiche h2 { font-size:14px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); font-weight:600; margin:28px 0 10px; padding-bottom:8px; border-bottom:1px solid var(--grid); }
+  .fiche h3 { font-size:16px; margin:20px 0 8px; }
+  .fiche blockquote { margin:10px 0; padding:10px 14px; border-left:3px solid var(--accent); background:var(--accent-wash); border-radius:0 8px 8px 0; font-size:14px; }
+  .fiche hr { border:none; border-top:1px solid var(--grid); margin:22px 0; }
+  .fiche ul, .fiche ol { padding-left:22px; font-size:14.5px; }
+  .fiche li { margin:4px 0; }
+  .fiche p { font-size:14.5px; }
+  .fiche p.muted { color:var(--muted); font-size:12.5px; }
+  .tblwrap { overflow-x:auto; margin:10px 0; }
+  table { border-collapse:collapse; width:100%; font-size:13.5px; }
+  th { text-align:left; font-size:11.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:600; padding:7px 12px 7px 0; border-bottom:1px solid var(--grid); white-space:nowrap; }
+  td { padding:8px 12px 8px 0; border-bottom:1px solid var(--grid); vertical-align:top; }
+  tr:last-child td { border-bottom:none; }
+  .next { margin-top:14px; padding:12px 14px; border-radius:8px; background:var(--accent-wash); font-size:14px; }
+  footer { margin-top:36px; font-size:12px; color:var(--muted); }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav">
+    <span><a href="index.html">📊 Index</a> · <a href="../Recap_dashboard.html">Vue d'ensemble</a></span>
+    <span><a href="SAP.html">← SAP</a> · <a href="Broadcom.html">Broadcom →</a></span>
+  </nav>
+  <header>
+    <p class="eyebrow">Industrie · 🇫🇷 France</p>
+    <h1>🇫🇷 Safran <span style="font-size:16px;color:var(--ink-2);font-weight:600">· 7,6/10</span></h1>
+    <p class="sub">SAF.PA · CAC 40 · PEA ✅</p>
+    <span class="profile">✈️ Duopole moteurs civils (CFM)</span>
+    <div class="price-row">
+      <span class="price">329,50 €</span>
+      <span class="delta">T1 : LEAP +63 %</span>
+      <span class="chip serious">⚠️ ☪️ Trancher la question défense d'abord</span>
+    </div>
+    <div class="asof">17/07/2026 · guidance 2026 : CA +12-15 %, ROC 6,1-6,2 Md€, FCF 4,4-4,6 Md€</div>
+  </header>
+
+  <div class="stats"><div class="stat"><div class="l">Capitalisation</div><div class="v">≈ 136,8 Md€</div></div><div class="stat"><div class="l">PER</div><div class="v">19,1×</div></div><div class="stat"><div class="l">Rendement</div><div class="v">≈ 1,0 %</div></div><div class="stat"><div class="l">☪️ Défense</div><div class="v">≈ 15-20 % CA ⚠️</div></div></div>
+
+  <div class="scorebar"><div class="cell" style="background:rgba(var(--good-rgb),0.76);color:#ffffff"><small>Business</small>9</div><div class="cell" style="background:rgba(var(--good-rgb),0.76);color:#ffffff"><small>Moat</small>9</div><div class="cell" style="background:rgba(var(--good-rgb),0.41);color:var(--ink)"><small>Résilience</small>7</div><div class="cell" style="background:rgba(var(--good-rgb),0.59);color:#ffffff"><small>Croissance</small>8</div><div class="cell" style="background:rgba(var(--good-rgb),0.59);color:#ffffff"><small>Rentabilité</small>8</div><div class="cell" style="background:var(--grid);color:var(--ink)"><small>Valorisation</small>5</div><div class="cell" style="background:rgba(var(--good-rgb),0.41);color:var(--ink)"><small>Risque</small>7</div><div class="cell" style="background:rgba(var(--good-rgb),0.51);color:#ffffff"><small>Global</small>7,6</div></div>
+  <p class="asof">Scorecard /10 — 🟢 &gt; 5 &gt; 🔴 · Risque : 10 = peu risqué · Global = moyenne des 7 critères</p>
+
+  <div class="card">
+    <div class="tblwrap"><table><tbody><tr><td style="color:var(--muted);white-space:nowrap;font-size:12.5px">Croissance</td><td>Modèle lame de rasoir : 30-40 ans de maintenance par moteur vendu</td></tr><tr><td style="color:var(--muted);white-space:nowrap;font-size:12.5px">Point fort</td><td>Duopole CFM (avec GE) sur le moyen-courrier, 19× seulement pour +12-15 % guidés</td></tr><tr><td style="color:var(--muted);white-space:nowrap;font-size:12.5px">Point faible</td><td>☪️ Part défense (moteurs militaires, missiles) — à trancher AVANT toute position</td></tr></tbody></table></div>
+    <div class="next">📅 <strong>28/07 — Résultats S1</strong> : livraisons LEAP, MRO civil, marge ROC, FCF</div>
+  </div>
+
+  <div class="card sharia">☪️ <strong>Charia :</strong> ratios ok (dette quasi nulle) MAIS part défense ~15-20% du CA (moteurs militaires, missiles) - À TRANCHER avant toute position</div>
+  <div class="card">📝 <strong>Notes du dernier snapshot (2026-07-18) :</strong> T1: CA 8,6 Md, livraisons LEAP +63%. Guidance 2026: CA +12-15%, ROC 6,1-6,2 Md, FCF 4,4-4,6 Md. Duopole CFM (50/50 GE) sur le moyen-courrier. Propulsion 50,4% du CA, équipements/défense 38,5%.</div>
+
+  <div class="fiche">
+    <h2 style="margin-top:36px">📄 Fiche complète (fiches/Safran_analyse.md)</h2>
+    <blockquote><strong>Analyse initiale : 18/07/2026</strong> · Source : recherche web · Vue d'ensemble : <code>../RECAP.md</code><br>Thèse : <strong>le duopole des moteurs d'avions moyen-courriers (CFM avec GE) — rente de maintenance de 30 ans, momentum LEAP exceptionnel</strong><br>⚠️ <strong>Note charia : ratios financiers ✅, mais part défense (~15-20 % du CA : moteurs militaires, missiles) — à trancher selon ta lecture du filtre</strong></blockquote>
+<hr>
+<h3>1. Identité</h3>
+<div class="tblwrap"><table><thead><tr><th>Élément</th><th>Valeur</th><th>Interprétation</th></tr></thead><tbody><tr><td>Société</td><td>Safran</td><td>Motoriste et équipementier aéronautique n°1 français</td></tr><tr><td>Ticker / ISIN</td><td>SAF.PA · FR0000073272</td><td>Euronext Paris, CAC 40</td></tr><tr><td>Secteur</td><td>Aéronautique (Industrie)</td><td>Propulsion 50,4 % du CA, équipements/défense/aérosystèmes 38,5 %</td></tr><tr><td>Éligibilité</td><td><strong>PEA ✅</strong></td><td></td></tr><tr><td>Prix (17/07/2026)</td><td><strong>329,50 €</strong></td><td></td></tr><tr><td>Capitalisation</td><td>≈ 136,8 Md€</td><td>4ᵉ capitalisation française</td></tr><tr><td>PER TTM</td><td>≈ 19,1× (secteur ~23×)</td><td>Étonnamment raisonnable vu le momentum</td></tr><tr><td>Rendement</td><td>≈ 1,0 %</td><td>Dividende 3,35 €</td></tr><tr><td>☪️ Charia</td><td><strong>✅ ratios / ⚠️ défense</strong></td><td>Bilan quasi sans dette nette ; part défense à évaluer (voir note)</td></tr></tbody></table></div>
+<h3>2. Business &amp; moat</h3>
+<ul><li><strong>Métier</strong> : moteurs civils <strong>CFM (50/50 avec GE)</strong> — LEAP équipe tous les 737 MAX et ~60 % des A320neo ; hélicoptères (n°1 mondial), équipements (trains, freins, nacelles), défense (M88 du Rafale, missiles), intérieurs de cabine.</li><li><strong>Le modèle « lame de rasoir »</strong> : un moteur vendu ≈ à perte, puis <strong>30-40 ans de pièces et maintenance à très fortes marges</strong>. La flotte LEAP en service explose → la rente MRO commence à peine à monter en puissance.</li><li><strong>T1 2026 exceptionnel</strong> : CA 8,6 Md€, livraisons LEAP <strong>+63 %</strong> ; guidance 2026 : CA <strong>+12-15 %</strong>, ROC 6,1-6,2 Md€, FCF 4,4-4,6 Md€.</li><li><strong>Moat</strong> : duopole mondial de fait sur le moyen-courrier (CFM vs Pratt GTF — dont les déboires techniques ont renforcé CFM), certification = barrière quasi infranchissable, base installée captive.</li></ul>
+<h3>3. Scorecard (/10)</h3>
+<div class="tblwrap"><table><thead><tr><th>Business</th><th>Moat</th><th>Résilience</th><th>Croissance</th><th>Rentabilité</th><th>Valorisation</th><th>Risque global</th></tr></thead><tbody><tr><td>9</td><td>9</td><td>7</td><td>8</td><td>8</td><td>5</td><td>7</td></tr></tbody></table></div>
+<p><em>La qualité industrielle française ultime avec Air Liquide — plus cyclique (trafic aérien) mais bien plus de croissance. À 19× avec +12-15 % de CA guidé, la valorisation est la moins tendue des lignes « qualité ».</em></p>
+<h3>4. Risques</h3>
+<div class="tblwrap"><table><thead><tr><th>Risque</th><th>Gravité</th><th>Note</th></tr></thead><tbody><tr><td><strong>☪️ Part défense</strong></td><td><strong>À trancher</strong></td><td>Moteurs militaires, missiles ≈ 15-20 % du CA — certains screeners l'acceptent (&lt; 33 % d'activité illicite ? non : la défense n'est pas « illicite » en soi pour la plupart des standards, mais sensibilité personnelle)</td></tr><tr><td>Cadences Boeing/Airbus</td><td>Moyenne</td><td>Les livraisons LEAP dépendent des chaînes des avionneurs</td></tr><tr><td>Trafic aérien mondial</td><td>Moyenne</td><td>La rente MRO suppose des avions qui volent</td></tr><tr><td>Chaîne d'approvisionnement</td><td>Moyenne</td><td>Titane, forge — tensions récurrentes</td></tr><tr><td>GE (partenaire 50/50)</td><td>Faible</td><td>Renouvellement de l'accord CFM sécurisé jusqu'en 2050</td></tr></tbody></table></div>
+<h3>5. Plan d'action</h3>
+<ul><li><strong>Prérequis</strong> : <strong>valider la position charia sur la défense</strong> (screener Zoya/Musaffa ou ton propre critère) avant toute position — c'est le seul bloqueur potentiel.</li><li><strong>Profil</strong> si validé : cœur de portefeuille industriel, accumulation sur repli (300 € = zone d'intérêt).</li><li><strong>À vérifier à chaque publication</strong> : livraisons LEAP, croissance des services civils (MRO), marge ROC, FCF, guidance.</li><li><strong>Signaux de vente</strong> : problème technique majeur sur le LEAP, effondrement du trafic aérien, cadences avionneurs durablement réduites.</li></ul>
+<hr>
+<h3>6. 📋 Tableau de suivi (check-ins)</h3>
+<blockquote>Référence : analyse du 18/07/2026 à 329,50 €.</blockquote>
+<div class="tblwrap"><table><thead><tr><th>Date</th><th>Cours</th><th>Δ vs analyse</th><th>Événement / publication</th><th>Ce qui a changé</th><th>Impact thèse</th><th>Action</th></tr></thead><tbody><tr><td>18/07/2026</td><td>329,50 €</td><td>—</td><td><strong>Analyse initiale</strong> (baseline)</td><td>—</td><td>Thèse posée : duopole moteurs, rente MRO montante</td><td>⚠️ Valider la question défense d'abord</td></tr><tr><td>_à remplir_</td><td></td><td></td><td>S1 2026 (28/07/2026)</td><td></td><td></td><td></td></tr></tbody></table></div>
+<h3>7. 📅 Agenda</h3>
+<ul><li><strong>28/07/2026 — Résultats S1 2026</strong> : livraisons LEAP, services civils, marge ROC, FCF, guidance +12-15 %</li></ul>
+<hr>
+<p><em>Analyse du 18/07/2026 : sources safran-group.com (T1 2026, calendrier), Boursorama, Zonebourse, rendementbourse. Ne constitue pas un conseil en investissement.</em></p>
+  </div>
+
+  <footer>
+    Généré le 19/07/2026 par <code>tools/generate_pages.js</code> à partir de
+    <code>fiches/Safran_analyse.md</code>, <code>Recap_dashboard.html</code> et <code>data/</code> ·
+    Régénérer après chaque check · Ne constitue pas un conseil en investissement.
+  </footer>
+</div>
+</body>
+</html>

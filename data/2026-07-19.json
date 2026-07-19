@@ -1,0 +1,85 @@
+{
+  "snapshotDate": "2026-07-19",
+  "note": "Ajout de 7 lignes le 19/07 : 4 sociétés « pioches et pelles » IA (TSMC, Micron, Qualcomm, Broadcom — thèse validée après analyse ASML/TSMC Q2), puis ETF HSBC MSCI World Islamic (composition officielle du 15/07 fournie par l'utilisateur), SK Hynix et Western Digital (sous-bloc Mémoire/Stockage créé). Sources : Yahoo Finance, stockanalysis.com, MacroTrends, CNBC, justETF, fichier holdings HSBC, communiqués sociétés. Prix = dernière clôture disponible (15-18/07).",
+  "companies": [
+    {
+      "name": "TSMC", "ticker": "TSM (ADR)", "currency": "USD",
+      "price": 398.37, "priceDate": "2026-07-18", "baselinePrice": 398.37, "baselineDate": "2026-07-19",
+      "marketCap": "~2 066 Md USD", "perTtm": 33, "perForward": 20, "yield": 0.007, "dividend": 2.76,
+      "sector": "Semi-conducteurs", "zone": "Asie (Taïwan)", "pea": false,
+      "sharia": "ok (dette totale 34 Md$ ~1,6% capi, trésorerie nette massive)",
+      "scores": { "business": 9, "moat": 10, "resilience": 6, "croissance": 9, "rentabilite": 10, "valorisation": 6, "risque": 5, "global": 7.9 },
+      "nextEvent": "2026-10-15 Résultats Q3",
+      "checkNotes": "Q2 publié 16/07: CA 40,2 Md$ (+36%), RN +77% (record, 9e trim consécutif 2 chiffres), MB 67,7% > guidance. HPC/IA = 66% du CA (+20% séq). Guidance IA relevée > +40% 2026. Capex 52-56 Md$ + 100 Md$ Arizona. CoWoS complet jusqu'à fin 2026. Record 419$ le 15/07. Risque clé: Taïwan."
+    },
+    {
+      "name": "Micron", "ticker": "MU", "currency": "USD",
+      "price": 853.20, "priceDate": "2026-07-16", "baselinePrice": 853.20, "baselineDate": "2026-07-19",
+      "marketCap": "~1 010 Md USD", "perTtm": 19.32, "perForward": 5.45, "yield": 0,
+      "sector": "Semi-conducteurs", "zone": "USA", "pea": false,
+      "sharia": "ok (dette 5,7 Md$, trésorerie nette +24,4 Md$)",
+      "scores": { "business": 7, "moat": 7, "resilience": 4, "croissance": 10, "rentabilite": 9, "valorisation": 5, "risque": 4, "global": 6.6 },
+      "nextEvent": "2026-09-29 Résultats Q4 FY26",
+      "checkNotes": "T3 FY26 (24/06): CA 41,46 Md$ (x4 sur un an !), MB > 81% (record historique de la mémoire), BPA 25,11$ vs 20,49 att. HBM4 > 1 Md$/trim, HBM épuisée jusqu'à fin 2026. 16 Strategic Capacity Agreements > 100 Md$. Titre x8-10 depuis 2024. Fwd PER 5,45 = le marché n'extrapole pas le pic. ⚠️ Pic de cycle assumé - taille réduite."
+    },
+    {
+      "name": "Qualcomm", "ticker": "QCOM", "currency": "USD",
+      "price": 172.01, "priceDate": "2026-07-18", "baselinePrice": 172.01, "baselineDate": "2026-07-19",
+      "marketCap": "~181 Md USD", "perTtm": 18.56, "yield": 0.021, "dividendAnnual": 3.68,
+      "sector": "Semi-conducteurs", "zone": "USA", "pea": false,
+      "sharia": "ok (dette 14,8 Md$ ~8% capi)",
+      "scores": { "business": 8, "moat": 8, "resilience": 6, "croissance": 6, "rentabilite": 8, "valorisation": 8, "risque": 6, "global": 7.1 },
+      "nextEvent": "2026-07-29 Résultats Q3 FY26",
+      "checkNotes": "La branche « IA locale » de la thèse: Snapdragon X2 Elite 85 TOPS on-device, NPU jusque dans les montres, IoT élargi (CES 2026), auto Digital Chassis + agentic AI. 23 ans de dividende en hausse. Risques: perte progressive d'Apple (modems), smartphone mature. Check dès le 29/07."
+    },
+    {
+      "name": "Broadcom", "ticker": "AVGO", "currency": "USD",
+      "price": 370.16, "priceDate": "2026-07-18", "baselinePrice": 370.16, "baselineDate": "2026-07-19",
+      "marketCap": "~1 764 Md USD", "perTtm": 61.77, "perForward": 23.63, "yield": 0.007, "dividendAnnual": 2.60,
+      "sector": "Semi-conducteurs", "zone": "USA", "pea": false,
+      "sharia": "ok (dette ~65 Md$ ~4% capi, en décrue post-VMware)",
+      "scores": { "business": 9, "moat": 9, "resilience": 7, "croissance": 10, "rentabilite": 8, "valorisation": 4, "risque": 6, "global": 7.6 },
+      "nextEvent": "~2026-09-02 Résultats Q3 FY26",
+      "checkNotes": "Semi IA: 10,8 Md$ au Q2 FY26 (+143%), guidance Q3 16 Md$ (+200%). CEO Hock Tan: > 100 Md$ de revenus IA en 2027 « très facilement ». Accord Apple renouvelé jusqu'en 2031 (> 30 Md$). ASIC customs hyperscalers (TPU...) + switching + VMware. Le pari IA agnostique du bloc."
+    },
+    {
+      "name": "Vinci (correction + validation charia)", "ticker": "DG.PA", "currency": "EUR",
+      "price": 117.95, "priceDate": "2026-07-17", "baselinePrice": 117.95, "baselineDate": "2026-07-19",
+      "note": "CORRECTION : la baseline du 17/07 (139,60 EUR, snapshot 2026-07-17) provenait d'une source erronée — cours réel ~118-119 EUR (confirmé par le portefeuille utilisateur et Zonebourse). Nouvelle baseline 117,95. À ce prix : PER ~10-11x, rendement > 5% : top rendement de la liste.",
+      "sharia": "VALIDÉE au screener par l'utilisateur le 19/07/2026 (statut ⚠️ limite levé)",
+      "scores": { "business": 8, "moat": 8, "resilience": 8, "croissance": 6, "rentabilite": 7, "valorisation": 8, "risque": 7, "global": 7.4 },
+      "nextEvent": "fin juillet 2026 Résultats S1 (~31/07)"
+    },
+    {
+      "name": "ETF HSBC World Islamic", "ticker": "IE000X9FTI22", "currency": "USD",
+      "price": "NAV (Acc)", "priceDate": "2026-07-15", "baselineDate": "2026-07-19",
+      "fundSize": "124 590 010 USD (15/07/2026)", "ter": 0.003, "replication": "physique complète", "distribution": "capitalisant",
+      "sector": "ETF / Diversifié", "zone": "Monde", "pea": false,
+      "sharia": "ok par construction (MSCI Islamic Universal Screened Select + purification). NB: MSCI plus strict que notre screen — exclut Nvidia, Broadcom, Lilly, Chevron, Apple, Alphabet, Amazon, Meta ; TSMC/SK Hynix/Samsung exclus car marchés émergents MSCI.",
+      "scores": { "business": 8, "moat": 7, "resilience": 8, "croissance": 7, "rentabilite": 6, "valorisation": 6, "risque": 8, "global": 7.1 },
+      "nextEvent": "Rebalancements MSCI trimestriels (~août, ~novembre)",
+      "holdings": { "count": 382, "top10pct": 38.4, "topHoldings": { "Microsoft": 10.98, "AMD": 5.05, "ASML": 4.02, "Tesla": 3.25, "Micron": 2.98, "AppliedMaterials": 2.69, "Intel": 2.64, "Cisco": 2.58, "LamResearch": 2.45, "ExxonMobil": 1.76 }, "pays": { "USA": 63.5, "Japon": 9.2, "PaysBas": 4.4, "Suisse": 4.3, "France": 4.2, "UK": 3.0 } },
+      "checkNotes": "Composition du 15/07/2026 (fichier HSBC officiel, racine du projet). Overlap avec ~17 de nos lignes. Lancé 30/11/2022, TER 0,30%. Encours 125 M$ = petit (risque fermeture à surveiller). Profil très tech/semis vs MSCI World classique."
+    },
+    {
+      "name": "SK Hynix", "ticker": "000660.KS / ADR SKHY", "currency": "KRW",
+      "price": 1842000, "priceDate": "2026-07-18", "baselinePrice": 1842000, "baselineDate": "2026-07-19",
+      "priceADR_USD": 154.03, "marketCap": "~878 Md USD", "perTtm": "~18 (référentiels divergents)", "yield": "faible",
+      "sector": "Mémoire / Stockage", "zone": "Asie (Corée)", "pea": false,
+      "sharia": "ok (dette totale 14,5 Md$ ~1,7% capi, D/E 13%)",
+      "scores": { "business": 8, "moat": 8, "resilience": 4, "croissance": 10, "rentabilite": 9, "valorisation": 6, "risque": 4, "global": 7.0 },
+      "nextEvent": "2026-07-29 Résultats T2 (9h Séoul)",
+      "checkNotes": "N°1 mondial HBM: 62% de part au T2 2026 (Micron 21%, Samsung 17% - Micron a doublé Samsung). Fournisseur HBM principal de Nvidia depuis la 1re génération. ADR Nasdaq SKHY récente (F-1 2026). Supercycle mémoire mené par la HBM. Samsung contre-attaque sur HBM4."
+    },
+    {
+      "name": "Western Digital", "ticker": "WDC", "currency": "USD",
+      "price": 475.51, "priceDate": "2026-07-18", "baselinePrice": 475.51, "baselineDate": "2026-07-19",
+      "marketCap": "~164-177 Md USD", "perTtm": "~28-30", "yield": 0.0011,
+      "sector": "Mémoire / Stockage", "zone": "USA", "pea": false,
+      "sharia": "ok (cash net +450 M$ après monétisation des actions SanDisk)",
+      "scores": { "business": 7, "moat": 7, "resilience": 4, "croissance": 9, "rentabilite": 7, "valorisation": 5, "risque": 4, "global": 6.1 },
+      "nextEvent": "~2026-08-05 Résultats Q4 FY26",
+      "checkNotes": "52sem: 66,04-799,87$ (x7 depuis le creux). Pure play HDD post-scission SanDisk. Production 2026 vendue à 100%, cloud 89% du CA, accords pluriannuels avec 3 des 5 hyperscalers jusqu'en 2027-28. Q3 FY26: CA 3,34 Md$ (+45%), MB 50,2% (record HDD). Guidance Q4: 3,65 Md$, BPA 3,25, MB 51-52%. Dividende +20%."
+    }
+  ]
+}

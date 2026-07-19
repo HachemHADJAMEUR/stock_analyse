@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ETF HSBC World Islamic — fiche détaillée</title>
+<style>
+  :root {
+    --page:#f9f9f7; --surface:#fcfcfb; --ink:#0b0b0b; --ink-2:#52514e; --muted:#898781;
+    --grid:#e1e0d9; --border:rgba(11,11,11,.10);
+    --accent:#2a78d6; --accent-wash:rgba(42,120,214,.10);
+    --good-rgb:12,163,12; --crit-rgb:208,59,59; --good:#0ca30c; --good-text:#006300;
+    --warning:#fab219; --serious:#ec835a; --critical:#d03b3b;
+    --chip-good-bg:rgba(12,163,12,.12); --chip-warn-bg:rgba(250,178,25,.16);
+    --chip-serious-bg:rgba(236,131,90,.16); --chip-crit-bg:rgba(208,59,59,.12);
+  }
+  @media (prefers-color-scheme: dark) { :root {
+    --page:#0d0d0d; --surface:#1a1a19; --ink:#fff; --ink-2:#c3c2b7; --muted:#898781;
+    --grid:#2c2c2a; --border:rgba(255,255,255,.10);
+    --accent:#3987e5; --accent-wash:rgba(57,135,229,.14);
+    --good-text:#0ca30c; --chip-good-bg:rgba(12,163,12,.18); --chip-crit-bg:rgba(208,59,59,.20);
+  } }
+  :root[data-theme="dark"] {
+    --page:#0d0d0d; --surface:#1a1a19; --ink:#fff; --ink-2:#c3c2b7; --muted:#898781;
+    --grid:#2c2c2a; --border:rgba(255,255,255,.10);
+    --accent:#3987e5; --accent-wash:rgba(57,135,229,.14);
+    --good-text:#0ca30c; --chip-good-bg:rgba(12,163,12,.18); --chip-crit-bg:rgba(208,59,59,.20);
+  }
+  :root[data-theme="light"] {
+    --page:#f9f9f7; --surface:#fcfcfb; --ink:#0b0b0b; --ink-2:#52514e; --muted:#898781;
+    --grid:#e1e0d9; --border:rgba(11,11,11,.10);
+    --accent:#2a78d6; --accent-wash:rgba(42,120,214,.10); --good-text:#006300;
+    --chip-good-bg:rgba(12,163,12,.12); --chip-crit-bg:rgba(208,59,59,.12);
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--page); color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:900px; margin:0 auto; padding:32px 20px 64px; }
+  .topnav { display:flex; justify-content:space-between; gap:10px; font-size:13px; margin-bottom:18px; flex-wrap:wrap; }
+  .topnav a { color:var(--accent); text-decoration:none; }
+  .topnav a:hover { text-decoration:underline; }
+  .eyebrow { font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); font-weight:600; margin:0 0 6px; }
+  h1 { font-size:clamp(26px,4.5vw,36px); line-height:1.15; margin:0 0 4px; letter-spacing:-.01em; }
+  .sub { color:var(--ink-2); margin:0 0 4px; font-size:14px; }
+  .profile { display:inline-block; font-size:12.5px; font-weight:600; background:var(--accent-wash); border-radius:999px; padding:3px 12px; margin:8px 0 4px; }
+  .price-row { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin:10px 0 2px; }
+  .price { font-size:34px; font-weight:600; line-height:1; }
+  .delta { font-size:14px; font-weight:600; color:var(--ink-2); }
+  .asof { font-size:12.5px; color:var(--muted); margin-bottom:8px; }
+  .chip { display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600; border-radius:999px; padding:3px 12px; white-space:nowrap; }
+  .chip::before { content:""; width:7px; height:7px; border-radius:50%; }
+  .chip.good { background:var(--chip-good-bg); } .chip.good::before { background:var(--good); }
+  .chip.warn { background:var(--chip-warn-bg); } .chip.warn::before { background:var(--warning); }
+  .chip.serious { background:var(--chip-serious-bg); } .chip.serious::before { background:var(--serious); }
+  .chip.crit { background:var(--chip-crit-bg); } .chip.crit::before { background:var(--critical); }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; margin:16px 0; }
+  .stat { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:10px 12px; }
+  .stat .l { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
+  .stat .v { font-size:16px; font-weight:600; font-variant-numeric:tabular-nums; }
+  .scorebar { display:flex; gap:4px; flex-wrap:wrap; margin:14px 0 4px; }
+  .scorebar .cell { display:flex; flex-direction:column; align-items:center; justify-content:center;
+    min-width:74px; border-radius:8px; padding:7px 6px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .scorebar .cell small { font-weight:600; font-size:10px; opacity:.85; letter-spacing:.03em; text-transform:uppercase; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:18px 22px; margin-top:18px; }
+  .card.sharia { border-left:4px solid var(--accent); }
+  .fiche h2 { font-size:14px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); font-weight:600; margin:28px 0 10px; padding-bottom:8px; border-bottom:1px solid var(--grid); }
+  .fiche h3 { font-size:16px; margin:20px 0 8px; }
+  .fiche blockquote { margin:10px 0; padding:10px 14px; border-left:3px solid var(--accent); background:var(--accent-wash); border-radius:0 8px 8px 0; font-size:14px; }
+  .fiche hr { border:none; border-top:1px solid var(--grid); margin:22px 0; }
+  .fiche ul, .fiche ol { padding-left:22px; font-size:14.5px; }
+  .fiche li { margin:4px 0; }
+  .fiche p { font-size:14.5px; }
+  .fiche p.muted { color:var(--muted); font-size:12.5px; }
+  .tblwrap { overflow-x:auto; margin:10px 0; }
+  table { border-collapse:collapse; width:100%; font-size:13.5px; }
+  th { text-align:left; font-size:11.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:600; padding:7px 12px 7px 0; border-bottom:1px solid var(--grid); white-space:nowrap; }
+  td { padding:8px 12px 8px 0; border-bottom:1px solid var(--grid); vertical-align:top; }
+  tr:last-child td { border-bottom:none; }
+  .next { margin-top:14px; padding:12px 14px; border-radius:8px; background:var(--accent-wash); font-size:14px; }
+  footer { margin-top:36px; font-size:12px; color:var(--muted); }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav">
+    <span><a href="index.html">📊 Index</a> · <a href="../Recap_dashboard.html">Vue d'ensemble</a></span>
+    <span><a href="Qualcomm.html">← Qualcomm</a> · <a href="Sanofi.html">Sanofi →</a></span>
+  </nav>
+  <header>
+    <p class="eyebrow">ETF / Diversifié · 🌍 Monde</p>
+    <h1>🌍 ETF HSBC World Islamic <span style="font-size:16px;color:var(--ink-2);font-weight:600">· 7,1/10</span></h1>
+    <p class="sub">IE000X9FTI22 · Euronext Paris · PEA ❌ (CTO/AV)</p>
+    <span class="profile">🕌 382 lignes charia — socle passif</span>
+    <div class="price-row">
+      <span class="price">382 lignes</span>
+      <span class="delta">encours ≈ 125 M$ · TER 0,30 %</span>
+      <span class="chip good">🟦 Socle passif — gérer l'overlap</span>
+    </div>
+    <div class="asof">Composition officielle HSBC du 15/07/2026 · indice MSCI World Islamic Universal Screened Select · capitalisant, réplication physique</div>
+  </header>
+
+  <div class="stats"><div class="stat"><div class="l">Top 10</div><div class="v">38,4 % (MSFT 11 %)</div></div><div class="stat"><div class="l">USA</div><div class="v">63,5 %</div></div><div class="stat"><div class="l">TER</div><div class="v">0,30 %/an</div></div><div class="stat"><div class="l">Lancement</div><div class="v">30/11/2022</div></div></div>
+
+  <div class="scorebar"><div class="cell" style="background:rgba(var(--good-rgb),0.59);color:#ffffff"><small>Business</small>8</div><div class="cell" style="background:rgba(var(--good-rgb),0.41);color:var(--ink)"><small>Moat</small>7</div><div class="cell" style="background:rgba(var(--good-rgb),0.59);color:#ffffff"><small>Résilience</small>8</div><div class="cell" style="background:rgba(var(--good-rgb),0.41);color:var(--ink)"><small>Croissance</small>7</div><div class="cell" style="background:rgba(var(--good-rgb),0.24);color:var(--ink)"><small>Rentabilité</small>6</div><div class="cell" style="background:rgba(var(--good-rgb),0.24);color:var(--ink)"><small>Valorisation</small>6</div><div class="cell" style="background:rgba(var(--good-rgb),0.59);color:#ffffff"><small>Risque</small>8</div><div class="cell" style="background:rgba(var(--good-rgb),0.44);color:var(--ink)"><small>Global</small>7,1</div></div>
+  <p class="asof">Scorecard /10 — 🟢 &gt; 5 &gt; 🔴 · Risque : 10 = peu risqué · Global = moyenne des 7 critères</p>
+
+  <div class="card">
+    <div class="tblwrap"><table><tbody><tr><td style="color:var(--muted);white-space:nowrap;font-size:12.5px">Contenu</td><td>Très tech/semis : AMD, ASML, Tesla, Micron, AMAT, Intel, Lam au top — ~17 de nos lignes dedans</td></tr><tr><td style="color:var(--muted);white-space:nowrap;font-size:12.5px">Point fort</td><td>Screening charia MSCI professionnel + purification, en un seul achat</td></tr><tr><td style="color:var(--muted);white-space:nowrap;font-size:12.5px">Point faible</td><td>Encours de 125 M$ seulement, top 10 = 38 %, overlap avec nos titres vifs — exclut Nvidia/Apple/Alphabet/TSMC</td></tr></tbody></table></div>
+    <div class="next">📅 <strong>Rebalancements MSCI trimestriels</strong> (~août, ~nov.) : re-télécharger la composition</div>
+  </div>
+
+  <div class="card sharia">☪️ <strong>Charia :</strong> ok par construction (MSCI Islamic Universal Screened Select + purification). NB: MSCI plus strict que notre screen — exclut Nvidia, Broadcom, Lilly, Chevron, Apple, Alphabet, Amazon, Meta ; TSMC/SK Hynix/Samsung exclus car marchés émergents MSCI.</div>
+  <div class="card">📝 <strong>Notes du dernier snapshot (2026-07-19) :</strong> Composition du 15/07/2026 (fichier HSBC officiel, racine du projet). Overlap avec ~17 de nos lignes. Lancé 30/11/2022, TER 0,30%. Encours 125 M$ = petit (risque fermeture à surveiller). Profil très tech/semis vs MSCI World classique.</div>
+
+  <div class="fiche">
+    <h2 style="margin-top:36px">📄 Fiche complète (fiches/ETF_HSBC_Islamic_analyse.md)</h2>
+    <blockquote><strong>Analyse initiale : 19/07/2026</strong> · Sources : fichier de composition officiel HSBC du 15/07/2026 (<code>holdings-lu-en-ie000x9fti22 (7).xls</code>, racine du projet) + recherche web · Vue d'ensemble : <code>../RECAP.md</code><br>Thèse : <strong>la solution « un seul achat » charia-compatible — 382 lignes mondiales pré-screenées, mais un profil bien plus concentré tech/semis qu'un MSCI World classique</strong></blockquote>
+<hr>
+<h3>1. Identité</h3>
+<div class="tblwrap"><table><thead><tr><th>Élément</th><th>Valeur</th><th>Interprétation</th></tr></thead><tbody><tr><td>Fonds</td><td>HSBC MSCI World Islamic Screened UCITS ETF (USD, Acc)</td><td>ETF indiciel charia</td></tr><tr><td>ISIN</td><td>IE000X9FTI22 (Irlande)</td><td>Coté sur Euronext Paris notamment</td></tr><tr><td>Indice</td><td>MSCI World Islamic Universal Screened Select</td><td>Marchés développés, screening charia MSCI</td></tr><tr><td>Éligibilité</td><td><strong>PEA ❌</strong></td><td>CTO ou assurance-vie uniquement</td></tr><tr><td>Frais (TER)</td><td><strong>0,30 %/an</strong></td><td>Raisonnable pour un ETF islamique</td></tr><tr><td>Réplication</td><td><strong>Physique complète</strong></td><td>Détient réellement les 382 titres</td></tr><tr><td>Distribution</td><td><strong>Capitalisant</strong> (Acc)</td><td>Dividendes réinvestis</td></tr><tr><td>Encours</td><td>≈ <strong>125 M$</strong> (15/07/2026)</td><td>⚠️ Petit ETF — spreads et risque de fermeture à surveiller</td></tr><tr><td>Lancement</td><td>30/11/2022</td><td>Historique court</td></tr><tr><td>☪️ Charia</td><td><strong>✅ par construction</strong></td><td>Screening business + ratios MSCI, purification des dividendes gérée par l'indice</td></tr></tbody></table></div>
+<h3>2. Ce que dit la composition du 15/07/2026 (382 lignes)</h3>
+<p><strong>Top 10 (38,4 % de l'ETF — concentration élevée pour un « World ») :</strong></p>
+<div class="tblwrap"><table><thead><tr><th>Poids</th><th>Titre</th><th>Aussi dans notre tableau ?</th></tr></thead><tbody><tr><td>10,98 %</td><td>Microsoft</td><td>✅ notre n°1 (8,7)</td></tr><tr><td>5,05 %</td><td>AMD</td><td>—</td></tr><tr><td>4,02 %</td><td>ASML</td><td>✅ (7,6)</td></tr><tr><td>3,25 %</td><td>Tesla</td><td>—</td></tr><tr><td>2,98 %</td><td>Micron</td><td>✅ (6,6)</td></tr><tr><td>2,69 %</td><td>Applied Materials</td><td>—</td></tr><tr><td>2,64 %</td><td>Intel</td><td>—</td></tr><tr><td>2,58 %</td><td>Cisco</td><td>—</td></tr><tr><td>2,45 %</td><td>Lam Research</td><td>—</td></tr><tr><td>1,76 %</td><td>ExxonMobil</td><td>—</td></tr></tbody></table></div>
+<ul><li><strong>Répartition pays</strong> : États-Unis 63,5 % · Japon 9,2 % · Pays-Bas 4,4 % · Suisse 4,3 % · France 4,2 % · UK 3,0 %.</li><li><strong>Biais sectoriel massif</strong> : le top est dominé par les <strong>semi-conducteurs et équipementiers</strong> (AMD, ASML, Micron, AMAT, Intel, Lam, Tokyo Electron, Marvell, Qualcomm, Infineon, Synopsys…) — l'exclusion des banques et des GAFA re-concentre mécaniquement l'indice sur la tech « conforme ».</li><li><strong>Overlap avec notre tableau</strong> : ~17 de nos 39 lignes y figurent (Microsoft 11 %, ASML 4 %, Micron 3 %, J&amp;J 1,7 %, SAP, TotalEnergies, Schneider, L'Oréal, Sanofi, Novo, Qualcomm, Air Liquide, Uber, Essilor, Vinci, Constellation, Michelin, Moncler…).</li></ul>
+<p><strong>Les absents notables (et instructifs)</strong> :</p>
+<ul><li><strong>Nvidia, Apple, Alphabet, Amazon, Meta, Broadcom, Eli Lilly, Chevron</strong> — exclus par les filtres MSCI (activités média/publicité pour Alphabet/Meta, ratios financiers pour d'autres). ⚠️ Notre propre screen (ratios AAOIFI simples) accepte Nvidia, Broadcom, Lilly, Chevron, Uber… <strong>MSCI applique des critères plus stricts (ratios sur actifs totaux, créances, revenus mixtes)</strong> — bonne piqûre de rappel : nos verdicts « ✅ » ne sont pas ceux de tous les screeners.</li><li><strong>TSMC, SK Hynix, Samsung</strong> — exclus par construction (MSCI <strong>World</strong> = marchés développés ; Taïwan et Corée sont classés émergents chez MSCI).</li><li><strong>Hermès, Ferrari, Safran, GTT, Legrand</strong> — absents aussi (screening ou taille).</li></ul>
+<h3>3. Scorecard (/10) — grille adaptée à un ETF</h3>
+<div class="tblwrap"><table><thead><tr><th>Business (diversification)</th><th>Moat (qualité indice)</th><th>Résilience</th><th>Croissance</th><th>Rentabilité (frais/encours)</th><th>Valorisation</th><th>Risque global</th></tr></thead><tbody><tr><td>8</td><td>7</td><td>8</td><td>7</td><td>6</td><td>6</td><td>8</td></tr></tbody></table></div>
+<p><em>Score global 7,1 — le « socle » idéal : une seule ligne, 382 titres, screening charia professionnel. Les 3 bémols : encours de 125 M$ seulement, concentration réelle (top 10 = 38 %, USA 64 %), et pas de PEA.</em></p>
+<h3>4. Risques</h3>
+<div class="tblwrap"><table><thead><tr><th>Risque</th><th>Gravité</th><th>Note</th></tr></thead><tbody><tr><td>Petit encours (125 M$)</td><td>Moyenne</td><td>Spreads plus larges ; risque théorique de fermeture/fusion du fonds</td></tr><tr><td>Concentration cachée</td><td>Moyenne</td><td>11 % Microsoft + ~25 % semis — ce n'est PAS un World équilibré ; corrélé à notre bloc IA</td></tr><tr><td>Historique court (2022)</td><td>Faible/Moyenne</td><td>Peu de recul sur la qualité de réplication</td></tr><tr><td>Rotations d'indice</td><td>Faible</td><td>Les entrées/sorties charia de MSCI peuvent créer du turnover</td></tr></tbody></table></div>
+<h3>5. Plan d'action</h3>
+<ul><li><strong>Rôle dans le portefeuille</strong> : cœur passif en CTO/AV — la ligne « je délègue le screening » qui complète (et recoupe) le stock-picking du tableau. Alternative : versements programmés dessus, satellites en direct.</li><li><strong>⚠️ Doublon à gérer</strong> : acheter cet ETF + nos lignes MSFT/ASML/Micron/J&amp;J = surpondérer les mêmes titres. Compter l'overlap dans le dimensionnement global (surtout le bloc IA).</li><li><strong>À vérifier périodiquement</strong> : encours (&gt; 100 M$), tracking difference vs indice, évolution du top 10 aux rebalancements trimestriels MSCI.</li><li><strong>Signaux de sortie</strong> : encours en décrue durable sous ~75 M$, tracking difference qui se dégrade, frais en hausse.</li></ul>
+<hr>
+<h3>6. 📋 Tableau de suivi (check-ins)</h3>
+<blockquote>Référence : analyse du 19/07/2026 — composition du 15/07/2026, encours 124,59 M$.</blockquote>
+<div class="tblwrap"><table><thead><tr><th>Date</th><th>Encours / NAV</th><th>Δ</th><th>Événement</th><th>Ce qui a changé</th><th>Impact thèse</th><th>Action</th></tr></thead><tbody><tr><td>19/07/2026</td><td>124,59 M$</td><td>—</td><td><strong>Analyse initiale</strong> (composition du 15/07)</td><td>—</td><td>Socle passif charia validé, concentration notée</td><td>Cœur possible en CTO/AV</td></tr><tr><td>_à remplir_</td><td></td><td></td><td>Rebalancement MSCI (trimestriel)</td><td></td><td></td><td></td></tr></tbody></table></div>
+<h3>7. 📅 Agenda</h3>
+<ul><li>Pas de « résultats » — suivre les <strong>rebalancements trimestriels MSCI</strong> (fév./mai/août/nov.) et re-télécharger la composition HSBC pour mettre à jour cette fiche</li></ul>
+<hr>
+<p><em>Analyse du 19/07/2026 : composition officielle HSBC (fichier du 15/07/2026), justETF, Morningstar, HSBC AM. Ne constitue pas un conseil en investissement.</em></p>
+  </div>
+
+  <footer>
+    Généré le 19/07/2026 par <code>tools/generate_pages.js</code> à partir de
+    <code>fiches/ETF_HSBC_Islamic_analyse.md</code>, <code>Recap_dashboard.html</code> et <code>data/</code> ·
+    Régénérer après chaque check · Ne constitue pas un conseil en investissement.
+  </footer>
+</div>
+</body>
+</html>

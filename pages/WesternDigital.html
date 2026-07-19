@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Western Digital — fiche détaillée</title>
+<style>
+  :root {
+    --page:#f9f9f7; --surface:#fcfcfb; --ink:#0b0b0b; --ink-2:#52514e; --muted:#898781;
+    --grid:#e1e0d9; --border:rgba(11,11,11,.10);
+    --accent:#2a78d6; --accent-wash:rgba(42,120,214,.10);
+    --good-rgb:12,163,12; --crit-rgb:208,59,59; --good:#0ca30c; --good-text:#006300;
+    --warning:#fab219; --serious:#ec835a; --critical:#d03b3b;
+    --chip-good-bg:rgba(12,163,12,.12); --chip-warn-bg:rgba(250,178,25,.16);
+    --chip-serious-bg:rgba(236,131,90,.16); --chip-crit-bg:rgba(208,59,59,.12);
+  }
+  @media (prefers-color-scheme: dark) { :root {
+    --page:#0d0d0d; --surface:#1a1a19; --ink:#fff; --ink-2:#c3c2b7; --muted:#898781;
+    --grid:#2c2c2a; --border:rgba(255,255,255,.10);
+    --accent:#3987e5; --accent-wash:rgba(57,135,229,.14);
+    --good-text:#0ca30c; --chip-good-bg:rgba(12,163,12,.18); --chip-crit-bg:rgba(208,59,59,.20);
+  } }
+  :root[data-theme="dark"] {
+    --page:#0d0d0d; --surface:#1a1a19; --ink:#fff; --ink-2:#c3c2b7; --muted:#898781;
+    --grid:#2c2c2a; --border:rgba(255,255,255,.10);
+    --accent:#3987e5; --accent-wash:rgba(57,135,229,.14);
+    --good-text:#0ca30c; --chip-good-bg:rgba(12,163,12,.18); --chip-crit-bg:rgba(208,59,59,.20);
+  }
+  :root[data-theme="light"] {
+    --page:#f9f9f7; --surface:#fcfcfb; --ink:#0b0b0b; --ink-2:#52514e; --muted:#898781;
+    --grid:#e1e0d9; --border:rgba(11,11,11,.10);
+    --accent:#2a78d6; --accent-wash:rgba(42,120,214,.10); --good-text:#006300;
+    --chip-good-bg:rgba(12,163,12,.12); --chip-crit-bg:rgba(208,59,59,.12);
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--page); color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:900px; margin:0 auto; padding:32px 20px 64px; }
+  .topnav { display:flex; justify-content:space-between; gap:10px; font-size:13px; margin-bottom:18px; flex-wrap:wrap; }
+  .topnav a { color:var(--accent); text-decoration:none; }
+  .topnav a:hover { text-decoration:underline; }
+  .eyebrow { font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); font-weight:600; margin:0 0 6px; }
+  h1 { font-size:clamp(26px,4.5vw,36px); line-height:1.15; margin:0 0 4px; letter-spacing:-.01em; }
+  .sub { color:var(--ink-2); margin:0 0 4px; font-size:14px; }
+  .profile { display:inline-block; font-size:12.5px; font-weight:600; background:var(--accent-wash); border-radius:999px; padding:3px 12px; margin:8px 0 4px; }
+  .price-row { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin:10px 0 2px; }
+  .price { font-size:34px; font-weight:600; line-height:1; }
+  .delta { font-size:14px; font-weight:600; color:var(--ink-2); }
+  .asof { font-size:12.5px; color:var(--muted); margin-bottom:8px; }
+  .chip { display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600; border-radius:999px; padding:3px 12px; white-space:nowrap; }
+  .chip::before { content:""; width:7px; height:7px; border-radius:50%; }
+  .chip.good { background:var(--chip-good-bg); } .chip.good::before { background:var(--good); }
+  .chip.warn { background:var(--chip-warn-bg); } .chip.warn::before { background:var(--warning); }
+  .chip.serious { background:var(--chip-serious-bg); } .chip.serious::before { background:var(--serious); }
+  .chip.crit { background:var(--chip-crit-bg); } .chip.crit::before { background:var(--critical); }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; margin:16px 0; }
+  .stat { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:10px 12px; }
+  .stat .l { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
+  .stat .v { font-size:16px; font-weight:600; font-variant-numeric:tabular-nums; }
+  .scorebar { display:flex; gap:4px; flex-wrap:wrap; margin:14px 0 4px; }
+  .scorebar .cell { display:flex; flex-direction:column; align-items:center; justify-content:center;
+    min-width:74px; border-radius:8px; padding:7px 6px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .scorebar .cell small { font-weight:600; font-size:10px; opacity:.85; letter-spacing:.03em; text-transform:uppercase; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:18px 22px; margin-top:18px; }
+  .card.sharia { border-left:4px solid var(--accent); }
+  .fiche h2 { font-size:14px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); font-weight:600; margin:28px 0 10px; padding-bottom:8px; border-bottom:1px solid var(--grid); }
+  .fiche h3 { font-size:16px; margin:20px 0 8px; }
+  .fiche blockquote { margin:10px 0; padding:10px 14px; border-left:3px solid var(--accent); background:var(--accent-wash); border-radius:0 8px 8px 0; font-size:14px; }
+  .fiche hr { border:none; border-top:1px solid var(--grid); margin:22px 0; }
+  .fiche ul, .fiche ol { padding-left:22px; font-size:14.5px; }
+  .fiche li { margin:4px 0; }
+  .fiche p { font-size:14.5px; }
+  .fiche p.muted { color:var(--muted); font-size:12.5px; }
+  .tblwrap { overflow-x:auto; margin:10px 0; }
+  table { border-collapse:collapse; width:100%; font-size:13.5px; }
+  th { text-align:left; font-size:11.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:600; padding:7px 12px 7px 0; border-bottom:1px solid var(--grid); white-space:nowrap; }
+  td { padding:8px 12px 8px 0; border-bottom:1px solid var(--grid); vertical-align:top; }
+  tr:last-child td { border-bottom:none; }
+  .next { margin-top:14px; padding:12px 14px; border-radius:8px; background:var(--accent-wash); font-size:14px; }
+  footer { margin-top:36px; font-size:12px; color:var(--muted); }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav">
+    <span><a href="index.html">📊 Index</a> · <a href="../Recap_dashboard.html">Vue d'ensemble</a></span>
+    <span><a href="Chevron.html">← Chevron</a> · <a href="Engie.html">Engie →</a></span>
+  </nav>
+  <header>
+    <p class="eyebrow">Mémoire / Stockage · 🇺🇸 États-Unis</p>
+    <h1>🇺🇸 Western Digital <span style="font-size:16px;color:var(--ink-2);font-weight:600">· 6,1/10</span></h1>
+    <p class="sub">WDC · Nasdaq · PEA ❌ (CTO)</p>
+    <span class="profile">💾 HDD data centers — le stockage de l'IA</span>
+    <div class="price-row">
+      <span class="price">475,51 $</span>
+      <span class="delta">×7 depuis le creux 52 sem.</span>
+      <span class="chip serious">⚠️ Pic de cycle — entrée progressive</span>
+    </div>
+    <div class="asof">~18/07/2026 · 52 sem. : 66-800 $ · pure play HDD depuis la scission SanDisk</div>
+  </header>
+
+  <div class="stats"><div class="stat"><div class="l">Capitalisation</div><div class="v">≈ 164-177 Md$</div></div><div class="stat"><div class="l">PER</div><div class="v">≈ 28-30×</div></div><div class="stat"><div class="l">Cloud</div><div class="v">89 % du CA</div></div><div class="stat"><div class="l">Bilan</div><div class="v">Cash net +450 M$</div></div></div>
+
+  <div class="scorebar"><div class="cell" style="background:rgba(var(--good-rgb),0.41);color:var(--ink)"><small>Business</small>7</div><div class="cell" style="background:rgba(var(--good-rgb),0.41);color:var(--ink)"><small>Moat</small>7</div><div class="cell" style="background:rgba(var(--crit-rgb),0.24);color:var(--ink)"><small>Résilience</small>4</div><div class="cell" style="background:rgba(var(--good-rgb),0.76);color:#ffffff"><small>Croissance</small>9</div><div class="cell" style="background:rgba(var(--good-rgb),0.41);color:var(--ink)"><small>Rentabilité</small>7</div><div class="cell" style="background:var(--grid);color:var(--ink)"><small>Valorisation</small>5</div><div class="cell" style="background:rgba(var(--crit-rgb),0.24);color:var(--ink)"><small>Risque</small>4</div><div class="cell" style="background:rgba(var(--good-rgb),0.26);color:var(--ink)"><small>Global</small>6,1</div></div>
+  <p class="asof">Scorecard /10 — 🟢 &gt; 5 &gt; 🔴 · Risque : 10 = peu risqué · Global = moyenne des 7 critères</p>
+
+  <div class="card">
+    <div class="tblwrap"><table><tbody><tr><td style="color:var(--muted);white-space:nowrap;font-size:12.5px">Croissance</td><td>Q3 FY26 : +45 %, MB 50,2 % (record HDD) — production 2026 vendue à 100 %</td></tr><tr><td style="color:var(--muted);white-space:nowrap;font-size:12.5px">Point fort</td><td>Duopole avec Seagate + accords pluriannuels avec 3 des 5 hyperscalers jusqu'en 2027-28</td></tr><tr><td style="color:var(--muted);white-space:nowrap;font-size:12.5px">Point faible</td><td>28-30× des marges doubles de la normale historique — retour de cycle et substitution SSD en embuscade</td></tr></tbody></table></div>
+    <div class="next">📅 <strong>~05/08 — Résultats Q4 FY26</strong> : guidance 3,65 Md$ / MB 51-52 %, visibilité 2027</div>
+  </div>
+
+  <div class="card sharia">☪️ <strong>Charia :</strong> ok (cash net +450 M$ après monétisation des actions SanDisk)</div>
+  <div class="card">📝 <strong>Notes du dernier snapshot (2026-07-19) :</strong> 52sem: 66,04-799,87$ (x7 depuis le creux). Pure play HDD post-scission SanDisk. Production 2026 vendue à 100%, cloud 89% du CA, accords pluriannuels avec 3 des 5 hyperscalers jusqu'en 2027-28. Q3 FY26: CA 3,34 Md$ (+45%), MB 50,2% (record HDD). Guidance Q4: 3,65 Md$, BPA 3,25, MB 51-52%. Dividende +20%.</div>
+
+  <div class="fiche">
+    <h2 style="margin-top:36px">📄 Fiche complète (fiches/WesternDigital_analyse.md)</h2>
+    <blockquote><strong>Analyse initiale : 19/07/2026</strong> · Source : recherche web · Vue d'ensemble : <code>../RECAP.md</code><br>Thèse : <strong>le pilier « stockage » de la thèse IA au sens propre — les disques durs où atterrissent les données des data centers ; production 2026 vendue à 100 %</strong><br>⚠️ <strong>Titre multiplié par ~7 depuis le creux 52 semaines — le marché a déjà vu la thèse</strong></blockquote>
+<hr>
+<h3>1. Identité</h3>
+<div class="tblwrap"><table><thead><tr><th>Élément</th><th>Valeur</th><th>Interprétation</th></tr></thead><tbody><tr><td>Société</td><td>Western Digital</td><td>Duopole mondial des disques durs (HDD) avec Seagate</td></tr><tr><td>Ticker / ISIN</td><td>WDC · US9581021055</td><td>Nasdaq — pure play HDD depuis la scission SanDisk (2025)</td></tr><tr><td>Secteur</td><td>Mémoire / Stockage</td><td>HDD haute capacité pour data centers (nearline)</td></tr><tr><td>Éligibilité</td><td><strong>PEA ❌</strong> (société US)</td><td>CTO uniquement</td></tr><tr><td>Prix (~18/07/2026)</td><td><strong>475,51 $</strong></td><td>52 sem. : 66,04 – 799,87 $ (!) — volatilité extrême</td></tr><tr><td>Capitalisation</td><td>≈ 164-177 Md$</td><td></td></tr><tr><td>PER TTM</td><td>≈ 28-30×</td><td>Cher pour du HDD historiquement valorisé 8-12×</td></tr><tr><td>Rendement</td><td>0,11 % (dividende +20 %)</td><td>+ rachats — tout le FCF excédentaire rendu</td></tr><tr><td>☪️ Charia</td><td><strong>✅</strong></td><td><strong>Cash net +450 M$</strong> (désendettement via la participation SanDisk)</td></tr></tbody></table></div>
+<h3>2. Business &amp; moat</h3>
+<ul><li><strong>Métier</strong> : disques durs de très haute capacité pour le cloud — le stockage « froid/tiède » des data centers. L'IA génère et conserve des volumes massifs (datasets, checkpoints, logs, contenus générés) : le HDD reste ~6× moins cher que la flash au To.</li><li><strong>Duopole</strong> : WDC + Seagate se partagent l'essentiel du HDD nearline — discipline de prix retrouvée, capacité rationnée.</li><li><strong>La démonstration de la thèse</strong> : <strong>toute la production 2026 est vendue</strong> ; commandes fermes des 7 plus gros clients sur 2026, <strong>accords pluriannuels avec 3 des 5 hyperscalers jusqu'en 2027-2028</strong> — du jamais-vu dans le HDD, qui transforme un business spot en business quasi contractuel.</li><li><strong>Chiffres</strong> : Q2 FY26 : CA 3,02 Md$ (+25 %), profit triplé ; Q3 FY26 (30/04) : CA 3,34 Md$ (<strong>+45 %</strong>), <strong>marge brute 50,2 %</strong> (record historique du HDD, vs ~30 % normalisé) ; cloud = 89 % des ventes. Guidance Q4 : 3,65 Md$, BPA 3,25 $, MB 51-52 %.</li><li><strong>Bilan transformé</strong> : la monétisation des actions SanDisk restantes a effacé la dette — cash net positif, dividende +20 %, rachats.</li></ul>
+<h3>3. Scorecard (/10)</h3>
+<div class="tblwrap"><table><thead><tr><th>Business</th><th>Moat</th><th>Résilience</th><th>Croissance</th><th>Rentabilité</th><th>Valorisation</th><th>Risque global</th></tr></thead><tbody><tr><td>7</td><td>7</td><td><strong>🔴4</strong></td><td>9</td><td>7</td><td><strong>5</strong></td><td><strong>🔴4</strong></td></tr></tbody></table></div>
+<p><em>Troisième jambe du sous-bloc mémoire/stockage : le plus « physique » des trois (des plateaux qui tournent), le plus contractualisé aussi — mais un titre ×7 et des marges doubles de la normale historique commandent la même prudence de pic de cycle que Micron.</em></p>
+<h3>4. Risques</h3>
+<div class="tblwrap"><table><thead><tr><th>Risque</th><th>Gravité</th><th>Note</th></tr></thead><tbody><tr><td>Pic de cycle déjà pricé</td><td><strong>Élevée</strong></td><td>28-30× des bénéfices record, cours ×7 — le retour aux marges historiques (~30 %) ferait très mal</td></tr><tr><td>Substitution flash (QLC SSD)</td><td>Moyenne/Élevée</td><td>Le risque structurel de long terme du HDD ; repoussé par l'économie du To, pas éliminé</td></tr><tr><td>Concentration hyperscalers</td><td>Élevée</td><td>89 % cloud, 7 clients dominants — même facteur que tout le bloc IA</td></tr><tr><td>Exécution capacité (HAMR etc.)</td><td>Moyenne</td><td>La montée en densité doit suivre la roadmap face à Seagate</td></tr></tbody></table></div>
+<h3>5. Plan d'action</h3>
+<ul><li><strong>Profil</strong> : satellite du sous-bloc <strong>Mémoire/Stockage</strong> (Micron + SK Hynix + WDC) — dimensionner le sous-bloc, pas chaque ligne ; c'est la partie la plus cyclique de tout le tableau.</li><li><strong>Point d'entrée</strong> : après ×7, uniquement progressif ou sur repli marqué ; les accords pluriannuels 2027-28 sont l'argument pour ne pas tout attendre.</li><li><strong>À vérifier à chaque publication</strong> : carnet/visibilité (accords hyperscalers), marge brute (tenue &gt; 45 % ?), prix par To, mix nearline, retour aux actionnaires.</li><li><strong>Signaux de sortie</strong> : premier trimestre de baisse des prix par To, marge brute &lt; 40 % en tendance, percée SSD massive sur le nearline.</li></ul>
+<hr>
+<h3>6. 📋 Tableau de suivi (check-ins)</h3>
+<blockquote>Référence : analyse du 19/07/2026 à 475,51 $.</blockquote>
+<div class="tblwrap"><table><thead><tr><th>Date</th><th>Cours</th><th>Δ vs analyse</th><th>Événement / publication</th><th>Ce qui a changé</th><th>Impact thèse</th><th>Action</th></tr></thead><tbody><tr><td>19/07/2026</td><td>475,51 $</td><td>—</td><td><strong>Analyse initiale</strong> (baseline)</td><td>—</td><td>Thèse posée : stockage IA contractualisé, pic assumé</td><td>Satellite, entrée progressive uniquement</td></tr><tr><td>_à remplir_</td><td></td><td></td><td>Q4 FY2026 (~05/08/2026)</td><td></td><td></td><td></td></tr></tbody></table></div>
+<h3>7. 📅 Agenda</h3>
+<ul><li><strong>~05/08/2026 — Résultats Q4 FY2026</strong> : guidance 3,65 Md$ / BPA 3,25 $ / MB 51-52 % à confirmer, visibilité 2027</li></ul>
+<hr>
+<p><em>Analyse du 19/07/2026 : sources Yahoo Finance, stockanalysis.com, communiqués WDC (8-K Q2/Q3 FY26), 24/7 Wall St, MLQ. Ne constitue pas un conseil en investissement.</em></p>
+  </div>
+
+  <footer>
+    Généré le 19/07/2026 par <code>tools/generate_pages.js</code> à partir de
+    <code>fiches/WesternDigital_analyse.md</code>, <code>Recap_dashboard.html</code> et <code>data/</code> ·
+    Régénérer après chaque check · Ne constitue pas un conseil en investissement.
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiches détaillées — index</title>
+<style>
+  :root {
+    --page:#f9f9f7; --surface:#fcfcfb; --ink:#0b0b0b; --ink-2:#52514e; --muted:#898781;
+    --grid:#e1e0d9; --border:rgba(11,11,11,.10);
+    --accent:#2a78d6; --accent-wash:rgba(42,120,214,.10);
+    --good-rgb:12,163,12; --crit-rgb:208,59,59; --good:#0ca30c; --good-text:#006300;
+    --warning:#fab219; --serious:#ec835a; --critical:#d03b3b;
+    --chip-good-bg:rgba(12,163,12,.12); --chip-warn-bg:rgba(250,178,25,.16);
+    --chip-serious-bg:rgba(236,131,90,.16); --chip-crit-bg:rgba(208,59,59,.12);
+  }
+  @media (prefers-color-scheme: dark) { :root {
+    --page:#0d0d0d; --surface:#1a1a19; --ink:#fff; --ink-2:#c3c2b7; --muted:#898781;
+    --grid:#2c2c2a; --border:rgba(255,255,255,.10);
+    --accent:#3987e5; --accent-wash:rgba(57,135,229,.14);
+    --good-text:#0ca30c; --chip-good-bg:rgba(12,163,12,.18); --chip-crit-bg:rgba(208,59,59,.20);
+  } }
+  :root[data-theme="dark"] {
+    --page:#0d0d0d; --surface:#1a1a19; --ink:#fff; --ink-2:#c3c2b7; --muted:#898781;
+    --grid:#2c2c2a; --border:rgba(255,255,255,.10);
+    --accent:#3987e5; --accent-wash:rgba(57,135,229,.14);
+    --good-text:#0ca30c; --chip-good-bg:rgba(12,163,12,.18); --chip-crit-bg:rgba(208,59,59,.20);
+  }
+  :root[data-theme="light"] {
+    --page:#f9f9f7; --surface:#fcfcfb; --ink:#0b0b0b; --ink-2:#52514e; --muted:#898781;
+    --grid:#e1e0d9; --border:rgba(11,11,11,.10);
+    --accent:#2a78d6; --accent-wash:rgba(42,120,214,.10); --good-text:#006300;
+    --chip-good-bg:rgba(12,163,12,.12); --chip-crit-bg:rgba(208,59,59,.12);
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--page); color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:900px; margin:0 auto; padding:32px 20px 64px; }
+  .topnav { display:flex; justify-content:space-between; gap:10px; font-size:13px; margin-bottom:18px; flex-wrap:wrap; }
+  .topnav a { color:var(--accent); text-decoration:none; }
+  .topnav a:hover { text-decoration:underline; }
+  .eyebrow { font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); font-weight:600; margin:0 0 6px; }
+  h1 { font-size:clamp(26px,4.5vw,36px); line-height:1.15; margin:0 0 4px; letter-spacing:-.01em; }
+  .sub { color:var(--ink-2); margin:0 0 4px; font-size:14px; }
+  .profile { display:inline-block; font-size:12.5px; font-weight:600; background:var(--accent-wash); border-radius:999px; padding:3px 12px; margin:8px 0 4px; }
+  .price-row { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin:10px 0 2px; }
+  .price { font-size:34px; font-weight:600; line-height:1; }
+  .delta { font-size:14px; font-weight:600; color:var(--ink-2); }
+  .asof { font-size:12.5px; color:var(--muted); margin-bottom:8px; }
+  .chip { display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600; border-radius:999px; padding:3px 12px; white-space:nowrap; }
+  .chip::before { content:""; width:7px; height:7px; border-radius:50%; }
+  .chip.good { background:var(--chip-good-bg); } .chip.good::before { background:var(--good); }
+  .chip.warn { background:var(--chip-warn-bg); } .chip.warn::before { background:var(--warning); }
+  .chip.serious { background:var(--chip-serious-bg); } .chip.serious::before { background:var(--serious); }
+  .chip.crit { background:var(--chip-crit-bg); } .chip.crit::before { background:var(--critical); }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; margin:16px 0; }
+  .stat { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:10px 12px; }
+  .stat .l { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
+  .stat .v { font-size:16px; font-weight:600; font-variant-numeric:tabular-nums; }
+  .scorebar { display:flex; gap:4px; flex-wrap:wrap; margin:14px 0 4px; }
+  .scorebar .cell { display:flex; flex-direction:column; align-items:center; justify-content:center;
+    min-width:74px; border-radius:8px; padding:7px 6px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .scorebar .cell small { font-weight:600; font-size:10px; opacity:.85; letter-spacing:.03em; text-transform:uppercase; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:18px 22px; margin-top:18px; }
+  .card.sharia { border-left:4px solid var(--accent); }
+  .fiche h2 { font-size:14px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); font-weight:600; margin:28px 0 10px; padding-bottom:8px; border-bottom:1px solid var(--grid); }
+  .fiche h3 { font-size:16px; margin:20px 0 8px; }
+  .fiche blockquote { margin:10px 0; padding:10px 14px; border-left:3px solid var(--accent); background:var(--accent-wash); border-radius:0 8px 8px 0; font-size:14px; }
+  .fiche hr { border:none; border-top:1px solid var(--grid); margin:22px 0; }
+  .fiche ul, .fiche ol { padding-left:22px; font-size:14.5px; }
+  .fiche li { margin:4px 0; }
+  .fiche p { font-size:14.5px; }
+  .fiche p.muted { color:var(--muted); font-size:12.5px; }
+  .tblwrap { overflow-x:auto; margin:10px 0; }
+  table { border-collapse:collapse; width:100%; font-size:13.5px; }
+  th { text-align:left; font-size:11.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:600; padding:7px 12px 7px 0; border-bottom:1px solid var(--grid); white-space:nowrap; }
+  td { padding:8px 12px 8px 0; border-bottom:1px solid var(--grid); vertical-align:top; }
+  tr:last-child td { border-bottom:none; }
+  .next { margin-top:14px; padding:12px 14px; border-radius:8px; background:var(--accent-wash); font-size:14px; }
+  footer { margin-top:36px; font-size:12px; color:var(--muted); }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap" style="max-width:1080px">
+  <nav class="topnav"><span><a href="../Recap_dashboard.html">← Vue d'ensemble</a></span></nav>
+  <p class="eyebrow">Portefeuille · Fiches détaillées</p>
+  <h1>Une page par société</h1>
+  <p class="sub">39 sociétés, triées par score global · cliquer sur un nom pour ouvrir sa fiche</p>
+  <div class="card"><div class="tblwrap"><table>
+    <thead><tr><th>Société</th><th>Score</th><th>Secteur</th><th>Cours</th><th>Statut</th><th>Prochain RDV</th></tr></thead>
+    <tbody><tr>
+    <td style="white-space:nowrap"><a href="Microsoft.html" style="font-weight:600;text-decoration:none">🇺🇸 Microsoft</a></td>
+    <td><div style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:28px;border-radius:6px;font-weight:700;background:rgba(var(--good-rgb),0.71);color:#ffffff">8,7</div></td>
+    <td>Software / Cloud</td>
+    <td style="white-space:nowrap">401,10 $</td>
+    <td><span class="chip good">🟢 Qualité en solde — check 29/07</span></td>
+    <td style="white-space:nowrap">2026-07-29 FY26 Q4</td>
+  </tr><tr>
+    <td style="white-space:nowrap"><a href="Hermes.html" style="font-weight:600;text-decoration:none">🇫🇷 Hermès</a></td>
+    <td><div style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:28px;border-radius:6px;font-weight:700;background:rgba(var(--good-rgb),0.66);color:#ffffff">8,4</div></td>
+    <td>Luxe</td>
+    <td style="white-space:nowrap">1 641,50 €</td>
+    <td><span class="chip good">🟦 Construction progressive possible</span></td>
+    <td style="white-space:nowrap">2026-07-29 Résultats S1 (9h Paris)</td>
+  </tr><tr>
+    <td style="white-space:nowrap"><a href="TSMC.html" style="font-weight:600;text-decoration:none">🇹🇼 TSMC</a></td>
+    <td><div style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:28px;border-radius:6px;font-weight:700;background:rgba(var(--good-rgb),0.56);color:#ffffff">7,9</div></td>
+    <td>Semi-conducteurs</td>
+    <td style="white-space:nowrap">398,37 $</td>
+    <td><span class="chip good">🟢 Q2 record — dimensionner le risque Taïwan</span></td>
+    <td style="white-space:nowrap">2026-10-15 Résultats Q3</td>
+  </tr><tr>
+    <td style="white-space:nowrap"><a href="NovoNordisk.html" style="font-weight:600;text-decoration:none">🇩🇰 Novo Nordisk</a></td>
+    <td><div style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:28px;border-radius:6px;font-weight:700;background:rgba(var(--good-rgb),0.54);color:#ffffff">7,7</div></td>
+    <td>Santé</td>
+    <td style="white-space:nowrap">335,80 DKK</td>
+    <td><span class="chip good">🟢 Entrée progressive possible</span></td>
+    <td style="white-space:nowrap">2026-08-05 Résultats T2 (+ acompte dividende 14/08)</td>
+  </tr><tr>
+    <td style="white-space:nowrap"><a href="Nvidia.html" style="font-weight:600;text-decoration:none">🇺🇸 Nvidia</a></td>
+    <td><div style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:28px;border-radius:6px;font-weight:700;background:rgba(var(--good-rgb),0.54);color:#ffffff">7,7</div></td>
+    <td>Semi-conducteurs</td>
+    <td style="white-space:nowrap">202,81 $</td>
+    <td><span class="chip good">🟢 Position modérée possible</span></td>
+    <td style="white-space:nowrap">2026-08-26 Q2 FY27</td>
+  </tr><tr>
+    <td style="white-space:nowrap"><a href="EliLilly.html" style="font-weight:600;text-decoration:none">🇺🇸 Eli Lilly</a></td>
+    <td><div style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:28px;border-radius:6px;font-weight:700;background:rgba(var(--good-rgb),0.54);color:#ffffff">7,7</div></td>
+    <td>Santé</td>
+    <td style="white-space:nowrap">1 173,00 $</td>
+    <td><span class="chip warn">⏸️ Croissance 10/10 — valo exigeante</span></td>
+    <td style="white-space:nowrap">2026-08-05 Résultats Q2</td>
+  </tr><tr>
+    <td style="white-space:nowrap"><a href="Ferrari.html" style="font-weight:600;text-decoration:none">🇮🇹 Ferrari</a></td>
+    <td><div style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:28px;border-radius:6px;font-weight:700;background:rgba(var(--good-rgb),0.54);color:#ffffff">7,7</div></td>
+    <td>Luxe</td>
+    <td style="white-space:nowrap">339,35 €</td>
+    <td><span class="chip good">🟦 Construction progressive sur repli</span></td>
+    <td style="white-space:nowrap">2026-07-30 Résultats Q2</td>
+  </tr><tr>
+    <td style="white-space:nowrap"><a href="Inditex.html" style="font-weight:600;text-decoration:none">🇪🇸 Inditex</a></td>
+    <td><div style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:28px;border-radius:6px;font-weight:700;background:rgba(var(--good-rgb),0.54);color:#ffffff">7,7</div></td>
+    <td>Consommation</td>
+    <td style="white-space:nowrap">54,16 €</td>
+    <td><span class="chip good">🟦 Accumulation possible</span></td>
+    <td style="white-space:nowrap">mi-septembre 2026 Résultats S1 2026-27</td>
+  </tr><tr>
+    <td style="white-space:nowrap"><a href="Essilor.html" style="font-weight:600;text-decoration:none">🇫🇷 EssilorLuxottica</a></td>
+    <td><div style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:28px;border-radius:6px;font-weight:700;background:rgba(var(--good-rgb),0.51);color:#ffffff">7,6</div></td>
+    <td>Santé</td>
+    <td style="white-space:nowrap">166,70 €</td>
+    <td><span class="chip warn">⏸️ Attendre S1 avant renfort</span></td>
+    <td style="white-space:nowrap">2026-07-28 Résultats S1</td>
+  </tr><tr>
+    <td style="white-space:nowrap"><a href="ASML.html" style="font-weight:600;text-decoration:none">🇳🇱 ASML</a></td>
+    <td><div style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:28px;border-radius:6px;font-weight:700;background:rgba(var(--good-rgb),0.51);color:#ffffff">7,6</div></td>
+    <td>Semi-conducteurs</td>
+    <td style="white-space:nowrap">1 537 €</td>
+    <td><span class="chip warn">⏸️ Exceptionnel mais cher — sur repli</span></td>
+    <td style="white-space:nowrap">mi-octobre 2026 Résultats T3</td>
+  </tr><tr>
+    <td style="white-space:nowrap"><a href="JNJ.html" style="font-weight:600;text-decoration:none">🇺🇸 Johnson &amp; Johnson</a></td>
+    <td><div style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:28px;border-radius:6px;font-weight:700;background:rgba(var(--good-rgb),0.51);color:#ffffff">7,6</div></td>
+    <td>Santé</td>
+    <td style="white-space:nowrap">253,85 $</td>
+    <td><span class="chip good">🟦 Accumulation possible</span></td>
+    <td style="white-space:nowrap">mi-octobre 2026 Résultats Q3</td>
+  </tr><tr>
+    <td style="white-space:nowrap"><a href="SAP.html" style="font-weight:600;text-decoration:none">🇩🇪 SAP</a></td>
+    <td><div style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:28px;border-radius:6px;font-weight:700;background:rgba(var(--good-rgb),0.51);color:#ffffff">7,6</div></td>
+    <td>Software / Cloud</td>
+    <td style="white-space:nowrap">136,44 €</td>
+    <td><span class="chip good">🟢 Dérating à confirmer — check 23/07</span></td>
+    <td style="white-space:nowrap">2026-07-23 Résultats Q2</td>
+  </tr><tr>
+    <td style="white-space:nowrap"><a href="Safran.html" style="font-weight:600;text-decoration:none">🇫🇷 Safran</a></td>
+    <td><div style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:28px;border-radius:6px;font-weight:700;background:rgba(var(--good-rgb),0.51);color:#ffffff">7,6</div></td>
+    <td>Industrie</td>
+    <td style="white-space:nowrap">329,50 €</td>
+    <td><span class="chip serious">⚠️ ☪️ Trancher la question défense d'abord</span></td>
+    <td style="white-space:nowrap">2026-07-28 Résultats S1</td>
+  </tr><tr>
+    <td style="white-space:nowrap"><a href="Broadcom.html" style="font-weight:600;text-decoration:none">🇺🇸 Broadcom</a></td>
+    <td><div style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:28px;border-radius:6px;font-weight:700;background:rgba(var(--good-rgb),0.51);color:#ffffff">7,6</div></td>
+    <td>Semi-conducteurs</td>
+    <td style="white-space:nowrap">370,16 $</td>
+    <td><span class="chip warn">⏸️ Croissance explosive — déjà payée</span></td>
+    <td style="white-space:nowrap">~2026-09-02 Résultats Q3 FY26</td>
+  </tr><tr>
+    <td style="white-space:nowrap"><a href="AirLiquide.html" style="font-weight:600;text-decoration:none">🇫🇷 Air Liquide</a></td>
+    <td><div style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:28px;border-radius:6px;font-weight:700;background:rgba(var(--good-rgb),0.49);color:var(--ink)">7,4</div></td>
+    <td>Industrie</td>
+    <td style="white-space:nowrap">176,46 €</td>
+    <td><span class="chip good">🟦 Accumulation régulière</span></td>
+    <td style="white-space:nowrap">2026-07-28 Résultats S1</td>
+  </tr><tr>
+    <td style="white-space:nowrap"><a href="Vinci.html" style="font-weight:600;text-decoration:none">🇫🇷 Vinci</a></td>
+    <td><div style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:28px;border-radius:6px;font-weight:700;background:rgba(var(--good-rgb),0.49);color:var(--ink)">7,4</div></td>
+    <td>Infrastructures / Énergie</td>
+    <td style="white-space:nowrap">117,95 €</td>
+    <td><span class="chip good">🟢 ☪️ Validée — top rendement de la liste</span></td>
+    <td style="white-space:nowrap">fin juillet 2026 Résultats S1 (~31/07)</td>
+  </tr><tr>
+    <td style="white-space:nowrap"><a href="Loreal.html" style="font-weight:600;text-decoration:none">🇫🇷 L'Oréal</a></td>
+    <td><div style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:28px;border-radius:6px;font-weight:700;background:rgba(var(--good-rgb),0.49);color:var(--ink)">7,4</div></td>
+    <td>Consommation</td>
+    <td style="white-space:nowrap">379,65 €</td>
+    <td><span class="chip good">🟦 Accumulation sur repli</span></td>
+    <td style="white-space:nowrap">2026-07-29 Résultats S1</td>
+  </tr><tr>
+    <td style="white-space:nowrap"><a href="Schneider.html" style="font-weight:600;text-decoration:none">🇫🇷 Schneider Electric</a></td>
+    <td><div style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:28px;border-radius:6px;font-weight:700;background:rgba(var(--good-rgb),0.46);color:var(--ink)">7,3</div></td>
+    <td>Industrie</td>
+    <td style="white-space:nowrap">264,35 €</td>
+    <td><span class="chip warn">⏸️ Qualité chère — attendre S1 ou repli</span></td>
+    <td style="white-space:nowrap">2026-07-30 Résultats S1</td>
+  </tr><tr>
+    <td style="white-space:nowrap"><a href="Legrand.html" style="font-weight:600;text-decoration:none">🇫🇷 Legrand</a></td>
+    <td><div style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:28px;border-radius:6px;font-weight:700;background:rgba(var(--good-rgb),0.46);color:var(--ink)">7,3</div></td>
+    <td>Industrie</td>
+    <td style="white-space:nowrap">145,75 €</td>
+    <td><span class="chip warn">⏸️ Cher — attendre repli ou S1</span></td>
+    <td style="white-space:nowrap">~2026-07-31 Résultats S1 (à confirmer)</td>
+  </tr><tr>
+    <td style="white-space:nowrap"><a href="GTT.html" style="font-weight:600;text-decoration:none">🇫🇷 GTT</a></td>
+    <td><div style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:28px;border-radius:6px;font-weight:700;background:rgba(var(--good-rgb),0.46);color:var(--ink)">7,3</div></td>
+    <td>Infrastructures / Énergie</td>
+    <td style="white-space:nowrap">192,50 €</td>
+    <td><span class="chip good">🟢 Monopole + rendement</span></td>
+    <td style="white-space:nowrap">2026-07-28 Résultats S1</td>
+  </tr><tr>
+    <td style="white-space:nowrap"><a href="Constellation.html" style="font-weight:600;text-decoration:none">🇺🇸 Constellation Energy</a></td>
+    <td><div style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:28px;border-radius:6px;font-weight:700;background:rgba(var(--good-rgb),0.44);color:var(--ink)">7,1</div></td>
+    <td>Infrastructures / Énergie</td>
+    <td style="white-space:nowrap">252,39 $</td>
+    <td><span class="chip good">🟢 Entrée progressive possible</span></td>
+    <td style="white-space:nowrap">2026-08-06 Résultats Q2</td>
+  </tr><tr>
+    <td style="white-space:nowrap"><a href="Uber.html" style="font-weight:600;text-decoration:none">🇺🇸 Uber</a></td>
+    <td><div style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:28px;border-radius:6px;font-weight:700;background:rgba(var(--good-rgb),0.44);color:var(--ink)">7,1</div></td>
+    <td>Plateformes / Mobilité</td>
+    <td style="white-space:nowrap">72,46 $</td>
+    <td><span class="chip good">🟢 Valo raisonnable — risque robotaxi</span></td>
+    <td style="white-space:nowrap">~début août 2026 Résultats Q2 (à confirmer)</td>
+  </tr><tr>
+    <td style="white-space:nowrap"><a href="Qualcomm.html" style="font-weight:600;text-decoration:none">🇺🇸 Qualcomm</a></td>
+    <td><div style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:28px;border-radius:6px;font-weight:700;background:rgba(var(--good-rgb),0.44);color:var(--ink)">7,1</div></td>
+    <td>Semi-conducteurs</td>
+    <td style="white-space:nowrap">172,01 $</td>
+    <td><span class="chip good">🟢 Value edge AI — check 29/07</span></td>
+    <td style="white-space:nowrap">2026-07-29 Résultats Q3 FY26</td>
+  </tr><tr>
+    <td style="white-space:nowrap"><a href="ETF_HSBC_Islamic.html" style="font-weight:600;text-decoration:none">🌍 ETF HSBC World Islamic</a></td>
+    <td><div style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:28px;border-radius:6px;font-weight:700;background:rgba(var(--good-rgb),0.44);color:var(--ink)">7,1</div></td>
+    <td>ETF / Diversifié</td>
+    <td style="white-space:nowrap">382 lignes</td>
+    <td><span class="chip good">🟦 Socle passif — gérer l'overlap</span></td>
+    <td style="white-space:nowrap">Rebalancements MSCI trimestriels (~août, ~novembre)</td>
+  </tr><tr>
+    <td style="white-space:nowrap"><a href="Sanofi.html" style="font-weight:600;text-decoration:none">🇫🇷 Sanofi</a></td>
+    <td><div style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:28px;border-radius:6px;font-weight:700;background:rgba(var(--good-rgb),0.41);color:var(--ink)">7,0</div></td>
+    <td>Santé</td>
+    <td style="white-space:nowrap">75,49 €</td>
+    <td><span class="chip good">🟦 Accumulation possible &lt; 80 €</span></td>
+    <td style="white-space:nowrap">2026-07-30 Résultats Q2</td>
+  </tr><tr>
+    <td style="white-space:nowrap"><a href="Moncler.html" style="font-weight:600;text-decoration:none">🇮🇹 Moncler</a></td>
+    <td><div style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:28px;border-radius:6px;font-weight:700;background:rgba(var(--good-rgb),0.41);color:var(--ink)">7,0</div></td>
+    <td>Luxe</td>
+    <td style="white-space:nowrap">52,08 €</td>
+    <td><span class="chip good">🟦 Position modérée possible</span></td>
+    <td style="white-space:nowrap">fin juillet 2026 Résultats S1 (à confirmer)</td>
+  </tr><tr>
+    <td style="white-space:nowrap"><a href="SKHynix.html" style="font-weight:600;text-decoration:none">🇰🇷 SK Hynix</a></td>
+    <td><div style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:28px;border-radius:6px;font-weight:700;background:rgba(var(--good-rgb),0.41);color:var(--ink)">7,0</div></td>
+    <td>Mémoire / Stockage</td>
+    <td style="white-space:nowrap">1 842 000 ₩</td>
+    <td><span class="chip good">🟢 Leader HBM — taille contenue</span></td>
+    <td style="white-space:nowrap">2026-07-29 Résultats T2 (9h Séoul)</td>
+  </tr><tr>
+    <td style="white-space:nowrap"><a href="Danone.html" style="font-weight:600;text-decoration:none">🇫🇷 Danone</a></td>
+    <td><div style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:28px;border-radius:6px;font-weight:700;background:rgba(var(--good-rgb),0.36);color:var(--ink)">6,7</div></td>
+    <td>Consommation</td>
+    <td style="white-space:nowrap">72,18 €</td>
+    <td><span class="chip good">🟦 Accumulation tranquille</span></td>
+    <td style="white-space:nowrap">2026-07-29 Résultats S1 (7h30)</td>
+  </tr><tr>
+    <td style="white-space:nowrap"><a href="Vusion.html" style="font-weight:600;text-decoration:none">🇫🇷 Vusion</a></td>
+    <td><div style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:28px;border-radius:6px;font-weight:700;background:rgba(var(--good-rgb),0.34);color:var(--ink)">6,6</div></td>
+    <td>Tech retail / IoT</td>
+    <td style="white-space:nowrap">115,90 €</td>
+    <td><span class="chip good">🟢 Position modérée</span></td>
+    <td style="white-space:nowrap">2026-07-30 Résultats S1</td>
+  </tr><tr>
+    <td style="white-space:nowrap"><a href="TotalEnergies.html" style="font-weight:600;text-decoration:none">🇫🇷 TotalEnergies</a></td>
+    <td><div style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:28px;border-radius:6px;font-weight:700;background:rgba(var(--good-rgb),0.34);color:var(--ink)">6,6</div></td>
+    <td>Infrastructures / Énergie</td>
+    <td style="white-space:nowrap">≈ 70,94 €</td>
+    <td><span class="chip good">🟢 Ligne de rendement — check 23/07</span></td>
+    <td style="white-space:nowrap">2026-07-23 Résultats Q2 (avant bourse)</td>
+  </tr><tr>
+    <td style="white-space:nowrap"><a href="Spie.html" style="font-weight:600;text-decoration:none">🇫🇷 SPIE</a></td>
+    <td><div style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:28px;border-radius:6px;font-weight:700;background:rgba(var(--good-rgb),0.34);color:var(--ink)">6,6</div></td>
+    <td>Industrie</td>
+    <td style="white-space:nowrap">52,55 €</td>
+    <td><span class="chip warn">⏸️ Proche des plus hauts — attendre S1</span></td>
+    <td style="white-space:nowrap">2026-07-30 Résultats S1</td>
+  </tr><tr>
+    <td style="white-space:nowrap"><a href="Michelin.html" style="font-weight:600;text-decoration:none">🇫🇷 Michelin</a></td>
+    <td><div style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:28px;border-radius:6px;font-weight:700;background:rgba(var(--good-rgb),0.34);color:var(--ink)">6,6</div></td>
+    <td>Industrie</td>
+    <td style="white-space:nowrap">≈ 34,22 €</td>
+    <td><span class="chip good">🟦 Accumulation sur repli — check 27/07</span></td>
+    <td style="white-space:nowrap">2026-07-27 Résultats S1 (17h45)</td>
+  </tr><tr>
+    <td style="white-space:nowrap"><a href="Micron.html" style="font-weight:600;text-decoration:none">🇺🇸 Micron</a></td>
+    <td><div style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:28px;border-radius:6px;font-weight:700;background:rgba(var(--good-rgb),0.34);color:var(--ink)">6,6</div></td>
+    <td>Mémoire / Stockage</td>
+    <td style="white-space:nowrap">853,20 $</td>
+    <td><span class="chip serious">⚠️ Pic de cycle — taille réduite</span></td>
+    <td style="white-space:nowrap">2026-09-29 Résultats Q4 FY26</td>
+  </tr><tr>
+    <td style="white-space:nowrap"><a href="Chevron.html" style="font-weight:600;text-decoration:none">🇺🇸 Chevron</a></td>
+    <td><div style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:28px;border-radius:6px;font-weight:700;background:rgba(var(--good-rgb),0.29);color:var(--ink)">6,3</div></td>
+    <td>Infrastructures / Énergie</td>
+    <td style="white-space:nowrap">183,80 $</td>
+    <td><span class="chip good">🟦 Rendement — dimensionner avec TTE</span></td>
+    <td style="white-space:nowrap">2026-07-31 Résultats Q2 (call 11h ET)</td>
+  </tr><tr>
+    <td style="white-space:nowrap"><a href="WesternDigital.html" style="font-weight:600;text-decoration:none">🇺🇸 Western Digital</a></td>
+    <td><div style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:28px;border-radius:6px;font-weight:700;background:rgba(var(--good-rgb),0.26);color:var(--ink)">6,1</div></td>
+    <td>Mémoire / Stockage</td>
+    <td style="white-space:nowrap">475,51 $</td>
+    <td><span class="chip serious">⚠️ Pic de cycle — entrée progressive</span></td>
+    <td style="white-space:nowrap">~2026-08-05 Résultats Q4 FY26</td>
+  </tr><tr>
+    <td style="white-space:nowrap"><a href="Engie.html" style="font-weight:600;text-decoration:none">🇫🇷 Engie</a></td>
+    <td><div style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:28px;border-radius:6px;font-weight:700;background:rgba(var(--good-rgb),0.21);color:var(--ink)">5,9</div></td>
+    <td>Infrastructures / Énergie</td>
+    <td style="white-space:nowrap">26,65 €</td>
+    <td><span class="chip crit">❌ ☪️ Non conforme — veille uniquement</span></td>
+    <td style="white-space:nowrap">~2026-07-31 Résultats S1 (à confirmer)</td>
+  </tr><tr>
+    <td style="white-space:nowrap"><a href="Riber.html" style="font-weight:600;text-decoration:none">🇫🇷 Riber</a></td>
+    <td><div style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:28px;border-radius:6px;font-weight:700;background:rgba(var(--crit-rgb),0.09);color:var(--ink)">4,9</div></td>
+    <td>Semi-conducteurs</td>
+    <td style="white-space:nowrap">11,24 €</td>
+    <td><span class="chip crit">🔴 Spéculatif — momentum IA à digérer</span></td>
+    <td style="white-space:nowrap">fin juillet 2026 CA S1 (à confirmer)</td>
+  </tr><tr>
+    <td style="white-space:nowrap"><a href="Beneteau.html" style="font-weight:600;text-decoration:none">🇫🇷 Bénéteau</a></td>
+    <td><div style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:28px;border-radius:6px;font-weight:700;background:rgba(var(--crit-rgb),0.11);color:var(--ink)">4,7</div></td>
+    <td>Consommation</td>
+    <td style="white-space:nowrap">7,83 €</td>
+    <td><span class="chip crit">🔴 Pari contrarian — attendre confirmation</span></td>
+    <td style="white-space:nowrap">fin juillet 2026 CA S1 (à confirmer)</td>
+  </tr><tr>
+    <td style="white-space:nowrap"><a href="Soitec.html" style="font-weight:600;text-decoration:none">🇫🇷 Soitec</a></td>
+    <td><div style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:28px;border-radius:6px;font-weight:700;background:rgba(var(--crit-rgb),0.16);color:var(--ink)">4,4</div></td>
+    <td>Semi-conducteurs</td>
+    <td style="white-space:nowrap">87,34 €</td>
+    <td><span class="chip crit">🔴 Spéculatif — pas d'achat momentum</span></td>
+    <td style="white-space:nowrap">fin juillet 2026 CA T1 2026-27</td>
+  </tr></tbody>
+  </table></div></div>
+  <footer>Généré par <code>tools/generate_pages.js</code> · Ne constitue pas un conseil en investissement.</footer>
+</div>
+</body>
+</html>

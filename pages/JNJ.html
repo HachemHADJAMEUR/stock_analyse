@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Johnson &amp; Johnson — fiche détaillée</title>
+<style>
+  :root {
+    --page:#f9f9f7; --surface:#fcfcfb; --ink:#0b0b0b; --ink-2:#52514e; --muted:#898781;
+    --grid:#e1e0d9; --border:rgba(11,11,11,.10);
+    --accent:#2a78d6; --accent-wash:rgba(42,120,214,.10);
+    --good-rgb:12,163,12; --crit-rgb:208,59,59; --good:#0ca30c; --good-text:#006300;
+    --warning:#fab219; --serious:#ec835a; --critical:#d03b3b;
+    --chip-good-bg:rgba(12,163,12,.12); --chip-warn-bg:rgba(250,178,25,.16);
+    --chip-serious-bg:rgba(236,131,90,.16); --chip-crit-bg:rgba(208,59,59,.12);
+  }
+  @media (prefers-color-scheme: dark) { :root {
+    --page:#0d0d0d; --surface:#1a1a19; --ink:#fff; --ink-2:#c3c2b7; --muted:#898781;
+    --grid:#2c2c2a; --border:rgba(255,255,255,.10);
+    --accent:#3987e5; --accent-wash:rgba(57,135,229,.14);
+    --good-text:#0ca30c; --chip-good-bg:rgba(12,163,12,.18); --chip-crit-bg:rgba(208,59,59,.20);
+  } }
+  :root[data-theme="dark"] {
+    --page:#0d0d0d; --surface:#1a1a19; --ink:#fff; --ink-2:#c3c2b7; --muted:#898781;
+    --grid:#2c2c2a; --border:rgba(255,255,255,.10);
+    --accent:#3987e5; --accent-wash:rgba(57,135,229,.14);
+    --good-text:#0ca30c; --chip-good-bg:rgba(12,163,12,.18); --chip-crit-bg:rgba(208,59,59,.20);
+  }
+  :root[data-theme="light"] {
+    --page:#f9f9f7; --surface:#fcfcfb; --ink:#0b0b0b; --ink-2:#52514e; --muted:#898781;
+    --grid:#e1e0d9; --border:rgba(11,11,11,.10);
+    --accent:#2a78d6; --accent-wash:rgba(42,120,214,.10); --good-text:#006300;
+    --chip-good-bg:rgba(12,163,12,.12); --chip-crit-bg:rgba(208,59,59,.12);
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--page); color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:900px; margin:0 auto; padding:32px 20px 64px; }
+  .topnav { display:flex; justify-content:space-between; gap:10px; font-size:13px; margin-bottom:18px; flex-wrap:wrap; }
+  .topnav a { color:var(--accent); text-decoration:none; }
+  .topnav a:hover { text-decoration:underline; }
+  .eyebrow { font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); font-weight:600; margin:0 0 6px; }
+  h1 { font-size:clamp(26px,4.5vw,36px); line-height:1.15; margin:0 0 4px; letter-spacing:-.01em; }
+  .sub { color:var(--ink-2); margin:0 0 4px; font-size:14px; }
+  .profile { display:inline-block; font-size:12.5px; font-weight:600; background:var(--accent-wash); border-radius:999px; padding:3px 12px; margin:8px 0 4px; }
+  .price-row { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin:10px 0 2px; }
+  .price { font-size:34px; font-weight:600; line-height:1; }
+  .delta { font-size:14px; font-weight:600; color:var(--ink-2); }
+  .asof { font-size:12.5px; color:var(--muted); margin-bottom:8px; }
+  .chip { display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600; border-radius:999px; padding:3px 12px; white-space:nowrap; }
+  .chip::before { content:""; width:7px; height:7px; border-radius:50%; }
+  .chip.good { background:var(--chip-good-bg); } .chip.good::before { background:var(--good); }
+  .chip.warn { background:var(--chip-warn-bg); } .chip.warn::before { background:var(--warning); }
+  .chip.serious { background:var(--chip-serious-bg); } .chip.serious::before { background:var(--serious); }
+  .chip.crit { background:var(--chip-crit-bg); } .chip.crit::before { background:var(--critical); }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; margin:16px 0; }
+  .stat { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:10px 12px; }
+  .stat .l { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
+  .stat .v { font-size:16px; font-weight:600; font-variant-numeric:tabular-nums; }
+  .scorebar { display:flex; gap:4px; flex-wrap:wrap; margin:14px 0 4px; }
+  .scorebar .cell { display:flex; flex-direction:column; align-items:center; justify-content:center;
+    min-width:74px; border-radius:8px; padding:7px 6px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .scorebar .cell small { font-weight:600; font-size:10px; opacity:.85; letter-spacing:.03em; text-transform:uppercase; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:18px 22px; margin-top:18px; }
+  .card.sharia { border-left:4px solid var(--accent); }
+  .fiche h2 { font-size:14px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); font-weight:600; margin:28px 0 10px; padding-bottom:8px; border-bottom:1px solid var(--grid); }
+  .fiche h3 { font-size:16px; margin:20px 0 8px; }
+  .fiche blockquote { margin:10px 0; padding:10px 14px; border-left:3px solid var(--accent); background:var(--accent-wash); border-radius:0 8px 8px 0; font-size:14px; }
+  .fiche hr { border:none; border-top:1px solid var(--grid); margin:22px 0; }
+  .fiche ul, .fiche ol { padding-left:22px; font-size:14.5px; }
+  .fiche li { margin:4px 0; }
+  .fiche p { font-size:14.5px; }
+  .fiche p.muted { color:var(--muted); font-size:12.5px; }
+  .tblwrap { overflow-x:auto; margin:10px 0; }
+  table { border-collapse:collapse; width:100%; font-size:13.5px; }
+  th { text-align:left; font-size:11.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:600; padding:7px 12px 7px 0; border-bottom:1px solid var(--grid); white-space:nowrap; }
+  td { padding:8px 12px 8px 0; border-bottom:1px solid var(--grid); vertical-align:top; }
+  tr:last-child td { border-bottom:none; }
+  .next { margin-top:14px; padding:12px 14px; border-radius:8px; background:var(--accent-wash); font-size:14px; }
+  footer { margin-top:36px; font-size:12px; color:var(--muted); }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav">
+    <span><a href="index.html">📊 Index</a> · <a href="../Recap_dashboard.html">Vue d'ensemble</a></span>
+    <span><a href="ASML.html">← ASML</a> · <a href="SAP.html">SAP →</a></span>
+  </nav>
+  <header>
+    <p class="eyebrow">Santé · 🇺🇸 États-Unis</p>
+    <h1>🇺🇸 Johnson &amp; Johnson <span style="font-size:16px;color:var(--ink-2);font-weight:600">· 7,6/10</span></h1>
+    <p class="sub">JNJ · NYSE · PEA ❌ (CTO)</p>
+    <span class="profile">🏥 Défensif santé — Dividend King</span>
+    <div class="price-row">
+      <span class="price">253,85 $</span>
+      <span class="delta">proche record (269 $)</span>
+      <span class="chip good">🟦 Accumulation possible</span>
+    </div>
+    <div class="asof">Mi-07/2026 · Q2 publié : BPA 2,90 $ &gt; attentes, guidance relevée</div>
+  </header>
+
+  <div class="stats"><div class="stat"><div class="l">Capitalisation</div><div class="v">≈ 610 Md$</div></div><div class="stat"><div class="l">PER</div><div class="v">≈ 27,6×</div></div><div class="stat"><div class="l">Rendement</div><div class="v">≈ 2,1 %</div></div><div class="stat"><div class="l">Dividende</div><div class="v">64 ans de hausse</div></div></div>
+
+  <div class="scorebar"><div class="cell" style="background:rgba(var(--good-rgb),0.59);color:#ffffff"><small>Business</small>8</div><div class="cell" style="background:rgba(var(--good-rgb),0.59);color:#ffffff"><small>Moat</small>8</div><div class="cell" style="background:rgba(var(--good-rgb),0.76);color:#ffffff"><small>Résilience</small>9</div><div class="cell" style="background:rgba(var(--good-rgb),0.24);color:var(--ink)"><small>Croissance</small>6</div><div class="cell" style="background:rgba(var(--good-rgb),0.59);color:#ffffff"><small>Rentabilité</small>8</div><div class="cell" style="background:rgba(var(--good-rgb),0.24);color:var(--ink)"><small>Valorisation</small>6</div><div class="cell" style="background:rgba(var(--good-rgb),0.59);color:#ffffff"><small>Risque</small>8</div><div class="cell" style="background:rgba(var(--good-rgb),0.51);color:#ffffff"><small>Global</small>7,6</div></div>
+  <p class="asof">Scorecard /10 — 🟢 &gt; 5 &gt; 🔴 · Risque : 10 = peu risqué · Global = moyenne des 7 critères</p>
+
+  <div class="card">
+    <div class="tblwrap"><table><tbody><tr><td style="color:var(--muted);white-space:nowrap;font-size:12.5px">Croissance</td><td>≈ +4-6 %/an — pharma innovante + medtech</td></tr><tr><td style="color:var(--muted);white-space:nowrap;font-size:12.5px">Point fort</td><td>Résilience 9/10, bilan forteresse</td></tr><tr><td style="color:var(--muted);white-space:nowrap;font-size:12.5px">Point faible</td><td>Croissance modérée, litiges récurrents aux US</td></tr></tbody></table></div>
+    <div class="next">📅 <strong>Mi-oct. — Résultats Q3</strong> : pharma/medtech, litiges, guidance</div>
+  </div>
+
+  <div class="card sharia">☪️ <strong>Charia :</strong> ok (dette/capi ~6%)</div>
+  <div class="card">📝 <strong>Notes du dernier snapshot (2026-07-17) :</strong> Record 269$. Q2 publié mi-07: BPA 2,90 &gt; 2,84 attendu, CA 25,31 Md &gt; 25,06. Guidance relevée. 64e année de hausse du dividende (1,34/trim).</div>
+
+  <div class="fiche">
+    <h2 style="margin-top:36px">📄 Fiche complète (fiches/JNJ_analyse.md)</h2>
+    <blockquote><strong>Analyse initiale : 17/07/2026</strong> · Source : recherche web · Vue d'ensemble : <code>../RECAP.md</code><br>Thèse : <strong>le défensif santé américain de référence — 64 ans de dividende en hausse, bilan forteresse</strong><br>✅ Filtre charia : santé (pharma/medtech), dette/capitalisation ≈ 6 %</blockquote>
+<hr>
+<h3>1. Identité</h3>
+<div class="tblwrap"><table><thead><tr><th>Élément</th><th>Valeur</th><th>Interprétation</th></tr></thead><tbody><tr><td>Société</td><td>Johnson &amp; Johnson</td><td>Santé diversifiée : pharma innovante + medtech</td></tr><tr><td>Ticker</td><td>JNJ (NYSE)</td><td>⚠️ <strong>NON éligible PEA</strong> — nécessite un CTO</td></tr><tr><td>Secteur</td><td>Santé / Pharma / MedTech</td><td>Ultra-défensif</td></tr><tr><td>Prix (mi-07/2026)</td><td><strong>253,85 $</strong></td><td>Proche du record historique (269 $)</td></tr><tr><td>Capitalisation</td><td>≈ 610 Md$</td><td></td></tr><tr><td>PER</td><td>≈ 27,6× (trailing)</td><td>Premium défensif</td></tr><tr><td>Rendement</td><td>≈ 2,1 % (5,36 $/an)</td><td><strong>64ᵉ année consécutive de hausse</strong> (Dividend King)</td></tr></tbody></table></div>
+<h3>2. Business &amp; moat</h3>
+<ul><li><strong>Métier</strong> : médicaments innovants (immunologie, oncologie…) + dispositifs médicaux (chirurgie, orthopédie, vision — concurrent/partenaire d'Essilor sur certains segments).</li><li><strong>Moat</strong> : brevets + pipeline R&amp;D massif, échelle mondiale, marques médicales, notation crédit parmi les meilleures du monde (bilan « forteresse »).</li><li><strong>Q2 2026 (publié mi-juillet) : au-dessus des attentes</strong> — BPA 2,90 $ (vs 2,84 $ attendu), CA 25,31 Md$ (vs 25,06 attendu), <strong>guidance annuelle relevée</strong> (lancements Innovative Medicine et MedTech, pipeline, acquisitions).</li><li><strong>Dividende</strong> : relevé de 3,1 % en avril 2026 (1,34 $/trimestre) — 64 ans de hausses consécutives.</li></ul>
+<h3>3. Scorecard (/10)</h3>
+<div class="tblwrap"><table><thead><tr><th>Business</th><th>Moat</th><th>Résilience</th><th>Croissance</th><th>Rentabilité</th><th>Valorisation</th><th>Risque global</th></tr></thead><tbody><tr><td>8</td><td>8</td><td><strong>9</strong></td><td>6</td><td>8</td><td>6</td><td>8</td></tr></tbody></table></div>
+<p><em>L'équivalent américain d'Air Liquide dans la liste : résilience et dividende avant tout.</em></p>
+<h3>4. Risques</h3>
+<div class="tblwrap"><table><thead><tr><th>Risque</th><th>Gravité</th><th>Note</th></tr></thead><tbody><tr><td>Falaises de brevets (Stelara…)</td><td>Moyenne</td><td>Compensées par le pipeline jusqu'ici</td></tr><tr><td>Litiges (talc, opioïdes — historique)</td><td>Moyenne</td><td>Provisionnés, mais récurrents aux US</td></tr><tr><td>Pression prix médicaments US</td><td>Moyenne</td><td>Risque politique permanent</td></tr><tr><td>Croissance modérée</td><td>Faible</td><td>~4-6 %/an — c'est un défensif, pas une croissance</td></tr><tr><td>Change €/$ + hors PEA</td><td>Faible/Moyenne</td><td>Fiscalité CTO à intégrer</td></tr></tbody></table></div>
+<h3>5. Plan d'action</h3>
+<ul><li><strong>Profil</strong> : accumulation régulière défensive ; proche du record, pas de fenêtre spéciale au moment de l'analyse.</li><li><strong>À vérifier à chaque publication</strong> : croissance Innovative Medicine, pipeline (approbations), litiges, guidance.</li><li><strong>Renfort</strong> : replis sur peurs politiques/litiges (historiquement de bons points d'entrée sur JNJ).</li></ul>
+<hr>
+<h3>6. 📋 Tableau de suivi (check-ins)</h3>
+<blockquote>Référence : analyse du 17/07/2026 à 253,85 $.</blockquote>
+<div class="tblwrap"><table><thead><tr><th>Date</th><th>Cours</th><th>Δ vs analyse</th><th>Événement / publication</th><th>Ce qui a changé</th><th>Impact thèse</th><th>Action</th></tr></thead><tbody><tr><td>17/07/2026</td><td>253,85 $</td><td>—</td><td><strong>Analyse initiale</strong> (baseline, juste après le Q2 publié mi-juillet)</td><td>Q2 : BPA 2,90 $ &gt; attentes, guidance relevée</td><td>Thèse posée : défensif dividende</td><td>Accumulation possible, pas d'urgence</td></tr><tr><td>_à remplir_</td><td></td><td></td><td>Q3 2026 (mi-octobre 2026)</td><td></td><td></td><td></td></tr></tbody></table></div>
+<h3>7. 📅 Agenda</h3>
+<ul><li><strong>Mi-octobre 2026 — Résultats Q3 2026</strong> : croissance pharma/medtech, litiges, guidance</li></ul>
+<hr>
+<p><em>Analyse du 17/07/2026 : sources stockanalysis.com, SEC 8-K, fullratio, 24/7 Wall St. Ne constitue pas un conseil en investissement.</em></p>
+  </div>
+
+  <footer>
+    Généré le 19/07/2026 par <code>tools/generate_pages.js</code> à partir de
+    <code>fiches/JNJ_analyse.md</code>, <code>Recap_dashboard.html</code> et <code>data/</code> ·
+    Régénérer après chaque check · Ne constitue pas un conseil en investissement.
+  </footer>
+</div>
+</body>
+</html>

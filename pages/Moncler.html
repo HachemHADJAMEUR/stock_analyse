@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moncler — fiche détaillée</title>
+<style>
+  :root {
+    --page:#f9f9f7; --surface:#fcfcfb; --ink:#0b0b0b; --ink-2:#52514e; --muted:#898781;
+    --grid:#e1e0d9; --border:rgba(11,11,11,.10);
+    --accent:#2a78d6; --accent-wash:rgba(42,120,214,.10);
+    --good-rgb:12,163,12; --crit-rgb:208,59,59; --good:#0ca30c; --good-text:#006300;
+    --warning:#fab219; --serious:#ec835a; --critical:#d03b3b;
+    --chip-good-bg:rgba(12,163,12,.12); --chip-warn-bg:rgba(250,178,25,.16);
+    --chip-serious-bg:rgba(236,131,90,.16); --chip-crit-bg:rgba(208,59,59,.12);
+  }
+  @media (prefers-color-scheme: dark) { :root {
+    --page:#0d0d0d; --surface:#1a1a19; --ink:#fff; --ink-2:#c3c2b7; --muted:#898781;
+    --grid:#2c2c2a; --border:rgba(255,255,255,.10);
+    --accent:#3987e5; --accent-wash:rgba(57,135,229,.14);
+    --good-text:#0ca30c; --chip-good-bg:rgba(12,163,12,.18); --chip-crit-bg:rgba(208,59,59,.20);
+  } }
+  :root[data-theme="dark"] {
+    --page:#0d0d0d; --surface:#1a1a19; --ink:#fff; --ink-2:#c3c2b7; --muted:#898781;
+    --grid:#2c2c2a; --border:rgba(255,255,255,.10);
+    --accent:#3987e5; --accent-wash:rgba(57,135,229,.14);
+    --good-text:#0ca30c; --chip-good-bg:rgba(12,163,12,.18); --chip-crit-bg:rgba(208,59,59,.20);
+  }
+  :root[data-theme="light"] {
+    --page:#f9f9f7; --surface:#fcfcfb; --ink:#0b0b0b; --ink-2:#52514e; --muted:#898781;
+    --grid:#e1e0d9; --border:rgba(11,11,11,.10);
+    --accent:#2a78d6; --accent-wash:rgba(42,120,214,.10); --good-text:#006300;
+    --chip-good-bg:rgba(12,163,12,.12); --chip-crit-bg:rgba(208,59,59,.12);
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--page); color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:900px; margin:0 auto; padding:32px 20px 64px; }
+  .topnav { display:flex; justify-content:space-between; gap:10px; font-size:13px; margin-bottom:18px; flex-wrap:wrap; }
+  .topnav a { color:var(--accent); text-decoration:none; }
+  .topnav a:hover { text-decoration:underline; }
+  .eyebrow { font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); font-weight:600; margin:0 0 6px; }
+  h1 { font-size:clamp(26px,4.5vw,36px); line-height:1.15; margin:0 0 4px; letter-spacing:-.01em; }
+  .sub { color:var(--ink-2); margin:0 0 4px; font-size:14px; }
+  .profile { display:inline-block; font-size:12.5px; font-weight:600; background:var(--accent-wash); border-radius:999px; padding:3px 12px; margin:8px 0 4px; }
+  .price-row { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin:10px 0 2px; }
+  .price { font-size:34px; font-weight:600; line-height:1; }
+  .delta { font-size:14px; font-weight:600; color:var(--ink-2); }
+  .asof { font-size:12.5px; color:var(--muted); margin-bottom:8px; }
+  .chip { display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600; border-radius:999px; padding:3px 12px; white-space:nowrap; }
+  .chip::before { content:""; width:7px; height:7px; border-radius:50%; }
+  .chip.good { background:var(--chip-good-bg); } .chip.good::before { background:var(--good); }
+  .chip.warn { background:var(--chip-warn-bg); } .chip.warn::before { background:var(--warning); }
+  .chip.serious { background:var(--chip-serious-bg); } .chip.serious::before { background:var(--serious); }
+  .chip.crit { background:var(--chip-crit-bg); } .chip.crit::before { background:var(--critical); }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; margin:16px 0; }
+  .stat { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:10px 12px; }
+  .stat .l { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
+  .stat .v { font-size:16px; font-weight:600; font-variant-numeric:tabular-nums; }
+  .scorebar { display:flex; gap:4px; flex-wrap:wrap; margin:14px 0 4px; }
+  .scorebar .cell { display:flex; flex-direction:column; align-items:center; justify-content:center;
+    min-width:74px; border-radius:8px; padding:7px 6px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .scorebar .cell small { font-weight:600; font-size:10px; opacity:.85; letter-spacing:.03em; text-transform:uppercase; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:18px 22px; margin-top:18px; }
+  .card.sharia { border-left:4px solid var(--accent); }
+  .fiche h2 { font-size:14px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); font-weight:600; margin:28px 0 10px; padding-bottom:8px; border-bottom:1px solid var(--grid); }
+  .fiche h3 { font-size:16px; margin:20px 0 8px; }
+  .fiche blockquote { margin:10px 0; padding:10px 14px; border-left:3px solid var(--accent); background:var(--accent-wash); border-radius:0 8px 8px 0; font-size:14px; }
+  .fiche hr { border:none; border-top:1px solid var(--grid); margin:22px 0; }
+  .fiche ul, .fiche ol { padding-left:22px; font-size:14.5px; }
+  .fiche li { margin:4px 0; }
+  .fiche p { font-size:14.5px; }
+  .fiche p.muted { color:var(--muted); font-size:12.5px; }
+  .tblwrap { overflow-x:auto; margin:10px 0; }
+  table { border-collapse:collapse; width:100%; font-size:13.5px; }
+  th { text-align:left; font-size:11.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:600; padding:7px 12px 7px 0; border-bottom:1px solid var(--grid); white-space:nowrap; }
+  td { padding:8px 12px 8px 0; border-bottom:1px solid var(--grid); vertical-align:top; }
+  tr:last-child td { border-bottom:none; }
+  .next { margin-top:14px; padding:12px 14px; border-radius:8px; background:var(--accent-wash); font-size:14px; }
+  footer { margin-top:36px; font-size:12px; color:var(--muted); }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav">
+    <span><a href="index.html">📊 Index</a> · <a href="../Recap_dashboard.html">Vue d'ensemble</a></span>
+    <span><a href="Sanofi.html">← Sanofi</a> · <a href="SKHynix.html">SK Hynix →</a></span>
+  </nav>
+  <header>
+    <p class="eyebrow">Luxe · 🇪🇺 Europe hors France</p>
+    <h1>🇮🇹 Moncler <span style="font-size:16px;color:var(--ink-2);font-weight:600">· 7,0/10</span></h1>
+    <p class="sub">MONC · Milan · PEA ✅</p>
+    <span class="profile">🧥 Luxe outerwear décoté</span>
+    <div class="price-row">
+      <span class="price">52,08 €</span>
+      <span class="delta">luxe mondial mou</span>
+      <span class="chip good">🟦 Position modérée possible</span>
+    </div>
+    <div class="asof">17/07/2026 · le luxe le moins cher du suivi (22× vs Hermès 38×, Ferrari 35×)</div>
+  </header>
+
+  <div class="stats"><div class="stat"><div class="l">Capitalisation</div><div class="v">≈ 14,2 Md€</div></div><div class="stat"><div class="l">PER</div><div class="v">22,1×</div></div><div class="stat"><div class="l">Rendement</div><div class="v">2,69 %</div></div><div class="stat"><div class="l">Bilan</div><div class="v">Trésorerie nette +</div></div></div>
+
+  <div class="scorebar"><div class="cell" style="background:rgba(var(--good-rgb),0.59);color:#ffffff"><small>Business</small>8</div><div class="cell" style="background:rgba(var(--good-rgb),0.59);color:#ffffff"><small>Moat</small>8</div><div class="cell" style="background:rgba(var(--good-rgb),0.24);color:var(--ink)"><small>Résilience</small>6</div><div class="cell" style="background:rgba(var(--good-rgb),0.24);color:var(--ink)"><small>Croissance</small>6</div><div class="cell" style="background:rgba(var(--good-rgb),0.76);color:#ffffff"><small>Rentabilité</small>9</div><div class="cell" style="background:rgba(var(--good-rgb),0.24);color:var(--ink)"><small>Valorisation</small>6</div><div class="cell" style="background:rgba(var(--good-rgb),0.24);color:var(--ink)"><small>Risque</small>6</div><div class="cell" style="background:rgba(var(--good-rgb),0.41);color:var(--ink)"><small>Global</small>7,0</div></div>
+  <p class="asof">Scorecard /10 — 🟢 &gt; 5 &gt; 🔴 · Risque : 10 = peu risqué · Global = moyenne des 7 critères</p>
+
+  <div class="card">
+    <div class="tblwrap"><table><tbody><tr><td style="color:var(--muted);white-space:nowrap;font-size:12.5px">Croissance</td><td>Moncler + Stone Island, distribution en propre, marge op ~30 %</td></tr><tr><td style="color:var(--muted);white-space:nowrap;font-size:12.5px">Point fort</td><td>Catégorie killer (doudoune de luxe), bilan sans dette, 2,7 % de rendement</td></tr><tr><td style="color:var(--muted);white-space:nowrap;font-size:12.5px">Point faible</td><td>Mono-catégorie, sensible au cycle aspirationnel et à la Chine</td></tr></tbody></table></div>
+    <div class="next">📅 <strong>Fin juil. — Résultats S1</strong> (à confirmer) : croissance par marque/canal, Chine</div>
+  </div>
+
+  <div class="card sharia">☪️ <strong>Charia :</strong> ok (trésorerie nette positive - à préciser au prochain check)</div>
+  <div class="card">📝 <strong>Notes du dernier snapshot (2026-07-18) :</strong> Le luxe le moins cher du suivi (22x vs Hermès 38x, Ferrari 35x). Payout 56%. Moncler + Stone Island, distribution en propre, marge op ~30%. Luxe mondial mou (Chine, aspirationnels).</div>
+
+  <div class="fiche">
+    <h2 style="margin-top:36px">📄 Fiche complète (fiches/Moncler_analyse.md)</h2>
+    <blockquote><strong>Analyse initiale : 18/07/2026</strong> · Source : recherche web · Vue d'ensemble : <code>../RECAP.md</code><br>Thèse : <strong>luxe mono-marque très rentable, bilan sans dette — le pari que la doudoune à 1 500 € reste un uniforme mondial</strong></blockquote>
+<hr>
+<h3>1. Identité</h3>
+<div class="tblwrap"><table><thead><tr><th>Élément</th><th>Valeur</th><th>Interprétation</th></tr></thead><tbody><tr><td>Société</td><td>Moncler S.p.A.</td><td>Luxe outerwear (Moncler + Stone Island)</td></tr><tr><td>Ticker / ISIN</td><td>MONC (Milan) · IT0004965148</td><td></td></tr><tr><td>Secteur</td><td>Luxe</td><td>Mono-catégorie assumée, montée en gamme continue</td></tr><tr><td>Éligibilité</td><td><strong>PEA ✅</strong></td><td>Société italienne (UE)</td></tr><tr><td>Prix (17/07/2026)</td><td><strong>52,08 €</strong></td><td></td></tr><tr><td>Capitalisation</td><td>≈ 14,2 Md€</td><td>Mid cap du luxe</td></tr><tr><td>PER TTM</td><td>≈ 22,1×</td><td>Le luxe le moins cher du suivi (Hermès 38×, Ferrari 35×)</td></tr><tr><td>Rendement</td><td><strong>2,69 %</strong></td><td>Dividende 1,40 €, payout 56 %</td></tr><tr><td>☪️ Charia</td><td><strong>✅</strong></td><td>Trésorerie nette positive (historiquement ~1 Md€ — à préciser au prochain check)</td></tr></tbody></table></div>
+<h3>2. Business &amp; moat</h3>
+<ul><li><strong>Métier</strong> : doudounes et outerwear de luxe (Moncler, ~85 % de la valeur) + Stone Island ; distribution majoritairement en propre (contrôle du prix et de l'image).</li><li><strong>Moat</strong> : marque « catégorie killer » (la doudoune de luxe = Moncler), collaborations Genius qui entretiennent la désirabilité, exécution retail parmi les meilleures du secteur (marge opérationnelle ~30 %).</li><li><strong>Cycle actuel</strong> : le luxe mondial est mou (Chine, aspirationnels) — Moncler encaisse mieux que la moyenne mais n'échappe pas au ralentissement ; d'où un PER de 22× inhabituel.</li><li><strong>Bilan</strong> : trésorerie nette structurelle, autofinancement total — optionalité M&amp;A (Stone Island l'a montré).</li></ul>
+<h3>3. Scorecard (/10)</h3>
+<div class="tblwrap"><table><thead><tr><th>Business</th><th>Moat</th><th>Résilience</th><th>Croissance</th><th>Rentabilité</th><th>Valorisation</th><th>Risque global</th></tr></thead><tbody><tr><td>8</td><td>8</td><td>6</td><td>6</td><td>9</td><td>6</td><td>6</td></tr></tbody></table></div>
+<p><em>Le luxe « value » du trio : moins de moat qu'Hermès/Ferrari mais décote réelle et 2,7 % de rendement — rare dans le luxe.</em></p>
+<h3>4. Risques</h3>
+<div class="tblwrap"><table><thead><tr><th>Risque</th><th>Gravité</th><th>Note</th></tr></thead><tbody><tr><td>Mono-catégorie / effet mode</td><td><strong>Moyenne/Élevée</strong></td><td>Si la doudoune de luxe se démode, pas de plan B équivalent</td></tr><tr><td>Luxe aspirationnel mou</td><td>Moyenne</td><td>Clientèle plus sensible au cycle que celle d'Hermès</td></tr><tr><td>Saisonnalité hiver</td><td>Moyenne</td><td>Poids énorme du S2 ; un hiver doux se voit dans les chiffres</td></tr><tr><td>Chine</td><td>Moyenne</td><td>Exposition significative à la reprise chinoise</td></tr></tbody></table></div>
+<h3>5. Plan d'action</h3>
+<ul><li><strong>Profil</strong> : position modérée de diversification luxe — la moins chère des trois lignes luxe, mais aussi la moins « forteresse ».</li><li><strong>À vérifier à chaque publication</strong> : croissance par marque (Moncler vs Stone Island) et par canal (retail vs wholesale), Chine, marge opérationnelle.</li><li><strong>Signaux de vente</strong> : deux saisons de décroissance retail, dérive wholesale/déstockage, marge &lt; 25 %.</li></ul>
+<hr>
+<h3>6. 📋 Tableau de suivi (check-ins)</h3>
+<blockquote>Référence : analyse du 18/07/2026 à 52,08 €.</blockquote>
+<div class="tblwrap"><table><thead><tr><th>Date</th><th>Cours</th><th>Δ vs analyse</th><th>Événement / publication</th><th>Ce qui a changé</th><th>Impact thèse</th><th>Action</th></tr></thead><tbody><tr><td>18/07/2026</td><td>52,08 €</td><td>—</td><td><strong>Analyse initiale</strong> (baseline)</td><td>—</td><td>Thèse posée : luxe décoté, bilan net, mono-catégorie</td><td>Position modérée possible</td></tr><tr><td>_à remplir_</td><td></td><td></td><td>S1 2026 (fin juil., à confirmer)</td><td></td><td></td><td></td></tr></tbody></table></div>
+<h3>7. 📅 Agenda</h3>
+<ul><li><strong>Fin juillet 2026 (à confirmer) — Résultats S1 2026</strong> : croissance par marque/canal, Chine, marges</li></ul>
+<hr>
+<p><em>Analyse du 18/07/2026 : sources Boursorama, Zonebourse, rendementbourse, Yahoo Finance. Ne constitue pas un conseil en investissement.</em></p>
+  </div>
+
+  <footer>
+    Généré le 19/07/2026 par <code>tools/generate_pages.js</code> à partir de
+    <code>fiches/Moncler_analyse.md</code>, <code>Recap_dashboard.html</code> et <code>data/</code> ·
+    Régénérer après chaque check · Ne constitue pas un conseil en investissement.
+  </footer>
+</div>
+</body>
+</html>

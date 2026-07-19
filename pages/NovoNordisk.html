@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Novo Nordisk — fiche détaillée</title>
+<style>
+  :root {
+    --page:#f9f9f7; --surface:#fcfcfb; --ink:#0b0b0b; --ink-2:#52514e; --muted:#898781;
+    --grid:#e1e0d9; --border:rgba(11,11,11,.10);
+    --accent:#2a78d6; --accent-wash:rgba(42,120,214,.10);
+    --good-rgb:12,163,12; --crit-rgb:208,59,59; --good:#0ca30c; --good-text:#006300;
+    --warning:#fab219; --serious:#ec835a; --critical:#d03b3b;
+    --chip-good-bg:rgba(12,163,12,.12); --chip-warn-bg:rgba(250,178,25,.16);
+    --chip-serious-bg:rgba(236,131,90,.16); --chip-crit-bg:rgba(208,59,59,.12);
+  }
+  @media (prefers-color-scheme: dark) { :root {
+    --page:#0d0d0d; --surface:#1a1a19; --ink:#fff; --ink-2:#c3c2b7; --muted:#898781;
+    --grid:#2c2c2a; --border:rgba(255,255,255,.10);
+    --accent:#3987e5; --accent-wash:rgba(57,135,229,.14);
+    --good-text:#0ca30c; --chip-good-bg:rgba(12,163,12,.18); --chip-crit-bg:rgba(208,59,59,.20);
+  } }
+  :root[data-theme="dark"] {
+    --page:#0d0d0d; --surface:#1a1a19; --ink:#fff; --ink-2:#c3c2b7; --muted:#898781;
+    --grid:#2c2c2a; --border:rgba(255,255,255,.10);
+    --accent:#3987e5; --accent-wash:rgba(57,135,229,.14);
+    --good-text:#0ca30c; --chip-good-bg:rgba(12,163,12,.18); --chip-crit-bg:rgba(208,59,59,.20);
+  }
+  :root[data-theme="light"] {
+    --page:#f9f9f7; --surface:#fcfcfb; --ink:#0b0b0b; --ink-2:#52514e; --muted:#898781;
+    --grid:#e1e0d9; --border:rgba(11,11,11,.10);
+    --accent:#2a78d6; --accent-wash:rgba(42,120,214,.10); --good-text:#006300;
+    --chip-good-bg:rgba(12,163,12,.12); --chip-crit-bg:rgba(208,59,59,.12);
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--page); color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:900px; margin:0 auto; padding:32px 20px 64px; }
+  .topnav { display:flex; justify-content:space-between; gap:10px; font-size:13px; margin-bottom:18px; flex-wrap:wrap; }
+  .topnav a { color:var(--accent); text-decoration:none; }
+  .topnav a:hover { text-decoration:underline; }
+  .eyebrow { font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); font-weight:600; margin:0 0 6px; }
+  h1 { font-size:clamp(26px,4.5vw,36px); line-height:1.15; margin:0 0 4px; letter-spacing:-.01em; }
+  .sub { color:var(--ink-2); margin:0 0 4px; font-size:14px; }
+  .profile { display:inline-block; font-size:12.5px; font-weight:600; background:var(--accent-wash); border-radius:999px; padding:3px 12px; margin:8px 0 4px; }
+  .price-row { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin:10px 0 2px; }
+  .price { font-size:34px; font-weight:600; line-height:1; }
+  .delta { font-size:14px; font-weight:600; color:var(--ink-2); }
+  .asof { font-size:12.5px; color:var(--muted); margin-bottom:8px; }
+  .chip { display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600; border-radius:999px; padding:3px 12px; white-space:nowrap; }
+  .chip::before { content:""; width:7px; height:7px; border-radius:50%; }
+  .chip.good { background:var(--chip-good-bg); } .chip.good::before { background:var(--good); }
+  .chip.warn { background:var(--chip-warn-bg); } .chip.warn::before { background:var(--warning); }
+  .chip.serious { background:var(--chip-serious-bg); } .chip.serious::before { background:var(--serious); }
+  .chip.crit { background:var(--chip-crit-bg); } .chip.crit::before { background:var(--critical); }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; margin:16px 0; }
+  .stat { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:10px 12px; }
+  .stat .l { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
+  .stat .v { font-size:16px; font-weight:600; font-variant-numeric:tabular-nums; }
+  .scorebar { display:flex; gap:4px; flex-wrap:wrap; margin:14px 0 4px; }
+  .scorebar .cell { display:flex; flex-direction:column; align-items:center; justify-content:center;
+    min-width:74px; border-radius:8px; padding:7px 6px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .scorebar .cell small { font-weight:600; font-size:10px; opacity:.85; letter-spacing:.03em; text-transform:uppercase; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:18px 22px; margin-top:18px; }
+  .card.sharia { border-left:4px solid var(--accent); }
+  .fiche h2 { font-size:14px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); font-weight:600; margin:28px 0 10px; padding-bottom:8px; border-bottom:1px solid var(--grid); }
+  .fiche h3 { font-size:16px; margin:20px 0 8px; }
+  .fiche blockquote { margin:10px 0; padding:10px 14px; border-left:3px solid var(--accent); background:var(--accent-wash); border-radius:0 8px 8px 0; font-size:14px; }
+  .fiche hr { border:none; border-top:1px solid var(--grid); margin:22px 0; }
+  .fiche ul, .fiche ol { padding-left:22px; font-size:14.5px; }
+  .fiche li { margin:4px 0; }
+  .fiche p { font-size:14.5px; }
+  .fiche p.muted { color:var(--muted); font-size:12.5px; }
+  .tblwrap { overflow-x:auto; margin:10px 0; }
+  table { border-collapse:collapse; width:100%; font-size:13.5px; }
+  th { text-align:left; font-size:11.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:600; padding:7px 12px 7px 0; border-bottom:1px solid var(--grid); white-space:nowrap; }
+  td { padding:8px 12px 8px 0; border-bottom:1px solid var(--grid); vertical-align:top; }
+  tr:last-child td { border-bottom:none; }
+  .next { margin-top:14px; padding:12px 14px; border-radius:8px; background:var(--accent-wash); font-size:14px; }
+  footer { margin-top:36px; font-size:12px; color:var(--muted); }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav">
+    <span><a href="index.html">📊 Index</a> · <a href="../Recap_dashboard.html">Vue d'ensemble</a></span>
+    <span><a href="TSMC.html">← TSMC</a> · <a href="Nvidia.html">Nvidia →</a></span>
+  </nav>
+  <header>
+    <p class="eyebrow">Santé · 🇪🇺 Europe hors France</p>
+    <h1>🇩🇰 Novo Nordisk <span style="font-size:16px;color:var(--ink-2);font-weight:600">· 7,7/10</span></h1>
+    <p class="sub">NOVO-B · Copenhague · PEA ✅*</p>
+    <span class="profile">💊 Value contrarian GLP-1</span>
+    <div class="price-row">
+      <span class="price">335,80 DKK</span>
+      <span class="delta">loin des plus hauts</span>
+      <span class="chip good">🟢 Entrée progressive possible</span>
+    </div>
+    <div class="asof">17/07/2026 · 52 sem. : 224-465 DKK · *PEA à confirmer chez le courtier</div>
+  </header>
+
+  <div class="stats"><div class="stat"><div class="l">Capitalisation</div><div class="v">≈ 200 Md€</div></div><div class="stat"><div class="l">PER</div><div class="v">≈ 12×</div></div><div class="stat"><div class="l">Rendement</div><div class="v">3,66 %</div></div><div class="stat"><div class="l">vs secteur</div><div class="v">PER 22×</div></div></div>
+
+  <div class="scorebar"><div class="cell" style="background:rgba(var(--good-rgb),0.59);color:#ffffff"><small>Business</small>8</div><div class="cell" style="background:rgba(var(--good-rgb),0.59);color:#ffffff"><small>Moat</small>8</div><div class="cell" style="background:rgba(var(--good-rgb),0.41);color:var(--ink)"><small>Résilience</small>7</div><div class="cell" style="background:rgba(var(--good-rgb),0.41);color:var(--ink)"><small>Croissance</small>7</div><div class="cell" style="background:rgba(var(--good-rgb),0.76);color:#ffffff"><small>Rentabilité</small>9</div><div class="cell" style="background:rgba(var(--good-rgb),0.76);color:#ffffff"><small>Valorisation</small>9</div><div class="cell" style="background:rgba(var(--good-rgb),0.24);color:var(--ink)"><small>Risque</small>6</div><div class="cell" style="background:rgba(var(--good-rgb),0.54);color:#ffffff"><small>Global</small>7,7</div></div>
+  <p class="asof">Scorecard /10 — 🟢 &gt; 5 &gt; 🔴 · Risque : 10 = peu risqué · Global = moyenne des 7 critères</p>
+
+  <div class="card">
+    <div class="tblwrap"><table><tbody><tr><td style="color:var(--muted);white-space:nowrap;font-size:12.5px">Croissance</td><td>Duopole GLP-1 (Ozempic/Wegovy) avec Eli Lilly</td></tr><tr><td style="color:var(--muted);white-space:nowrap;font-size:12.5px">Point fort</td><td>PER ~12× (pharma en déclin) pour une société qui croît — Wegovy oral approuvé en Europe</td></tr><tr><td style="color:var(--muted);white-space:nowrap;font-size:12.5px">Point faible</td><td>Lilly gagne des parts, pressions prix US</td></tr></tbody></table></div>
+    <div class="next">📅 <strong>05/08 — Résultats T2</strong> : parts GLP-1 vs Lilly, Wegovy oral</div>
+  </div>
+
+  <div class="card sharia">☪️ <strong>Charia :</strong> ok (dette faible)</div>
+  <div class="card">📝 <strong>Notes du dernier snapshot (2026-07-17) :</strong> 52sem: 224,25-464,60. PER ~12 vs secteur ~22. T1 &gt; attentes. Wegovy oral approuvé en Europe.</div>
+
+  <div class="fiche">
+    <h2 style="margin-top:36px">📄 Fiche complète (fiches/NovoNordisk_analyse.md)</h2>
+    <blockquote><strong>Analyse initiale : 17/07/2026</strong> · Source : recherche web · Vue d'ensemble : <code>../RECAP.md</code><br>Thèse : <strong>leader mondial GLP-1 (obésité/diabète) en forte décote — le pari « value contrarian » de la liste</strong><br>✅ Filtre charia : pharma, dette faible</blockquote>
+<hr>
+<h3>1. Identité</h3>
+<div class="tblwrap"><table><thead><tr><th>Élément</th><th>Valeur</th><th>Interprétation</th></tr></thead><tbody><tr><td>Société</td><td>Novo Nordisk</td><td>N°1 mondial diabète/obésité (Ozempic, Wegovy)</td></tr><tr><td>Ticker / ISIN</td><td>NOVO-B (Copenhague) · DK0062498333</td><td>⚠️ Vérifier l'éligibilité PEA chez votre courtier (société UE → en principe ✅)</td></tr><tr><td>Secteur</td><td>Pharma / Santé</td><td></td></tr><tr><td>Prix (17/07/2026)</td><td><strong>335,80 DKK</strong> (≈ 45 €)</td><td>52 sem. : 224,25 – 464,60 DKK — <strong>loin des plus hauts historiques</strong></td></tr><tr><td>Capitalisation</td><td>≈ 1 480 Md DKK (≈ 200 Md€)</td><td></td></tr><tr><td>PER</td><td><strong>≈ 11,6-12,5×</strong></td><td>vs ≈ 22× pour le secteur pharma — décote massive</td></tr><tr><td>Rendement</td><td>≈ 3,66 % (11,70 DKK/an)</td><td>Acompte attendu le 14/08/2026</td></tr></tbody></table></div>
+<h3>2. Business &amp; moat</h3>
+<ul><li><strong>Métier</strong> : traitements du diabète et de l'obésité — franchise GLP-1 (Ozempic, Wegovy, Rybelsus) + insulines.</li><li><strong>Moat</strong> : duopole mondial GLP-1 avec Eli Lilly, échelle industrielle unique (production de peptides), marques médicales, décennies d'expertise diabète.</li><li><strong>Actualité positive</strong> : T1 2026 au-dessus des attentes (CA et BPA) ; <strong>approbation européenne du Wegovy en comprimé</strong> — ouvre le marché de l'obésité par voie orale.</li><li><strong>Pourquoi la décote ?</strong> Le marché a paniqué en 2025 : concurrence Lilly (Zepbound/orforglipron), déceptions pipeline (CagriSema), pressions prix US. Le titre s'est retrouvé à ~12× les bénéfices — un niveau de pharma en déclin, pour une société qui croît encore.</li></ul>
+<h3>3. Scorecard (/10)</h3>
+<div class="tblwrap"><table><thead><tr><th>Business</th><th>Moat</th><th>Résilience</th><th>Croissance</th><th>Rentabilité</th><th>Valorisation</th><th>Risque global</th></tr></thead><tbody><tr><td>8</td><td>8</td><td>7</td><td>7</td><td><strong>9</strong></td><td><strong>9</strong></td><td>6</td></tr></tbody></table></div>
+<p><em>La meilleure valorisation de la liste avec Vusion — si le duopole GLP-1 tient, c'est très bon marché.</em></p>
+<h3>4. Risques</h3>
+<div class="tblwrap"><table><thead><tr><th>Risque</th><th>Gravité</th><th>Note</th></tr></thead><tbody><tr><td>Concurrence Eli Lilly</td><td>Forte</td><td>Le risque n°1 — Lilly gagne des parts sur l'obésité</td></tr><tr><td>Pression prix US (politique)</td><td>Moyenne/Forte</td><td>Négociations Medicare, pressions politiques récurrentes</td></tr><tr><td>Déceptions pipeline</td><td>Moyenne</td><td>CagriSema a déçu ; le pipeline doit relayer</td></tr><tr><td>Génériques semaglutide (long terme)</td><td>Moyenne</td><td>Brevets clés dans les années 2030</td></tr><tr><td>Couronne danoise / change</td><td>Faible</td><td>DKK arrimée à l'euro</td></tr></tbody></table></div>
+<h3>5. Plan d'action</h3>
+<ul><li><strong>Profil</strong> : value contrarian sur une franchise dominante — le marché price un scénario très pessimiste.</li><li><strong>À vérifier à chaque publication</strong> : parts de marché GLP-1 vs Lilly, croissance Wegovy (surtout oral), guidance, pipeline.</li><li><strong>Renfort</strong> : si les ventes Wegovy oral décollent et que le titre reste &lt; 13× les bénéfices.</li><li><strong>Signal de prudence</strong> : nouvelles pertes de parts nettes face à Lilly plusieurs trimestres de suite.</li></ul>
+<hr>
+<h3>6. 📋 Tableau de suivi (check-ins)</h3>
+<blockquote>Référence : analyse du 17/07/2026 à 335,80 DKK.</blockquote>
+<div class="tblwrap"><table><thead><tr><th>Date</th><th>Cours</th><th>Δ vs analyse</th><th>Événement / publication</th><th>Ce qui a changé</th><th>Impact thèse</th><th>Action</th></tr></thead><tbody><tr><td>17/07/2026</td><td>335,80 DKK</td><td>—</td><td><strong>Analyse initiale</strong> (baseline)</td><td>Wegovy oral approuvé en Europe, T1 &gt; attentes</td><td>Thèse posée : value contrarian GLP-1</td><td>Entrée progressive possible</td></tr><tr><td>_à remplir_</td><td></td><td></td><td>T2 2026 (05/08/2026)</td><td></td><td></td><td></td></tr></tbody></table></div>
+<h3>7. 📅 Agenda</h3>
+<ul><li><strong>05/08/2026 — Résultats T2 2026</strong> : parts GLP-1 vs Lilly, Wegovy oral, guidance</li><li><strong>14/08/2026 — Acompte sur dividende</strong></li></ul>
+<hr>
+<p><em>Analyse du 17/07/2026 : sources Zonebourse, rendementbourse, Investing, divaltis. Ne constitue pas un conseil en investissement.</em></p>
+  </div>
+
+  <footer>
+    Généré le 19/07/2026 par <code>tools/generate_pages.js</code> à partir de
+    <code>fiches/NovoNordisk_analyse.md</code>, <code>Recap_dashboard.html</code> et <code>data/</code> ·
+    Régénérer après chaque check · Ne constitue pas un conseil en investissement.
+  </footer>
+</div>
+</body>
+</html>

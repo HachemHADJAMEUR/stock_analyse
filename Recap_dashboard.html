@@ -219,6 +219,11 @@
   .hm td { border-bottom: none; padding: 0; }
   .hm td.co-name { font-weight: 600; white-space: nowrap; padding-right: 10px; font-size: 13px; }
   .hm td.global-col { border-left: 2px solid var(--grid); padding-left: 3px; }
+  .hm td.sector-row {
+    font-weight: 600; font-size: 11.5px; text-transform: uppercase;
+    letter-spacing: 0.06em; color: var(--muted); white-space: nowrap;
+    padding: 12px 6px 3px 0;
+  }
   .hm .cell {
     display: flex; align-items: center; justify-content: center;
     min-width: 42px; height: 32px; border-radius: 6px;
@@ -250,7 +255,7 @@
   <header>
     <p class="eyebrow">Portefeuille · Vue d'ensemble</p>
     <h1>Suivi des analyses actions</h1>
-    <p class="sub">Mis à jour le 17 juillet 2026 · <span id="co-count"></span> sociétés · ☪️ Filtre charia (financières exclues, Vinci ⚠️ à valider) · Données archivées : <code>data/</code></p>
+    <p class="sub">Mis à jour le 19 juillet 2026 · <span id="co-count"></span> lignes · ☪️ Filtre charia (financières exclues · Vinci ✅ validée 19/07 · Safran ⚠️ défense · Engie ❌ veille) · Données archivées : <code>data/</code></p>
   </header>
 
   <section>
@@ -268,7 +273,7 @@
       </div>
     </div>
     <div class="card" style="margin-top:16px">
-      <p style="font-size:13.5px;color:var(--ink-2);margin:0"><strong style="color:var(--ink)">⚠️ Lecture diversification :</strong> 50 % des lignes sont françaises (biais PEA — les business restent mondiaux) · <strong style="color:var(--ink)">corrélation cachée IA : ~6 lignes</strong> (ASML, Nvidia, Soitec, Microsoft, Constellation, Schneider) — un retournement des capex IA toucherait la moitié de la liste · vrais défensifs décorrélés : Air Liquide, J&amp;J, Essilor, Vinci (+ Novo, cycle propre).</p>
+      <p style="font-size:13.5px;color:var(--ink-2);margin:0"><strong style="color:var(--ink)">⚠️ Lecture diversification :</strong> 49 % des lignes sont françaises (19/39, biais PEA — les business restent mondiaux) · <strong style="color:var(--ink)">🎯 Thèse « pioches et pelles » (19/07)</strong> : la couche modèles IA se banalise → la valeur va à l'infrastructure — calcul (TSMC, Nvidia, ASML, Broadcom), mémoire/stockage (Micron, SK Hynix, WDC), edge/local (Qualcomm), énergie (CEG, Schneider, Legrand) ; surveiller Microsoft sur Azure plus que Copilot · <strong style="color:var(--ink)">⚠️ LE BLOC IA ≈ 14-15 lignes (plus d'un tiers) + l'ETF HSBC Islamic qui recoupe ~17 de nos lignes (MSFT 11 % de l'ETF, ASML 4 %, Micron 3 %)</strong> — un retournement des capex hyperscalers toucherait tout le bloc : le dimensionner comme UNE position globale, sous-bloc mémoire/stockage encore plus contenu · autres blocs : électrification (SU, LR, SPIE), pétrole/GNL (TTE, CVX, GTT), luxe (RMS, RACE, MONC), GLP-1 (Novo + Lilly) · 3 spéculatifs assumés (Soitec, Riber, Bénéteau) · vrais défensifs décorrélés : Air Liquide, J&amp;J, Essilor, Vinci, L'Oréal, Danone, Inditex (+ Novo et Sanofi).</p>
     </div>
   </section>
 
@@ -280,14 +285,14 @@
   <section>
     <h2>Comparaison</h2>
     <div class="card">
-      <h3 class="sm">Scorecard comparée</h3>
-      <p class="cap">Notes /10 — 🟢 dégradés de vert au-dessus de 5, 🔴 dégradés de rouge en dessous · Risque : 10 = peu risqué · dernière colonne = score global (moyenne)</p>
+      <h3 class="sm">Scorecard comparée — regroupée par secteur</h3>
+      <p class="cap">Notes /10 — 🟢 dégradés de vert au-dessus de 5, 🔴 dégradés de rouge en dessous · Risque : 10 = peu risqué · dernière colonne = score global (moyenne) · secteurs triés par score moyen, la moyenne du secteur s'affiche sur sa ligne d'en-tête</p>
       <div class="tblwrap"><table class="hm" id="heatmap"></table></div>
-      <p class="foot">Podium : <strong>🥇 Microsoft 8,7</strong> · 🥈 Novo Nordisk &amp; Nvidia 7,7 · 🥉 Essilor, ASML, J&amp;J 7,6 · Lanterne rouge : <strong>Soitec 4,4</strong> (spéculatif assumé).</p>
+      <p class="foot">Podium sociétés : <strong>🥇 Microsoft 8,7</strong> · <strong>🥈 Hermès 8,4</strong> · <strong>🥉 TSMC 7,9</strong> · puis Novo, Nvidia, Lilly, Ferrari &amp; Inditex 7,7 · Podium secteurs : <strong>Software/Cloud 8,1</strong>, Luxe 7,7, Santé 7,5 · En bas : <strong>Soitec 4,4</strong>, <strong>Bénéteau 4,7</strong> et <strong>Riber 4,9</strong> (spéculatifs assumés) · Engie 5,9 en veille ☪️ · Safran 7,6 ⚠️ défense à trancher · Micron 6,6 ⚠️ pic de cycle.</p>
     </div>
     <div class="card" style="margin-top:16px">
       <h3 class="sm">Chiffres clés côte à côte</h3>
-      <p class="cap">Au 17/07/2026</p>
+      <p class="cap">Au 18/07/2026 (cours de clôture 16-17/07)</p>
       <div class="tblwrap"><table id="cmp-table"></table></div>
     </div>
   </section>
@@ -298,7 +303,7 @@
       <div class="card">
         <h3 class="sm">Prochains événements</h3>
         <ul class="agenda" id="agenda"></ul>
-        <p class="foot"><strong>7 publications entre le 28/07 et le 06/08</strong> — grosse séquence de checks à prévoir.</p>
+        <p class="foot"><strong>31 publications entre le 23/07 et le ~06/08</strong> — séquence massive : 2 le 23/07, 4 le 28/07, 6 le 29/07 (dont Microsoft, Hermès, Qualcomm, SK Hynix), 5 le 30/07. L'ETF n'a pas de publication (rebalancements MSCI trimestriels).</p>
       </div>
       <div class="card">
         <h3 class="sm">Seuils &amp; alertes actifs</h3>
@@ -313,14 +318,42 @@
           <li><span class="who">Nvidia</span><span class="what">1ʳᵉ guidance data center en baisse séquentielle → prudence</span></li>
           <li><span class="who">Constellation</span><span class="what">Nouveaux PPA data centers → renfort de thèse</span></li>
           <li><span class="who">Soitec</span><span class="what">Aucune position tant que le +130 % YTD n'est pas digéré</span></li>
-          <li><span class="who">Vinci</span><span class="what">☪️ Valider la conformité charia avant toute position</span></li>
+          <li><span class="who">Vinci</span><span class="what">☪️ ✅ Validée (19/07) — renfort possible ~118 € si le S1 confirme</span></li>
+          <li><span class="who">Eli Lilly</span><span class="what">Repli ≥ 15 % sans dégradation → fenêtre d'entrée (valo 41× sinon)</span></li>
+          <li><span class="who">TotalEnergies</span><span class="what">Brent &lt; 60 $ durable ou gearing &gt; 25 % → prudence</span></li>
+          <li><span class="who">L'Oréal</span><span class="what">Repli ≥ 10 % sans dégradation → opportunité classique</span></li>
+          <li><span class="who">SPIE</span><span class="what">Levier &gt; 2× ou marge EBITA &lt; 7,5 % → alerte thèse</span></li>
+          <li><span class="who">Engie</span><span class="what">☪️ ❌ Non conforme (dette ≈ 57 % capi) — veille uniquement</span></li>
+          <li><span class="who">Sanofi</span><span class="what">Dupixent qui décélère sans relais pipeline → alerte thèse</span></li>
+          <li><span class="who">Bénéteau</span><span class="what">Pas de position avant un CA S1 confirmant le rebond (carnet +10 %)</span></li>
+          <li><span class="who">Hermès</span><span class="what">Repli ≥ 10 % supplémentaire → fenêtre historiquement rare</span></li>
+          <li><span class="who">SAP</span><span class="what">Cloud backlog &lt; +20 % tcc → le dérating serait justifié</span></li>
+          <li><span class="who">Legrand</span><span class="what">Levier &gt; 2,5× ou décélération data centers → alerte thèse</span></li>
+          <li><span class="who">Safran</span><span class="what">☪️ Question défense non tranchée → pas de position avant décision</span></li>
+          <li><span class="who">Ferrari</span><span class="what">Marge EBITDA &lt; 35 % ou électrique raté → alerte thèse</span></li>
+          <li><span class="who">Chevron</span><span class="what">Bloc pétrole (TTE + CVX) trop gros → discipline de dimensionnement</span></li>
+          <li><span class="who">GTT</span><span class="what">2 années de commandes navales faibles → alerte cycle</span></li>
+          <li><span class="who">Michelin</span><span class="what">Repli vers 30-31 € → zone de renfort</span></li>
+          <li><span class="who">Inditex</span><span class="what">Repli vers 48-50 € (≈ 20×) → zone de renfort</span></li>
+          <li><span class="who">Danone</span><span class="what">Volumes LFL négatifs durables → alerte thèse</span></li>
+          <li><span class="who">Moncler</span><span class="what">2 saisons de décroissance retail → alerte mono-catégorie</span></li>
+          <li><span class="who">Uber</span><span class="what">Déploiement robotaxi contournant Uber sur un grand marché → alerte structurelle</span></li>
+          <li><span class="who">Riber</span><span class="what">Aucune position tant que ~45× non digéré sans commandes de production</span></li>
+          <li><span class="who">TSMC</span><span class="what">Escalade militaire détroit de Taïwan → sortie de précaution</span></li>
+          <li><span class="who">Micron</span><span class="what">1ʳᵉ baisse séquentielle des prix HBM ou MB &lt; 60 % → sortie</span></li>
+          <li><span class="who">Qualcomm</span><span class="what">Auto + IoT &lt; +10 % ou perte Apple accélérée → alerte thèse</span></li>
+          <li><span class="who">Broadcom</span><span class="what">Report d'un programme ASIC majeur → alerte thèse</span></li>
+          <li><span class="who">SK Hynix</span><span class="what">Perte du statut fournisseur principal Nvidia ou prix HBM en baisse → alerte</span></li>
+          <li><span class="who">West. Digital</span><span class="what">Prix par To en baisse ou MB &lt; 40 % → alerte pic de cycle</span></li>
+          <li><span class="who">ETF Islamic</span><span class="what">Encours &lt; ~75-100 M$ ou tracking dégradé → risque de fermeture, arbitrer</span></li>
+          <li><span class="who"><strong>Bloc IA (~15 + ETF)</strong></span><span class="what"><strong>1ʳᵉ guidance capex en baisse chez un hyperscaler → réduire le bloc GLOBALEMENT</strong></span></li>
         </ul>
       </div>
     </div>
   </section>
 
   <footer>
-    Détail par société : <code>&lt;Société&gt;_analyse.md</code> (×12, données + check-ins) · Données brutes datées : <code>data/AAAA-MM-JJ.json</code> · Vue maître : <code>RECAP.md</code> · Dashboards détaillés : Essilor, Vusion · Baselines : Essilor 14/05/2026, autres 17/07/2026 · Filtre charia : ratios approximatifs — vérifier via un screener dédié · Ne constitue pas un conseil en investissement.
+    Détail par ligne : <a href="pages/index.html">pages/index.html</a> (une page HTML par ligne) et <code>fiches/&lt;Société&gt;_analyse.md</code> (×39, dont l'ETF HSBC Islamic — composition source : <code>holdings-lu-en-ie000x9fti22 (7).xls</code>) · Données brutes datées : <code>data/AAAA-MM-JJ.json</code> · Vue maître : <code>RECAP.md</code> · Dashboards détaillés : Essilor, Vusion · Baselines : Essilor 14/05/2026, 11 sociétés 17/07/2026, 20 entrées 18/07/2026, 7 entrées 19/07/2026 (cours 03-18/07 selon les sources) · Filtre charia : ratios approximatifs — vérifier via un screener dédié · Ne constitue pas un conseil en investissement.
   </footer>
 </div>
 <div id="tip" role="presentation"></div>
@@ -358,7 +391,7 @@
       cmp: ["401,10 $ (−29 %)", "≈ 2 980 Md$", "23,6× (fwd 21,7×)", "≈ 0,8 %", "❌ CTO", "✅", "29/07/2026"]
     },
     {
-      name: "Novo Nordisk", short: "NOVO", ticker: "NOVO-B · Copenhague · PEA ✅*", slot: 2,
+      name: "Novo Nordisk", short: "NOVO", ticker: "NOVO-B · Copenhague · PEA ✅*", slot: 2, flag: "🇩🇰",
       sector: "Santé", zone: "🇪🇺 Europe hors France",
       profile: "💊 Value contrarian GLP-1",
       price: "335,80 DKK", delta: "loin des plus hauts", deltaClass: "neg",
@@ -418,7 +451,7 @@
       cmp: ["166,70 € (−2,6 %)", "77,4 Md€", "23,8×", "2,39 %", "✅", "✅", "28/07/2026"]
     },
     {
-      name: "ASML", short: "ASML", ticker: "ASML.AS · Amsterdam · PEA ✅", slot: 5,
+      name: "ASML", short: "ASML", ticker: "ASML.AS · Amsterdam · PEA ✅", slot: 5, flag: "🇳🇱",
       sector: "Semi-conducteurs", zone: "🇪🇺 Europe hors France",
       profile: "🔬 Monopole mondial lithographie EUV",
       price: "1 537 €", delta: "T2 record (15/07)", deltaClass: "pos",
@@ -481,21 +514,21 @@
       name: "Vinci", short: "Vinci", ticker: "DG.PA · CAC 40 · PEA ✅", slot: 8,
       sector: "Infrastructures / Énergie", zone: "🇫🇷 France",
       profile: "🛣️ Rendement + concessions",
-      price: "139,60 €", delta: "PER < 13× (hist. bas)", deltaClass: "flat",
-      asof: "17/07/2026 · le meilleur rendement de la liste (≈ 4,45 %)",
+      price: "117,95 €", delta: "cours corrigé le 19/07 (baseline 139,60 € erronée)", deltaClass: "flat",
+      asof: "19/07/2026 · le meilleur rendement de la liste (> 5 %) · ☪️ validée au screener le 19/07",
       stats: [
-        { l: "Capitalisation", v: "≈ 81 Md€" }, { l: "PER 2026e", v: "< 13×" },
-        { l: "Rendement", v: "4,45 %" }, { l: "FCF 2026e", v: "≈ 6 Md€" }
+        { l: "Capitalisation", v: "≈ 68 Md€" }, { l: "PER", v: "≈ 10-11×" },
+        { l: "Rendement", v: "> 5 %" }, { l: "FCF 2026e", v: "≈ 6 Md€" }
       ],
       lines: [
         { k: "Croissance", t: "Concessions + Vinci Energies (électrification)" },
-        { k: "Point fort", t: "Monopoles régulés, cash-flow colossal, pas cher" },
-        { k: "Point faible", t: "☪️ Charia LIMITE (dette ~25-27 % + duty-free) — à valider" }
+        { k: "Point fort", t: "Monopoles régulés, cash-flow colossal, ~10× seulement — ☪️ validée" },
+        { k: "Point faible", t: "Croissance modérée ; S1 fin juil. à confirmer (trafic, cash-flow)" }
       ],
       next: "<strong>Fin juil. — Résultats S1</strong> (~31/07) : trafic, carnet énergie, cash-flow",
-      status: { cls: "serious", txt: "⚠️ Valider charia d'abord" },
+      status: { cls: "good", txt: "🟢 ☪️ Validée — top rendement de la liste" },
       scores: [8, 8, 8, 6, 7, 8, 7],
-      cmp: ["139,60 €", "≈ 81 Md€", "< 13×", "4,45 %", "✅", "⚠️ limite", "fin juil. 2026"]
+      cmp: ["117,95 €", "≈ 68 Md€", "≈ 10-11×", "> 5 %", "✅", "✅ validée", "fin juil. 2026"]
     },
     {
       name: "Schneider Electric", short: "SU", ticker: "SU.PA · CAC 40 · PEA ✅", slot: 1,
@@ -576,22 +609,588 @@
       status: { cls: "crit", txt: "🔴 Spéculatif — pas d'achat momentum" },
       scores: [5, 7, 3, 6, 3, 4, 3],
       cmp: ["87,34 € (+130 % YTD)", "3,1 Md€", "n.s. (perte)", "—", "✅", "✅", "fin juil. 2026"]
+    },
+    {
+      name: "Eli Lilly", short: "LLY", ticker: "LLY · NYSE · PEA ❌ (CTO)", slot: 6,
+      sector: "Santé", zone: "🇺🇸 États-Unis",
+      profile: "💊 Leader du duopole GLP-1",
+      price: "1 173,00 $", delta: "−6 % vs record (1 249 $)", deltaClass: "flat",
+      asof: "Cours du 16/07/2026 · +14 % YTD · JPM obj 1 400 $, RBC 1 500 $",
+      stats: [
+        { l: "Capitalisation", v: "≈ 1 100 Md$" }, { l: "PER", v: "41,6×" },
+        { l: "Rendement", v: "0,56 %" }, { l: "CA T1", v: "+56 %" }
+      ],
+      lines: [
+        { k: "Croissance", t: "Mounjaro +125 %, Zepbound +79 % — guidance 2026 : 82-85 Md$" },
+        { k: "Point fort", t: "Foundayo (orforglipron) : 1ʳᵉ pilule GLP-1 approuvée FDA, supérieure au sémaglutide oral" },
+        { k: "Point faible", t: "41,6× les bénéfices — toute déception serait sévèrement payée" }
+      ],
+      next: "<strong>05/08 — Résultats Q2</strong> : Mounjaro/Zepbound, lancement Foundayo, parts vs Novo",
+      status: { cls: "warn", txt: "⏸️ Croissance 10/10 — valo exigeante" },
+      scores: [9, 9, 7, 10, 9, 4, 6],
+      cmp: ["1 173,00 $ (−6 %)", "≈ 1 100 Md$", "41,6×", "0,56 %", "❌ CTO", "✅", "05/08/2026"]
+    },
+    {
+      name: "L'Oréal", short: "OR", ticker: "OR.PA · CAC 40 · PEA ✅", slot: 7,
+      sector: "Consommation", zone: "🇫🇷 France",
+      profile: "💄 N°1 mondial de la beauté",
+      price: "379,65 €", delta: "T1 : +7,6 % LFL", deltaClass: "pos",
+      asof: "17/07/2026 · réaccélération vs 2025 (+4,0 % LFL) · dette nette ≈ 2 % capi",
+      stats: [
+        { l: "Capitalisation", v: "≈ 204,6 Md€" }, { l: "PER", v: "33,5×" },
+        { l: "Rendement", v: "1,88 %" }, { l: "Dividende", v: "30 ans sans baisse" }
+      ],
+      lines: [
+        { k: "Croissance", t: "T1 2026 : 12,15 Md€, +7,6 % LFL — 4 divisions, 37 marques" },
+        { k: "Point fort", t: "Moat marques + R&D + distribution, bilan quasi sans dette" },
+        { k: "Point faible", t: "33,5× vs secteur 18× — le premium se paie cher, Chine fragile" }
+      ],
+      next: "<strong>29/07 — Résultats S1</strong> : LFL T2, Chine, marge opérationnelle",
+      status: { cls: "good", txt: "🟦 Accumulation sur repli" },
+      scores: [9, 9, 8, 6, 8, 4, 8],
+      cmp: ["379,65 €", "≈ 204,6 Md€", "33,5×", "1,88 %", "✅", "✅", "29/07/2026"]
+    },
+    {
+      name: "TotalEnergies", short: "TTE", ticker: "TTE.PA · CAC 40 · PEA ✅", slot: 8,
+      sector: "Infrastructures / Énergie", zone: "🇫🇷 France",
+      profile: "🛢️ Rendement énergie intégrée",
+      price: "≈ 70,94 €", delta: "52 sem. : 49-81 €", deltaClass: "flat",
+      asof: "17/07/2026 · T1 : RN ajusté 5,39 Md$ (+29 %), gearing 15,5 %",
+      stats: [
+        { l: "Capitalisation", v: "≈ 157,7 Md€" }, { l: "PER", v: "11,7×" },
+        { l: "Rendement", v: "≈ 5,1 %" }, { l: "Rachats", v: "1,5 Md$/trim" }
+      ],
+      lines: [
+        { k: "Croissance", t: "GNL n°3 mondial + Integrated Power (électricité)" },
+        { k: "Point fort", t: "Rendement total ~8-9 % (dividende +5,9 % + rachats) à ~12×" },
+        { k: "Point faible", t: "Cash-flow indexé sur Brent/GNL · ☪️ dette brute ~27 % (limite)" }
+      ],
+      next: "<strong>23/07 — Résultats Q2</strong> (avant bourse) : résultat ajusté, gearing, acompte, rachats T3",
+      status: { cls: "good", txt: "🟢 Ligne de rendement — check 23/07" },
+      scores: [7, 7, 6, 5, 7, 8, 6],
+      cmp: ["≈ 70,94 €", "≈ 157,7 Md€", "11,7×", "≈ 5,1 %", "✅", "✅ limite", "23/07/2026"]
+    },
+    {
+      name: "SPIE", short: "SPIE", ticker: "SPIE.PA · SBF 120 · PEA ✅", slot: 2,
+      sector: "Industrie", zone: "🇫🇷 France",
+      profile: "🔌 Électrification européenne",
+      price: "52,55 €", delta: "proche plus hauts (54,55 €)", deltaClass: "pos",
+      asof: "17/07/2026 · FY25 record : marge EBITA 7,6 % (+40 pb), levier 1,3×",
+      stats: [
+        { l: "Capitalisation", v: "8,88 Md€" }, { l: "PER 2026e", v: "≈ 19,4×" },
+        { l: "Rendement", v: "2,17 %" }, { l: "CA 2025", v: "10,38 Md€" }
+      ],
+      lines: [
+        { k: "Croissance", t: "EBITA +11,4 % en 2025 — 9 acquisitions relutives (+347 M€ CA)" },
+        { k: "Point fort", t: "Maintenance récurrente + exposition réseaux/data centers, ~40 % Allemagne" },
+        { k: "Point faible", t: "Marges fines (7,6 %), métier de main-d'œuvre, cours au plus haut" }
+      ],
+      next: "<strong>30/07 — Résultats S1</strong> : organique, marge EBITA, levier, acquisitions",
+      status: { cls: "warn", txt: "⏸️ Proche des plus hauts — attendre S1" },
+      scores: [7, 6, 7, 7, 6, 6, 7],
+      cmp: ["52,55 €", "8,88 Md€", "≈ 19,4× (2026e)", "2,17 %", "✅", "✅ limite", "30/07/2026"]
+    },
+    {
+      name: "Engie", short: "ENGI", ticker: "ENGI.PA · CAC 40 · PEA ✅", slot: 3,
+      sector: "Infrastructures / Énergie", zone: "🇫🇷 France",
+      profile: "⚡ Utility rendement — ❌ veille charia",
+      price: "26,65 €", delta: "obj. analystes 31,08 €", deltaClass: "flat",
+      asof: "17/07/2026 · ☪️ ❌ dette nette 38,9 Md€ ≈ 57 % capi — NON CONFORME",
+      stats: [
+        { l: "Capitalisation", v: "≈ 67,7 Md€" }, { l: "PER", v: "18,4×" },
+        { l: "Rendement", v: "5,07 %" }, { l: "Dette nette", v: "38,9 Md€" }
+      ],
+      lines: [
+        { k: "Croissance", t: "UKPN (réseaux Londres) intégré 01/07/2026 · RNRpg 2026e 4,6-5,2 Md€" },
+        { k: "Point fort", t: "Rendement 5 %+, réseaux régulés, décote vs objectif analystes" },
+        { k: "Point faible", t: "☪️ Le modèle repose sur le levier (57 % capi) — structurellement non conforme" }
+      ],
+      next: "<strong>~31/07 — Résultats S1</strong> (à confirmer) : UKPN, dette nette — suivi en veille",
+      status: { cls: "crit", txt: "❌ ☪️ Non conforme — veille uniquement" },
+      scores: [6, 6, 6, 5, 6, 7, 5],
+      cmp: ["26,65 €", "≈ 67,7 Md€", "18,4×", "5,07 %", "✅", "❌ veille", "~31/07/2026"]
+    },
+    {
+      name: "Sanofi", short: "SAN", ticker: "SAN.PA · CAC 40 · PEA ✅", slot: 4,
+      sector: "Santé", zone: "🇫🇷 France",
+      profile: "💊 Value pharma de rendement",
+      price: "75,49 €", delta: "obj. analystes ≈ 96 €", deltaClass: "flat",
+      asof: "17/07/2026 · PER ~10-11× récurrent (TTM 8,8× gonflé par la cession Opella)",
+      stats: [
+        { l: "Capitalisation", v: "≈ 91 Md€" }, { l: "PER récurrent", v: "≈ 10-11×" },
+        { l: "Rendement", v: "5,4 %" }, { l: "Dette nette", v: "8,8 Md€ (~10 %)" }
+      ],
+      lines: [
+        { k: "Croissance", t: "Dupixent (29 % des ventes) + vaccins + 5 médicaments prioritaires" },
+        { k: "Point fort", t: "Rendement 5,4 % très couvert par le FCF, décote nette vs pharma mondiale (L'Oréal détient ~9 % du capital)" },
+        { k: "Point faible", t: "Dépendance Dupixent, historique R&D mitigé, croissance modérée" }
+      ],
+      next: "<strong>30/07 — Résultats Q2</strong> : Dupixent, pipeline, guidance BPA",
+      status: { cls: "good", txt: "🟦 Accumulation possible < 80 €" },
+      scores: [7, 7, 8, 5, 7, 8, 7],
+      cmp: ["75,49 €", "≈ 91 Md€", "≈ 10-11×", "5,4 %", "✅", "✅", "30/07/2026"]
+    },
+    {
+      name: "Bénéteau", short: "BEN", ticker: "BEN.PA · small cap · PEA ✅", slot: 5,
+      sector: "Consommation", zone: "🇫🇷 France",
+      profile: "⛵ Retournement cyclique contrarian",
+      price: "7,83 €", delta: "2025 : pire année en ~20 ans", deltaClass: "neg",
+      asof: "17/07/2026 · trésorerie nette 248 M€ ≈ 39 % de la capi · carnet 2026 : +10 %",
+      stats: [
+        { l: "Capitalisation", v: "≈ 640 M€" }, { l: "PER", v: "n.s. (perte 2025)" },
+        { l: "Rendement", v: "≈ 2,6 %" }, { l: "Trésorerie nette", v: "+248 M€" }
+      ],
+      lines: [
+        { k: "Croissance", t: "CA 2025 : 849 M€ (−18 %) — rebond ventes + marges annoncé 2026, 24 nouveaux modèles" },
+        { k: "Point fort", t: "N°1 mondial de la voile, bilan forteresse, VE ~0,46× le CA de creux" },
+        { k: "Point faible", t: "Cyclique pur, perte −43 M€ en 2025 · ☪️ liquidités 39 % capi à vérifier" }
+      ],
+      next: "<strong>Fin juil. — CA S1 2026</strong> (à confirmer) : croissance retrouvée ?, carnet",
+      status: { cls: "crit", txt: "🔴 Pari contrarian — attendre confirmation" },
+      scores: [5, 6, 4, 4, 4, 6, 4],
+      cmp: ["7,83 €", "≈ 640 M€", "n.s. (perte)", "≈ 2,6 %", "✅", "✅ (⚠️ cash)", "fin juil. 2026"]
+    },
+    {
+      name: "Hermès", short: "RMS", ticker: "RMS.PA · CAC 40 · PEA ✅", slot: 6,
+      sector: "Luxe", zone: "🇫🇷 France",
+      profile: "👜 Qualité suprême — rareté organisée",
+      price: "1 641,50 €", delta: "PER 38× — bas de fourchette", deltaClass: "flat",
+      asof: "17/07/2026 · T1 : +6 % tcc (−1 % publié, devises −290 M€), Chine molle",
+      stats: [
+        { l: "Capitalisation", v: "≈ 171,9 Md€" }, { l: "PER", v: "≈ 38×" },
+        { l: "Rendement", v: "1,10 %" }, { l: "Marge op.", v: "~40 %" }
+      ],
+      lines: [
+        { k: "Croissance", t: "+6-7 %/an volontairement contrainte — listes d'attente structurelles" },
+        { k: "Point fort", t: "Le seul 10-10-10 du suivi : moat, business, rentabilité — pricing power absolu" },
+        { k: "Point faible", t: "38× reste cher dans l'absolu ; luxe mondial et Chine sans momentum" }
+      ],
+      next: "<strong>29/07 (9h) — Résultats S1</strong> : croissance tcc par zone, marge, Chine",
+      status: { cls: "good", txt: "🟦 Construction progressive possible" },
+      scores: [10, 10, 9, 7, 10, 5, 8],
+      cmp: ["1 641,50 €", "≈ 171,9 Md€", "≈ 38×", "1,10 %", "✅", "✅", "29/07/2026"]
+    },
+    {
+      name: "SAP", short: "SAP", ticker: "SAP · Xetra (DE) · PEA ✅", slot: 1, flag: "🇩🇪",
+      sector: "Software / Cloud", zone: "🇪🇺 Europe hors France",
+      profile: "🖥️ ERP cloud — le Microsoft du PEA",
+      price: "136,44 €", delta: "loin des plus hauts 2025", deltaClass: "neg",
+      asof: "Cours du 16/07/2026 · PER 23,5× vs 30-40× habituels — gros dérating",
+      stats: [
+        { l: "Capitalisation", v: "≈ 159,9 Md€" }, { l: "PER", v: "23,5×" },
+        { l: "Rendement", v: "1,67 %" }, { l: "Cloud backlog", v: "21,9 Md€ (+25 % tcc)" }
+      ],
+      lines: [
+        { k: "Croissance", t: "CA cloud +27 % tcc au T1 — mais décélération annoncée au T2" },
+        { k: "Point fort", t: "Coûts de bascule ERP extrêmes + seul big software éligible PEA" },
+        { k: "Point faible", t: "Si la décélération cloud dure, le dérating est justifié · question IA générative ouverte" }
+      ],
+      next: "<strong>23/07 — Résultats Q2</strong> : cloud backlog tcc = LE test · même jour que TotalEnergies",
+      status: { cls: "good", txt: "🟢 Dérating à confirmer — check 23/07" },
+      scores: [8, 9, 8, 8, 7, 6, 7],
+      cmp: ["136,44 €", "≈ 159,9 Md€", "23,5×", "1,67 %", "✅", "✅", "23/07/2026"]
+    },
+    {
+      name: "Legrand", short: "LR", ticker: "LR.PA · CAC 40 · PEA ✅", slot: 8,
+      sector: "Industrie", zone: "🇫🇷 France",
+      profile: "🔋 Infrastructure électrique + data centers",
+      price: "145,75 €", delta: "T1 : +18 % hors devises", deltaClass: "pos",
+      asof: "17/07/2026 · organique +9,3 %, marge ajustée 20,7 % — data centers ~30 % du CA 2026e",
+      stats: [
+        { l: "Capitalisation", v: "≈ 38,0 Md€" }, { l: "PER", v: "≈ 30×" },
+        { l: "Rendement", v: "1,64 %" }, { l: "Dette nette", v: "4,67 Md€ (2,1×)" }
+      ],
+      lines: [
+        { k: "Croissance", t: "Data centers 26 % → ~30 % du CA + 4 acquisitions début 2026" },
+        { k: "Point fort", t: "Marques prescrites, normes locales, ~300 000 références — moat discret et solide" },
+        { k: "Point faible", t: "30× déjà payé + 3ᵉ ligne sur l'électrification (avec Schneider, SPIE) — dimensionner le bloc" }
+      ],
+      next: "<strong>~31/07 — Résultats S1</strong> (à confirmer) : organique, data centers, marge, levier",
+      status: { cls: "warn", txt: "⏸️ Cher — attendre repli ou S1" },
+      scores: [8, 8, 7, 8, 8, 5, 7],
+      cmp: ["145,75 €", "≈ 38,0 Md€", "≈ 30×", "1,64 %", "✅", "✅", "~31/07/2026"]
+    },
+    {
+      name: "Ferrari", short: "RACE", ticker: "RACE · Milan · PEA ✅** (NV néerlandaise)", slot: 6, flag: "🇮🇹",
+      sector: "Luxe", zone: "🇪🇺 Europe hors France",
+      profile: "🏎️ Luxe automobile — rareté organisée",
+      price: "339,35 €", delta: "T1 : BPA 2,69 $ > attentes", deltaClass: "pos",
+      asof: "17/07/2026 · marge EBITDA 39,1 %, ROE ~43 %, FCF industriel > 650 M$/trim",
+      stats: [
+        { l: "Capitalisation", v: "≈ 59,7 Md€" }, { l: "PER", v: "35,5× (30,5× 2026e)" },
+        { l: "Rendement", v: "1,07 %" }, { l: "Marge EBITDA", v: "39,1 %" }
+      ],
+      lines: [
+        { k: "Croissance", t: "Production plafonnée sous la demande — listes d'attente ~2 ans" },
+        { k: "Point fort", t: "Le Hermès de l'auto : pricing power quasi illimité, dette ~2 % capi" },
+        { k: "Point faible", t: "30-35× sans marge d'erreur · première Ferrari électrique = risque et option" }
+      ],
+      next: "<strong>30/07 — Résultats Q2</strong> : marge EBITDA, mix personnalisation, électrique",
+      status: { cls: "good", txt: "🟦 Construction progressive sur repli" },
+      scores: [9, 10, 8, 7, 9, 4, 7],
+      cmp: ["339,35 €", "≈ 59,7 Md€", "35,5×", "1,07 %", "✅**", "✅", "30/07/2026"]
+    },
+    {
+      name: "Moncler", short: "MONC", ticker: "MONC · Milan · PEA ✅", slot: 7, flag: "🇮🇹",
+      sector: "Luxe", zone: "🇪🇺 Europe hors France",
+      profile: "🧥 Luxe outerwear décoté",
+      price: "52,08 €", delta: "luxe mondial mou", deltaClass: "flat",
+      asof: "17/07/2026 · le luxe le moins cher du suivi (22× vs Hermès 38×, Ferrari 35×)",
+      stats: [
+        { l: "Capitalisation", v: "≈ 14,2 Md€" }, { l: "PER", v: "22,1×" },
+        { l: "Rendement", v: "2,69 %" }, { l: "Bilan", v: "Trésorerie nette +" }
+      ],
+      lines: [
+        { k: "Croissance", t: "Moncler + Stone Island, distribution en propre, marge op ~30 %" },
+        { k: "Point fort", t: "Catégorie killer (doudoune de luxe), bilan sans dette, 2,7 % de rendement" },
+        { k: "Point faible", t: "Mono-catégorie, sensible au cycle aspirationnel et à la Chine" }
+      ],
+      next: "<strong>Fin juil. — Résultats S1</strong> (à confirmer) : croissance par marque/canal, Chine",
+      status: { cls: "good", txt: "🟦 Position modérée possible" },
+      scores: [8, 8, 6, 6, 9, 6, 6],
+      cmp: ["52,08 €", "≈ 14,2 Md€", "22,1×", "2,69 %", "✅", "✅", "fin juil. 2026"]
+    },
+    {
+      name: "Inditex", short: "ITX", ticker: "ITX · Madrid · PEA ✅", slot: 2, flag: "🇪🇸",
+      sector: "Consommation", zone: "🇪🇺 Europe hors France",
+      profile: "👗 N°1 mondial de la mode (Zara)",
+      price: "54,16 €", delta: "obj. analystes 59,14 €", deltaClass: "flat",
+      asof: "Cours du 09/07/2026 (à rafraîchir) · 19 achat / 1 vente",
+      stats: [
+        { l: "Capitalisation", v: "≈ 168,7 Md€" }, { l: "PER", v: "≈ 25×" },
+        { l: "Rendement", v: "≈ 2,5-3 %" }, { l: "Trésorerie nette", v: "≈ 11 Md€" }
+      ],
+      lines: [
+        { k: "Croissance", t: "Machine logistique 3 semaines conception→magasin, marge EBITDA > 20 %" },
+        { k: "Point fort", t: "Exécution retail inégalée depuis 40 ans, bilan forteresse — vrai décorrélant du portefeuille" },
+        { k: "Point faible", t: "Shein/Temu sur l'entrée de gamme, conso discrétionnaire" }
+      ],
+      next: "<strong>Mi-sept. — Résultats S1 2026-27</strong> : ventes comparables, marge brute",
+      status: { cls: "good", txt: "🟦 Accumulation possible" },
+      scores: [9, 8, 8, 7, 9, 5, 8],
+      cmp: ["54,16 €", "≈ 168,7 Md€", "≈ 25×", "≈ 2,5-3 %", "✅", "✅", "mi-sept. 2026"]
+    },
+    {
+      name: "Danone", short: "BN", ticker: "BN.PA · CAC 40 · PEA ✅", slot: 4,
+      sector: "Consommation", zone: "🇫🇷 France",
+      profile: "🥛 Défensif alimentaire de rendement",
+      price: "72,18 €", delta: "T1 : volumes +1,5 %", deltaClass: "pos",
+      asof: "18/07/2026 · croissance équilibrée volumes/prix — la qualité recherchée",
+      stats: [
+        { l: "Capitalisation", v: "≈ 46,3 Md€" }, { l: "PER 2026e", v: "16,7×" },
+        { l: "Rendement", v: "≈ 3,1 %" }, { l: "Dette nette", v: "8,4 Md€ (~18 %)" }
+      ],
+      lines: [
+        { k: "Croissance", t: "Nutrition spécialisée/médicale + protéines (Oikos, vent GLP-1)" },
+        { k: "Point fort", t: "Résilience 8/10, rendement 3,1 % couvert, valorisation sage" },
+        { k: "Point faible", t: "Croissance structurellement modérée (+3-5 %/an au mieux)" }
+      ],
+      next: "<strong>29/07 (7h30) — Résultats S1</strong> : LFL volumes/prix, marge, protéines",
+      status: { cls: "good", txt: "🟦 Accumulation tranquille" },
+      scores: [7, 7, 8, 5, 6, 7, 7],
+      cmp: ["72,18 €", "≈ 46,3 Md€", "16,7× (2026e)", "≈ 3,1 %", "✅", "✅", "29/07/2026"]
+    },
+    {
+      name: "GTT", short: "GTT", ticker: "GTT.PA · SBF 120 · PEA ✅", slot: 5,
+      sector: "Infrastructures / Énergie", zone: "🇫🇷 France",
+      profile: "⚓ Monopole membranes GNL — royalties",
+      price: "192,50 €", delta: "obj. analystes 217,09 €", deltaClass: "flat",
+      asof: "Cours du 09/07/2026 (à rafraîchir) · T1 : commandes solides, guidance réaffirmée",
+      stats: [
+        { l: "Capitalisation", v: "≈ 7,2 Md€" }, { l: "PER", v: "16,9×" },
+        { l: "Rendement", v: "≈ 5,0 %" }, { l: "Bilan", v: "Trésorerie nette +" }
+      ],
+      lines: [
+        { k: "Croissance", t: "Redevances par méthanier construit — carnet = plusieurs années de visibilité" },
+        { k: "Point fort", t: "~90 % du marché mondial, marges > 50 %, modèle sans capex — 5 % de rendement" },
+        { k: "Point faible", t: "Suspendu au cycle des commandes navales · GNL = pont, horizon 2040+ incertain" }
+      ],
+      next: "<strong>28/07 — Résultats S1</strong> : prises de commandes, carnet, marges, Elogen",
+      status: { cls: "good", txt: "🟢 Monopole + rendement" },
+      scores: [8, 9, 6, 7, 9, 6, 6],
+      cmp: ["192,50 €", "≈ 7,2 Md€", "16,9×", "≈ 5,0 %", "✅", "✅", "28/07/2026"]
+    },
+    {
+      name: "Chevron", short: "CVX", ticker: "CVX · NYSE · PEA ❌ (CTO)", slot: 8,
+      sector: "Infrastructures / Énergie", zone: "🇺🇸 États-Unis",
+      profile: "🛢️ Major US — dividende aristocrate",
+      price: "183,80 $", delta: "52 sem. : 146-215 $", deltaClass: "flat",
+      asof: "Cours du 16/07/2026 · dividende en hausse ~38 années consécutives",
+      stats: [
+        { l: "Capitalisation", v: "≈ 366 Md$" }, { l: "PER", v: "31,5× (creux de cycle)" },
+        { l: "Rendement", v: "≈ 3,9 %" }, { l: "Dette", v: "45,4 Md$ (~12 %)" }
+      ],
+      lines: [
+        { k: "Croissance", t: "Permien + Guyana (Hess) — barils parmi les moins chers du monde" },
+        { k: "Point fort", t: "Bilan le plus sobre des majors, dividende le plus fiable du secteur" },
+        { k: "Point faible", t: "Corrélé à TotalEnergies (même facteur Brent) — dimensionner le bloc pétrole" }
+      ],
+      next: "<strong>31/07 — Résultats Q2</strong> (11h ET) : BPA ~5,27 $, FCF, Guyana, rachats",
+      status: { cls: "good", txt: "🟦 Rendement — dimensionner avec TTE" },
+      scores: [7, 7, 6, 5, 7, 6, 6],
+      cmp: ["183,80 $", "≈ 366 Md$", "31,5× (creux)", "≈ 3,9 %", "❌ CTO", "✅", "31/07/2026"]
+    },
+    {
+      name: "Safran", short: "SAF", ticker: "SAF.PA · CAC 40 · PEA ✅", slot: 3,
+      sector: "Industrie", zone: "🇫🇷 France",
+      profile: "✈️ Duopole moteurs civils (CFM)",
+      price: "329,50 €", delta: "T1 : LEAP +63 %", deltaClass: "pos",
+      asof: "17/07/2026 · guidance 2026 : CA +12-15 %, ROC 6,1-6,2 Md€, FCF 4,4-4,6 Md€",
+      stats: [
+        { l: "Capitalisation", v: "≈ 136,8 Md€" }, { l: "PER", v: "19,1×" },
+        { l: "Rendement", v: "≈ 1,0 %" }, { l: "☪️ Défense", v: "≈ 15-20 % CA ⚠️" }
+      ],
+      lines: [
+        { k: "Croissance", t: "Modèle lame de rasoir : 30-40 ans de maintenance par moteur vendu" },
+        { k: "Point fort", t: "Duopole CFM (avec GE) sur le moyen-courrier, 19× seulement pour +12-15 % guidés" },
+        { k: "Point faible", t: "☪️ Part défense (moteurs militaires, missiles) — à trancher AVANT toute position" }
+      ],
+      next: "<strong>28/07 — Résultats S1</strong> : livraisons LEAP, MRO civil, marge ROC, FCF",
+      status: { cls: "serious", txt: "⚠️ ☪️ Trancher la question défense d'abord" },
+      scores: [9, 9, 7, 8, 8, 5, 7],
+      cmp: ["329,50 €", "≈ 136,8 Md€", "19,1×", "≈ 1,0 %", "✅", "⚠️ défense", "28/07/2026"]
+    },
+    {
+      name: "Michelin", short: "ML", ticker: "ML.PA · CAC 40 · PEA ✅", slot: 1,
+      sector: "Industrie", zone: "🇫🇷 France",
+      profile: "🛞 Value pneus — marque premium",
+      price: "≈ 34,22 €", delta: "52 sem. : 25,51-35,72 €", deltaClass: "flat",
+      asof: "Cours ~10/07/2026 (à rafraîchir) · guidance 2026 maintenue malgré les devises",
+      stats: [
+        { l: "Capitalisation", v: "≈ 23,4 Md€" }, { l: "PER normalisé", v: "≈ 12×" },
+        { l: "Rendement", v: "≈ 4,0 %" }, { l: "Dette nette", v: "2,35 Md€ (gearing 13 %)" }
+      ],
+      lines: [
+        { k: "Croissance", t: "Remplacement ≈ 3/4 des volumes (récurrent) + spécialités à fortes marges" },
+        { k: "Point fort", t: "12× + 4 % de rendement + FCF 2,1 Md€ — le value du bloc industrie" },
+        { k: "Point faible", t: "Cycle auto, devises, concurrence asiatique — et cours proche du haut de fourchette" }
+      ],
+      next: "<strong>27/07 (17h45) — Résultats S1</strong> : volumes, mix prix, marge, FCF",
+      status: { cls: "good", txt: "🟦 Accumulation sur repli — check 27/07" },
+      scores: [7, 7, 6, 5, 7, 7, 7],
+      cmp: ["≈ 34,22 €", "≈ 23,4 Md€", "≈ 12×", "≈ 4,0 %", "✅", "✅", "27/07/2026"]
+    },
+    {
+      name: "Uber", short: "UBER", ticker: "UBER · NYSE · PEA ❌ (CTO)", slot: 2,
+      sector: "Plateformes / Mobilité", zone: "🇺🇸 États-Unis",
+      profile: "📱 Duopole mobilité — machine à FCF",
+      price: "72,46 $", delta: "PER 18,1× — décote robotaxi", deltaClass: "flat",
+      asof: "18/07/2026 · FCF 9,8 Md$ sur 12 mois, capex quasi nuls (327 M$)",
+      stats: [
+        { l: "Capitalisation", v: "≈ 151 Md$" }, { l: "PER", v: "18,1×" },
+        { l: "FCF 12 mois", v: "9,8 Md$" }, { l: "Dette", v: "12,4 Md$ (~8 %)" }
+      ],
+      lines: [
+        { k: "Croissance", t: "Rides + Eats + abonnement Uber One — bookings à deux chiffres" },
+        { k: "Point fort", t: "Effets de réseau bilatéraux, bascule cash accomplie, 18× seulement" },
+        { k: "Point faible", t: "Robotaxis (Waymo/Tesla) = LE risque structurel · ☪️ alcool Eats < 5 % à vérifier" }
+      ],
+      next: "<strong>~Début août — Résultats Q2</strong> (à confirmer) : bookings, EBITDA ajusté, FCF, AV",
+      status: { cls: "good", txt: "🟢 Valo raisonnable — risque robotaxi" },
+      scores: [8, 8, 6, 8, 7, 7, 6],
+      cmp: ["72,46 $", "≈ 151 Md$", "18,1×", "0 % (rachats)", "❌ CTO", "✅ limite", "~début août 2026"]
+    },
+    {
+      name: "Riber", short: "RIB", ticker: "ALRIB · Euronext Growth · PEA ✅ (PME)", slot: 7,
+      sector: "Semi-conducteurs", zone: "🇫🇷 France",
+      profile: "🔬 Machines MBE — pari photonique",
+      price: "11,24 €", delta: "≈ 45× les bénéfices", deltaClass: "neg",
+      asof: "Cours du 03/07/2026 (à rafraîchir) · ⚠️ micro cap spéculative, 5,9× le CA",
+      stats: [
+        { l: "Capitalisation", v: "≈ 236 M€" }, { l: "PER", v: "≈ 45×" },
+        { l: "CA 2025", v: "40,3 M€ (−2 %)" }, { l: "Carnet", v: "26,9 M€ (+24 %)" }
+      ],
+      lines: [
+        { k: "Croissance", t: "Carnet +24 % (6 systèmes dont 4 machines de production), marge ROC record 13 %" },
+        { k: "Point fort", t: "Leader mondial MBE (800+ systèmes), trésorerie nette, thèmes photonique/VCSEL/quantique" },
+        { k: "Point faible", t: "45× pour un CA en baisse — commandes erratiques, liquidité de micro cap" }
+      ],
+      next: "<strong>Fin juil. — CA S1 2026</strong> (à confirmer) : commandes, carnet, mix production",
+      status: { cls: "crit", txt: "🔴 Spéculatif — momentum IA à digérer" },
+      scores: [5, 7, 4, 6, 6, 3, 3],
+      cmp: ["11,24 €", "≈ 236 M€", "≈ 45×", "faible", "✅ (PME)", "✅", "fin juil. 2026"]
+    },
+    {
+      name: "TSMC", short: "TSM", ticker: "TSM (ADR) · NYSE · PEA ❌ (CTO)", slot: 1, flag: "🇹🇼",
+      sector: "Semi-conducteurs", zone: "🌏 Asie",
+      profile: "🏭 Péage universel des puces avancées",
+      price: "398,37 $", delta: "Q2 : +36 %, RN +77 %", deltaClass: "pos",
+      asof: "18/07/2026 · Q2 record publié le 16/07 — HPC/IA = 66 % du CA, MB 67,7 %",
+      stats: [
+        { l: "Capitalisation", v: "≈ 2 066 Md$" }, { l: "PER", v: "33× (fwd ≈ 20×)" },
+        { l: "Rendement", v: "≈ 0,7 %" }, { l: "Dette", v: "34 Md$ (~1,6 %)" }
+      ],
+      lines: [
+        { k: "Croissance", t: "Guidance IA relevée > +40 % 2026, capex 52-56 Md$, CoWoS complet" },
+        { k: "Point fort", t: "~90 % des puces avancées mondiales — quel que soit le modèle d'IA gagnant, il paie le péage TSMC" },
+        { k: "Point faible", t: "Taïwan : LE risque existentiel, non diversifiable — d'où la décote permanente" }
+      ],
+      next: "<strong>15/10 — Résultats Q3</strong> : HPC/IA, marge brute, capex 2027",
+      status: { cls: "good", txt: "🟢 Q2 record — dimensionner le risque Taïwan" },
+      scores: [9, 10, 6, 9, 10, 6, 5],
+      cmp: ["398,37 $", "≈ 2 066 Md$", "33× (fwd 20×)", "≈ 0,7 %", "❌ CTO", "✅", "15/10/2026"]
+    },
+    {
+      name: "Micron", short: "MU", ticker: "MU · Nasdaq · PEA ❌ (CTO)", slot: 4,
+      sector: "Mémoire / Stockage", zone: "🇺🇸 États-Unis",
+      profile: "🧠 Mémoire HBM — supercycle assumé",
+      price: "853,20 $", delta: "×8-10 depuis 2024", deltaClass: "pos",
+      asof: "Cours du 16/07/2026 · ⚠️ chiffres de pic de cycle — fwd PER 5,5× = le marché n'extrapole pas",
+      stats: [
+        { l: "Capitalisation", v: "≈ 1 010 Md$" }, { l: "PER", v: "19,3× (fwd 5,5×)" },
+        { l: "MB T3 FY26", v: "> 81 % (record)" }, { l: "Bilan", v: "Cash net +24,4 Md$" }
+      ],
+      lines: [
+        { k: "Croissance", t: "T3 FY26 : CA 41,5 Md$ (×4 sur un an !), HBM épuisée jusqu'à fin 2026, 16 contrats > 100 Md$" },
+        { k: "Point fort", t: "La jambe mémoire de la thèse IA — le maillon le plus tendu de la chaîne" },
+        { k: "Point faible", t: "Mémoire = cyclique : 81 % de marge attire les capacités concurrentes ; acheter au pic est le pire timing historique" }
+      ],
+      next: "<strong>29/09 — Résultats Q4 FY26</strong> : part HBM, marge brute, guidance FY27",
+      status: { cls: "serious", txt: "⚠️ Pic de cycle — taille réduite" },
+      scores: [7, 7, 4, 10, 9, 5, 4],
+      cmp: ["853,20 $", "≈ 1 010 Md$", "19,3× (fwd 5,5×)", "≈ 0 %", "❌ CTO", "✅", "29/09/2026"]
+    },
+    {
+      name: "Qualcomm", short: "QCOM", ticker: "QCOM · Nasdaq · PEA ❌ (CTO)", slot: 5,
+      sector: "Semi-conducteurs", zone: "🇺🇸 États-Unis",
+      profile: "📲 Edge AI — l'IA locale dans l'appareil",
+      price: "172,01 $", delta: "18,6× — le semi value", deltaClass: "flat",
+      asof: "~18/07/2026 · Snapdragon X2 : 85 TOPS d'IA embarquée · 23 ans de dividende en hausse",
+      stats: [
+        { l: "Capitalisation", v: "≈ 181 Md$" }, { l: "PER", v: "18,6×" },
+        { l: "Rendement", v: "2,10 %" }, { l: "Dette", v: "14,8 Md$ (~8 %)" }
+      ],
+      lines: [
+        { k: "Croissance", t: "Auto (Digital Chassis) + IoT + PC ARM — diversification hors smartphone" },
+        { k: "Point fort", t: "La branche « modèle local » de la thèse : NPU dans l'appareil + rente de brevets 5G" },
+        { k: "Point faible", t: "Perte progressive d'Apple (modems), smartphone mature — d'où le multiple bas" }
+      ],
+      next: "<strong>29/07 — Résultats Q3 FY26</strong> : auto/IoT, PC Snapdragon, QTL, guidance",
+      status: { cls: "good", txt: "🟢 Value edge AI — check 29/07" },
+      scores: [8, 8, 6, 6, 8, 8, 6],
+      cmp: ["172,01 $", "≈ 181 Md$", "18,6×", "2,10 %", "❌ CTO", "✅", "29/07/2026"]
+    },
+    {
+      name: "Broadcom", short: "AVGO", ticker: "AVGO · Nasdaq · PEA ❌ (CTO)", slot: 8,
+      sector: "Semi-conducteurs", zone: "🇺🇸 États-Unis",
+      profile: "🔀 ASIC IA customs + réseau data center",
+      price: "370,16 $", delta: "IA : +143 % au Q2 FY26", deltaClass: "pos",
+      asof: "18/07/2026 · guidance Q3 : 16 Md$ de semi IA (+200 %) · CEO : > 100 Md$ IA en 2027",
+      stats: [
+        { l: "Capitalisation", v: "≈ 1 764 Md$" }, { l: "PER", v: "61,8× (fwd 23,6×)" },
+        { l: "Rendement", v: "0,70 %" }, { l: "Dette", v: "≈ 65 Md$ (~4 %)" }
+      ],
+      lines: [
+        { k: "Croissance", t: "ASIC customs des hyperscalers (TPU…) + switching + VMware récurrent" },
+        { k: "Point fort", t: "Le pari agnostique : si les hyperscalers réduisent Nvidia → ASIC Broadcom ; sinon → réseau Broadcom quand même" },
+        { k: "Point faible", t: "La promesse 100 Md$ 2027 est déjà largement dans le cours (~24× fwd)" }
+      ],
+      next: "<strong>~02/09 — Résultats Q3 FY26</strong> : semi IA vs guidance 16 Md$, ASIC, réseau",
+      status: { cls: "warn", txt: "⏸️ Croissance explosive — déjà payée" },
+      scores: [9, 9, 7, 10, 8, 4, 6],
+      cmp: ["370,16 $", "≈ 1 764 Md$", "fwd 23,6×", "0,70 %", "❌ CTO", "✅", "~02/09/2026"]
+    },
+    {
+      name: "ETF HSBC World Islamic", short: "ETF", ticker: "IE000X9FTI22 · Euronext Paris · PEA ❌ (CTO/AV)", slot: 3, flag: "🌍",
+      sector: "ETF / Diversifié", zone: "🌍 Monde",
+      profile: "🕌 382 lignes charia — socle passif",
+      price: "382 lignes", delta: "encours ≈ 125 M$ · TER 0,30 %", deltaClass: "flat",
+      asof: "Composition officielle HSBC du 15/07/2026 · indice MSCI World Islamic Universal Screened Select · capitalisant, réplication physique",
+      stats: [
+        { l: "Top 10", v: "38,4 % (MSFT 11 %)" }, { l: "USA", v: "63,5 %" },
+        { l: "TER", v: "0,30 %/an" }, { l: "Lancement", v: "30/11/2022" }
+      ],
+      lines: [
+        { k: "Contenu", t: "Très tech/semis : AMD, ASML, Tesla, Micron, AMAT, Intel, Lam au top — ~17 de nos lignes dedans" },
+        { k: "Point fort", t: "Screening charia MSCI professionnel + purification, en un seul achat" },
+        { k: "Point faible", t: "Encours de 125 M$ seulement, top 10 = 38 %, overlap avec nos titres vifs — exclut Nvidia/Apple/Alphabet/TSMC" }
+      ],
+      next: "<strong>Rebalancements MSCI trimestriels</strong> (~août, ~nov.) : re-télécharger la composition",
+      status: { cls: "good", txt: "🟦 Socle passif — gérer l'overlap" },
+      scores: [8, 7, 8, 7, 6, 6, 8],
+      cmp: ["— (Acc)", "125 M$ d'encours", "—", "— (capitalisant)", "❌ CTO/AV", "✅ par construction", "rebal. MSCI"]
+    },
+    {
+      name: "SK Hynix", short: "SKH", ticker: "000660 Séoul · ADR SKHY · PEA ❌ (CTO)", slot: 6, flag: "🇰🇷",
+      sector: "Mémoire / Stockage", zone: "🌏 Asie",
+      profile: "🧠 N°1 mondial de la HBM (62 %)",
+      price: "1 842 000 ₩", delta: "ADR ≈ 154 $ · supercycle", deltaClass: "pos",
+      asof: "18/07/2026 · fournisseur HBM principal de Nvidia depuis la 1ʳᵉ génération",
+      stats: [
+        { l: "Capitalisation", v: "≈ 878 Md$" }, { l: "PER", v: "≈ 18×" },
+        { l: "Part HBM T2", v: "62 % (MU 21, Samsung 17)" }, { l: "Dette", v: "14,5 Md$ (~1,7 %)" }
+      ],
+      lines: [
+        { k: "Croissance", t: "Supercycle HBM — mémoire vendue d'avance, prix DRAM en forte hausse" },
+        { k: "Point fort", t: "Avance de qualification/rendement HBM difficile à rattraper, multiple plus sage que Micron" },
+        { k: "Point faible", t: "Mémoire = cyclique ; Samsung contre-attaque sur HBM4 ; détenir SKH + MU = doubler la mise, pas diversifier" }
+      ],
+      next: "<strong>29/07 (9h Séoul) — Résultats T2</strong> : part/prix HBM, HBM4, capex",
+      status: { cls: "good", txt: "🟢 Leader HBM — taille contenue" },
+      scores: [8, 8, 4, 10, 9, 6, 4],
+      cmp: ["1 842 000 ₩", "≈ 878 Md$", "≈ 18×", "faible", "❌ CTO", "✅", "29/07/2026"]
+    },
+    {
+      name: "Western Digital", short: "WDC", ticker: "WDC · Nasdaq · PEA ❌ (CTO)", slot: 7,
+      sector: "Mémoire / Stockage", zone: "🇺🇸 États-Unis",
+      profile: "💾 HDD data centers — le stockage de l'IA",
+      price: "475,51 $", delta: "×7 depuis le creux 52 sem.", deltaClass: "pos",
+      asof: "~18/07/2026 · 52 sem. : 66-800 $ · pure play HDD depuis la scission SanDisk",
+      stats: [
+        { l: "Capitalisation", v: "≈ 164-177 Md$" }, { l: "PER", v: "≈ 28-30×" },
+        { l: "Cloud", v: "89 % du CA" }, { l: "Bilan", v: "Cash net +450 M$" }
+      ],
+      lines: [
+        { k: "Croissance", t: "Q3 FY26 : +45 %, MB 50,2 % (record HDD) — production 2026 vendue à 100 %" },
+        { k: "Point fort", t: "Duopole avec Seagate + accords pluriannuels avec 3 des 5 hyperscalers jusqu'en 2027-28" },
+        { k: "Point faible", t: "28-30× des marges doubles de la normale historique — retour de cycle et substitution SSD en embuscade" }
+      ],
+      next: "<strong>~05/08 — Résultats Q4 FY26</strong> : guidance 3,65 Md$ / MB 51-52 %, visibilité 2027",
+      status: { cls: "serious", txt: "⚠️ Pic de cycle — entrée progressive" },
+      scores: [7, 7, 4, 9, 7, 5, 4],
+      cmp: ["475,51 $", "≈ 170 Md$", "≈ 28-30×", "0,11 %", "❌ CTO", "✅", "~05/08/2026"]
     }
   ];
 
-  var CMP_ROWS = ["Cours (17/07/2026)", "Capitalisation", "PER estimé", "Rendement", "PEA", "☪️ Charia", "Prochain RDV"];
+  var CMP_ROWS = ["Cours (clôture 16-17/07/2026)", "Capitalisation", "PER estimé", "Rendement", "PEA", "☪️ Charia", "Prochain RDV"];
 
   var AGENDA = [
+    { date: "23/07", who: "TotalEnergies", what: "Résultats Q2 (avant bourse) — résultat ajusté, gearing, acompte, rachats" },
+    { date: "23/07", who: "SAP", what: "Résultats Q2 — cloud backlog tcc (test de la décélération), guidance" },
+    { date: "27/07", who: "Michelin", what: "Résultats S1 (17h45) — volumes, mix prix, marge, FCF" },
     { date: "28/07", who: "EssilorLuxottica", what: "Résultats S1 — marges, croissance organique, AI glasses" },
     { date: "28/07", who: "Air Liquide", what: "Résultats S1 — croissance comparable, marges" },
+    { date: "28/07", who: "Safran", what: "Résultats S1 — livraisons LEAP, MRO civil, marge ROC, FCF" },
+    { date: "28/07", who: "GTT", what: "Résultats S1 — prises de commandes, carnet, marges" },
     { date: "29/07", who: "Microsoft", what: "FY26 Q4 — Azure, capex IA ← donne aussi le ton pour NVDA/CEG" },
+    { date: "29/07", who: "L'Oréal", what: "Résultats S1 — LFL T2, Chine, marge opérationnelle" },
+    { date: "29/07", who: "Hermès", what: "Résultats S1 (9h) — croissance tcc par zone, marge ~40 %, Chine" },
+    { date: "29/07", who: "Danone", what: "Résultats S1 (7h30) — LFL volumes/prix, marge, protéines" },
+    { date: "29/07", who: "Qualcomm", what: "Résultats Q3 FY26 — auto/IoT, PC Snapdragon, QTL" },
+    { date: "29/07", who: "SK Hynix", what: "Résultats T2 (9h Séoul) — part/prix HBM, HBM4, capex" },
     { date: "30/07", who: "Vusion", what: "Résultats S1 — VAS, bookings, Walmart" },
     { date: "30/07", who: "Schneider Electric", what: "Résultats S1 — organique, data centers" },
+    { date: "30/07", who: "SPIE", what: "Résultats S1 — organique, marge EBITA, levier" },
+    { date: "30/07", who: "Sanofi", what: "Résultats Q2 — Dupixent, pipeline, guidance BPA" },
+    { date: "30/07", who: "Ferrari", what: "Résultats Q2 — marge EBITDA, mix personnalisation, électrique" },
+    { date: "31/07", who: "Chevron", what: "Résultats Q2 (11h ET) — BPA ~5,27 $, FCF, Guyana, rachats" },
+    { date: "fin juil.", who: "Moncler", what: "Résultats S1 (à confirmer) — croissance par marque/canal, Chine" },
+    { date: "fin juil.", who: "Bénéteau", what: "CA S1 2026 (à confirmer) — rebond ?, carnet de commandes" },
     { date: "fin juil.", who: "Vinci", what: "Résultats S1 (~31/07) — trafic, énergie, cash-flow" },
     { date: "fin juil.", who: "Soitec", what: "CA T1 2026-27 — Photonics-SOI, stocks RF" },
+    { date: "fin juil.", who: "Riber", what: "CA S1 2026 (à confirmer) — commandes, carnet, mix production" },
+    { date: "~31/07", who: "Engie (veille ☪️)", what: "Résultats S1 (à confirmer) — UKPN, dette nette" },
+    { date: "~31/07", who: "Legrand", what: "Résultats S1 (à confirmer) — organique, data centers, levier" },
+    { date: "~début août", who: "Uber", what: "Résultats Q2 (à confirmer) — bookings, EBITDA ajusté, FCF, AV" },
+    { date: "~05/08", who: "Western Digital", what: "Résultats Q4 FY26 — guidance 3,65 Md$ / MB 51-52 %, visibilité 2027" },
     { date: "05/08", who: "Novo Nordisk", what: "Résultats T2 — parts GLP-1 vs Lilly, Wegovy oral" },
+    { date: "05/08", who: "Eli Lilly", what: "Résultats Q2 — Mounjaro/Zepbound, Foundayo, guidance" },
     { date: "06/08", who: "Constellation", what: "Résultats Q2 — PPA data centers, guidance" },
     { date: "26/08", who: "Nvidia", what: "Q2 FY27 — guidance data center, marges, Chine" },
+    { date: "~02/09", who: "Broadcom", what: "Résultats Q3 FY26 — semi IA vs guidance 16 Md$, ASIC, réseau" },
+    { date: "mi-sept.", who: "Inditex", what: "Résultats S1 2026-27 — ventes comparables, marge brute" },
+    { date: "29/09", who: "Micron", what: "Résultats Q4 FY26 — part HBM, marge brute, guidance FY27" },
+    { date: "15/10", who: "TSMC", what: "Résultats Q3 — HPC/IA, marge brute, capex 2027" },
     { date: "mi-oct.", who: "ASML", what: "Résultats T3 — bookings, guidance 2027" },
     { date: "mi-oct.", who: "J&J", what: "Résultats Q3 — pharma/medtech, litiges" }
   ];
@@ -699,24 +1298,40 @@
     cards.appendChild(d);
   });
 
-  /* --- scorecard heatmap (vert > 5 > rouge) + score global --- */
+  /* --- scorecard heatmap (vert > 5 > rouge), regroupée par secteur --- */
   var hm = document.getElementById("heatmap");
   var htr = "<thead><tr><th class='co-name'></th>" + CRITERIA.map(function (cr) {
     return "<th>" + cr + "</th>";
   }).join("") + "<th class='global-col'>Global</th></tr></thead>";
-  var hbody = "<tbody>" + sorted.map(function (c) {
-    var gs = globalScore(c);
-    return "<tr><td class='co-name'>" + c.name + "</td>" + c.scores.map(function (v, i) {
-      return "<td><div class='cell' data-co='" + c.name + "' data-crit='" + i + "' data-v='" + v +
-        "' style='" + cellStyle(v) + "'>" + v + "</div></td>";
-    }).join("") +
-    "<td class='global-col'><div class='cell global' data-co='" + c.name + "' data-crit='g' data-v='" + frScore(gs) +
-      "' style='" + cellStyle(gs) + "'>" + frScore(gs) + "</div></td></tr>";
+  var bySector = {};
+  COMPANIES.forEach(function (c) { (bySector[c.sector] = bySector[c.sector] || []).push(c); });
+  var sectorGroups = Object.keys(bySector).map(function (s) {
+    var cos = bySector[s].slice().sort(function (a, b) { return globalScore(b) - globalScore(a); });
+    var avg = cos.reduce(function (a, c) { return a + globalScore(c); }, 0) / cos.length;
+    return { sector: s, cos: cos, avg: avg };
+  }).sort(function (a, b) { return b.avg - a.avg; });
+  var hbody = "<tbody>" + sectorGroups.map(function (g) {
+    var head = "<tr><td class='sector-row' colspan='" + (CRITERIA.length + 1) + "'>" + g.sector +
+      " · " + g.cos.length + " ligne" + (g.cos.length > 1 ? "s" : "") + "</td>" +
+      "<td class='global-col sector-row'><div class='cell global' data-co='" + g.sector + "' data-crit='s' data-v='" + frScore(g.avg) +
+      "' style='" + cellStyle(g.avg) + "'>" + frScore(g.avg) + "</div></td></tr>";
+    return head + g.cos.map(function (c) {
+      var gs = globalScore(c);
+      var flag = c.flag || c.zone.split(" ")[0];
+      return "<tr><td class='co-name'>" + flag + " " + c.name + "</td>" + c.scores.map(function (v, i) {
+        return "<td><div class='cell' data-co='" + c.name + "' data-crit='" + i + "' data-v='" + v +
+          "' style='" + cellStyle(v) + "'>" + v + "</div></td>";
+      }).join("") +
+      "<td class='global-col'><div class='cell global' data-co='" + c.name + "' data-crit='g' data-v='" + frScore(gs) +
+        "' style='" + cellStyle(gs) + "'>" + frScore(gs) + "</div></td></tr>";
+    }).join("");
   }).join("") + "</tbody>";
   hm.innerHTML = htr + hbody;
   hm.querySelectorAll(".cell").forEach(function (cell) {
     var crit = cell.getAttribute("data-crit");
-    var label = crit === "g" ? "Score global (moyenne des 7 critères)" : CRITERIA_FULL[+crit];
+    var label = crit === "g" ? "Score global (moyenne des 7 critères)"
+      : crit === "s" ? "Score moyen du secteur"
+      : CRITERIA_FULL[+crit];
     hover(cell, cell.getAttribute("data-co") + " — " + label + " : " + cell.getAttribute("data-v") + "/10");
   });
 

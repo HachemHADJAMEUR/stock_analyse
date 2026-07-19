@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riber — fiche détaillée</title>
+<style>
+  :root {
+    --page:#f9f9f7; --surface:#fcfcfb; --ink:#0b0b0b; --ink-2:#52514e; --muted:#898781;
+    --grid:#e1e0d9; --border:rgba(11,11,11,.10);
+    --accent:#2a78d6; --accent-wash:rgba(42,120,214,.10);
+    --good-rgb:12,163,12; --crit-rgb:208,59,59; --good:#0ca30c; --good-text:#006300;
+    --warning:#fab219; --serious:#ec835a; --critical:#d03b3b;
+    --chip-good-bg:rgba(12,163,12,.12); --chip-warn-bg:rgba(250,178,25,.16);
+    --chip-serious-bg:rgba(236,131,90,.16); --chip-crit-bg:rgba(208,59,59,.12);
+  }
+  @media (prefers-color-scheme: dark) { :root {
+    --page:#0d0d0d; --surface:#1a1a19; --ink:#fff; --ink-2:#c3c2b7; --muted:#898781;
+    --grid:#2c2c2a; --border:rgba(255,255,255,.10);
+    --accent:#3987e5; --accent-wash:rgba(57,135,229,.14);
+    --good-text:#0ca30c; --chip-good-bg:rgba(12,163,12,.18); --chip-crit-bg:rgba(208,59,59,.20);
+  } }
+  :root[data-theme="dark"] {
+    --page:#0d0d0d; --surface:#1a1a19; --ink:#fff; --ink-2:#c3c2b7; --muted:#898781;
+    --grid:#2c2c2a; --border:rgba(255,255,255,.10);
+    --accent:#3987e5; --accent-wash:rgba(57,135,229,.14);
+    --good-text:#0ca30c; --chip-good-bg:rgba(12,163,12,.18); --chip-crit-bg:rgba(208,59,59,.20);
+  }
+  :root[data-theme="light"] {
+    --page:#f9f9f7; --surface:#fcfcfb; --ink:#0b0b0b; --ink-2:#52514e; --muted:#898781;
+    --grid:#e1e0d9; --border:rgba(11,11,11,.10);
+    --accent:#2a78d6; --accent-wash:rgba(42,120,214,.10); --good-text:#006300;
+    --chip-good-bg:rgba(12,163,12,.12); --chip-crit-bg:rgba(208,59,59,.12);
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--page); color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:900px; margin:0 auto; padding:32px 20px 64px; }
+  .topnav { display:flex; justify-content:space-between; gap:10px; font-size:13px; margin-bottom:18px; flex-wrap:wrap; }
+  .topnav a { color:var(--accent); text-decoration:none; }
+  .topnav a:hover { text-decoration:underline; }
+  .eyebrow { font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); font-weight:600; margin:0 0 6px; }
+  h1 { font-size:clamp(26px,4.5vw,36px); line-height:1.15; margin:0 0 4px; letter-spacing:-.01em; }
+  .sub { color:var(--ink-2); margin:0 0 4px; font-size:14px; }
+  .profile { display:inline-block; font-size:12.5px; font-weight:600; background:var(--accent-wash); border-radius:999px; padding:3px 12px; margin:8px 0 4px; }
+  .price-row { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin:10px 0 2px; }
+  .price { font-size:34px; font-weight:600; line-height:1; }
+  .delta { font-size:14px; font-weight:600; color:var(--ink-2); }
+  .asof { font-size:12.5px; color:var(--muted); margin-bottom:8px; }
+  .chip { display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600; border-radius:999px; padding:3px 12px; white-space:nowrap; }
+  .chip::before { content:""; width:7px; height:7px; border-radius:50%; }
+  .chip.good { background:var(--chip-good-bg); } .chip.good::before { background:var(--good); }
+  .chip.warn { background:var(--chip-warn-bg); } .chip.warn::before { background:var(--warning); }
+  .chip.serious { background:var(--chip-serious-bg); } .chip.serious::before { background:var(--serious); }
+  .chip.crit { background:var(--chip-crit-bg); } .chip.crit::before { background:var(--critical); }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; margin:16px 0; }
+  .stat { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:10px 12px; }
+  .stat .l { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
+  .stat .v { font-size:16px; font-weight:600; font-variant-numeric:tabular-nums; }
+  .scorebar { display:flex; gap:4px; flex-wrap:wrap; margin:14px 0 4px; }
+  .scorebar .cell { display:flex; flex-direction:column; align-items:center; justify-content:center;
+    min-width:74px; border-radius:8px; padding:7px 6px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .scorebar .cell small { font-weight:600; font-size:10px; opacity:.85; letter-spacing:.03em; text-transform:uppercase; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:18px 22px; margin-top:18px; }
+  .card.sharia { border-left:4px solid var(--accent); }
+  .fiche h2 { font-size:14px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); font-weight:600; margin:28px 0 10px; padding-bottom:8px; border-bottom:1px solid var(--grid); }
+  .fiche h3 { font-size:16px; margin:20px 0 8px; }
+  .fiche blockquote { margin:10px 0; padding:10px 14px; border-left:3px solid var(--accent); background:var(--accent-wash); border-radius:0 8px 8px 0; font-size:14px; }
+  .fiche hr { border:none; border-top:1px solid var(--grid); margin:22px 0; }
+  .fiche ul, .fiche ol { padding-left:22px; font-size:14.5px; }
+  .fiche li { margin:4px 0; }
+  .fiche p { font-size:14.5px; }
+  .fiche p.muted { color:var(--muted); font-size:12.5px; }
+  .tblwrap { overflow-x:auto; margin:10px 0; }
+  table { border-collapse:collapse; width:100%; font-size:13.5px; }
+  th { text-align:left; font-size:11.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:600; padding:7px 12px 7px 0; border-bottom:1px solid var(--grid); white-space:nowrap; }
+  td { padding:8px 12px 8px 0; border-bottom:1px solid var(--grid); vertical-align:top; }
+  tr:last-child td { border-bottom:none; }
+  .next { margin-top:14px; padding:12px 14px; border-radius:8px; background:var(--accent-wash); font-size:14px; }
+  footer { margin-top:36px; font-size:12px; color:var(--muted); }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav">
+    <span><a href="index.html">📊 Index</a> · <a href="../Recap_dashboard.html">Vue d'ensemble</a></span>
+    <span><a href="Engie.html">← Engie</a> · <a href="Beneteau.html">Bénéteau →</a></span>
+  </nav>
+  <header>
+    <p class="eyebrow">Semi-conducteurs · 🇫🇷 France</p>
+    <h1>🇫🇷 Riber <span style="font-size:16px;color:var(--ink-2);font-weight:600">· 4,9/10</span></h1>
+    <p class="sub">ALRIB · Euronext Growth · PEA ✅ (PME)</p>
+    <span class="profile">🔬 Machines MBE — pari photonique</span>
+    <div class="price-row">
+      <span class="price">11,24 €</span>
+      <span class="delta">≈ 45× les bénéfices</span>
+      <span class="chip crit">🔴 Spéculatif — momentum IA à digérer</span>
+    </div>
+    <div class="asof">Cours du 03/07/2026 (à rafraîchir) · ⚠️ micro cap spéculative, 5,9× le CA</div>
+  </header>
+
+  <div class="stats"><div class="stat"><div class="l">Capitalisation</div><div class="v">≈ 236 M€</div></div><div class="stat"><div class="l">PER</div><div class="v">≈ 45×</div></div><div class="stat"><div class="l">CA 2025</div><div class="v">40,3 M€ (−2 %)</div></div><div class="stat"><div class="l">Carnet</div><div class="v">26,9 M€ (+24 %)</div></div></div>
+
+  <div class="scorebar"><div class="cell" style="background:var(--grid);color:var(--ink)"><small>Business</small>5</div><div class="cell" style="background:rgba(var(--good-rgb),0.41);color:var(--ink)"><small>Moat</small>7</div><div class="cell" style="background:rgba(var(--crit-rgb),0.24);color:var(--ink)"><small>Résilience</small>4</div><div class="cell" style="background:rgba(var(--good-rgb),0.24);color:var(--ink)"><small>Croissance</small>6</div><div class="cell" style="background:rgba(var(--good-rgb),0.24);color:var(--ink)"><small>Rentabilité</small>6</div><div class="cell" style="background:rgba(var(--crit-rgb),0.41);color:var(--ink)"><small>Valorisation</small>3</div><div class="cell" style="background:rgba(var(--crit-rgb),0.41);color:var(--ink)"><small>Risque</small>3</div><div class="cell" style="background:rgba(var(--crit-rgb),0.09);color:var(--ink)"><small>Global</small>4,9</div></div>
+  <p class="asof">Scorecard /10 — 🟢 &gt; 5 &gt; 🔴 · Risque : 10 = peu risqué · Global = moyenne des 7 critères</p>
+
+  <div class="card">
+    <div class="tblwrap"><table><tbody><tr><td style="color:var(--muted);white-space:nowrap;font-size:12.5px">Croissance</td><td>Carnet +24 % (6 systèmes dont 4 machines de production), marge ROC record 13 %</td></tr><tr><td style="color:var(--muted);white-space:nowrap;font-size:12.5px">Point fort</td><td>Leader mondial MBE (800+ systèmes), trésorerie nette, thèmes photonique/VCSEL/quantique</td></tr><tr><td style="color:var(--muted);white-space:nowrap;font-size:12.5px">Point faible</td><td>45× pour un CA en baisse — commandes erratiques, liquidité de micro cap</td></tr></tbody></table></div>
+    <div class="next">📅 <strong>Fin juil. — CA S1 2026</strong> (à confirmer) : commandes, carnet, mix production</div>
+  </div>
+
+  <div class="card sharia">☪️ <strong>Charia :</strong> ok (trésorerie brute 7,5 M EUR, pas d'endettement significatif)</div>
+  <div class="card">📝 <strong>Notes du dernier snapshot (2026-07-18) :</strong> Leader mondial MBE (800+ systèmes). 2025: CA 40,3 M (-2%), ROC 5,1 M (13% marge record), RN 5,2 M (+27%). Carnet 31/12: 26,9 M (+24%), 6 systèmes dont 4 production + ROSIE. Capi 5,9x CA - momentum photonique/IA. Cours du 03/07 - à rafraîchir. Spéculatif type Soitec.</div>
+
+  <div class="fiche">
+    <h2 style="margin-top:36px">📄 Fiche complète (fiches/Riber_analyse.md)</h2>
+    <blockquote><strong>Analyse initiale : 18/07/2026</strong> · Source : recherche web · Vue d'ensemble : <code>../RECAP.md</code><br>Thèse : <strong>leader mondial des machines d'épitaxie MBE — micro cap portée par le thème photonique/IA, valorisation déjà très tendue</strong><br>⚠️ <strong>Profil spéculatif assumé (type Soitec) : micro cap, CA 40 M€, ~45× les bénéfices</strong></blockquote>
+<hr>
+<h3>1. Identité</h3>
+<div class="tblwrap"><table><thead><tr><th>Élément</th><th>Valeur</th><th>Interprétation</th></tr></thead><tbody><tr><td>Société</td><td>Riber S.A.</td><td>N°1 mondial des équipements d'épitaxie par jets moléculaires (MBE)</td></tr><tr><td>Ticker / ISIN</td><td>ALRIB · FR0000075954</td><td>Euronext Growth Paris</td></tr><tr><td>Secteur</td><td>Semi-conducteurs (équipements)</td><td>Semi-conducteurs composés (III-V), photonique, VCSEL, quantique</td></tr><tr><td>Éligibilité</td><td><strong>PEA ✅</strong> (et PEA-PME)</td><td>Euronext Growth, société française</td></tr><tr><td>Prix (03/07/2026)</td><td><strong>11,24 €</strong> (à rafraîchir)</td><td>Micro cap — cours à réactualiser au prochain check</td></tr><tr><td>Capitalisation</td><td>≈ 236 M€</td><td>≈ 5,9× le CA 2025 — le marché price le thème IA</td></tr><tr><td>PER</td><td>≈ 45× (RN 2025 : 5,2 M€)</td><td>Très tendu pour un CA en légère baisse</td></tr><tr><td>Rendement</td><td>Faible/variable</td><td>Petit dividende selon les années</td></tr><tr><td>☪️ Charia</td><td><strong>✅</strong></td><td>Trésorerie brute 7,5 M€, pas d'endettement significatif</td></tr></tbody></table></div>
+<h3>2. Business &amp; moat</h3>
+<ul><li><strong>Métier</strong> : conception et fabrication de <strong>machines MBE</strong> (épitaxie par jets moléculaires) — dépôt de couches atomiques ultra-précises pour semi-conducteurs composés — + services, accessoires et cellules d'évaporation.</li><li><strong>Position</strong> : <strong>leader mondial incontesté de sa niche</strong> — plus de 800 systèmes installés, base installée captive pour les services (~récurrent).</li><li><strong>Exposition thématique</strong> : photonique (lasers, VCSEL), datacom/télécom optique pour data centers IA, capteurs, recherche quantique — la niche MBE touche plusieurs thèmes chauds, d'où le re-rating du titre.</li><li><strong>2025</strong> : CA 40,3 M€ (−2 %), mais ROC 5,1 M€ (<strong>13 % de marge</strong>, record) et RN 5,2 M€ (+27 %) — mix favorable machines de production.</li><li><strong>Carnet au 31/12/2025 : 26,9 M€ (+24 %)</strong> — 6 systèmes MBE dont 4 machines de production et 1 plateforme ROSIE, + 6,6 M€ de services.</li></ul>
+<h3>3. Scorecard (/10)</h3>
+<div class="tblwrap"><table><thead><tr><th>Business</th><th>Moat</th><th>Résilience</th><th>Croissance</th><th>Rentabilité</th><th>Valorisation</th><th>Risque global</th></tr></thead><tbody><tr><td>5</td><td>7</td><td><strong>🔴4</strong></td><td>6</td><td>6</td><td><strong>🔴3</strong></td><td><strong>🔴3</strong></td></tr></tbody></table></div>
+<p><em>Le 3ᵉ dossier spéculatif du suivi avec Soitec et Bénéteau : vraie niche de leader, mais un CA de 40 M€, des commandes par nature erratiques (quelques machines/an) et ~45× les bénéfices — le momentum IA est déjà largement dans le cours.</em></p>
+<h3>4. Risques</h3>
+<div class="tblwrap"><table><thead><tr><th>Risque</th><th>Gravité</th><th>Note</th></tr></thead><tbody><tr><td>Valorisation ~45× / 5,9× le CA</td><td><strong>Élevée</strong></td><td>Pour un CA en baisse de 2 % — tout retard de commande se paiera cher</td></tr><tr><td>Commandes erratiques</td><td><strong>Élevée</strong></td><td>Quelques machines par an : un trimestre sans commande = trou d'air</td></tr><tr><td>Micro cap / liquidité</td><td>Élevée</td><td>236 M€, Euronext Growth — volatilité et spreads élevés</td></tr><tr><td>Concurrence (Veeco, DCA…)</td><td>Moyenne</td><td>Leader mais pas monopole ; alternatives MOCVD sur certains usages</td></tr><tr><td>Dépendance recherche/subventions</td><td>Moyenne</td><td>Une partie des clients = instituts publics, cycles budgétaires</td></tr></tbody></table></div>
+<h3>5. Plan d'action</h3>
+<ul><li><strong>Profil</strong> : ligne spéculative <strong>très réduite</strong> (comme Soitec) — voire simple veille tant que la valorisation n'est pas digérée.</li><li><strong>Déclencheur</strong> : prises de commandes de machines de <strong>production</strong> (pas seulement recherche) qui justifieraient le re-rating ; repli marqué sinon.</li><li><strong>À vérifier à chaque publication</strong> : prises de commandes et carnet, mix production/recherche, marge, trésorerie.</li><li><strong>Signaux de sortie / d'abstention</strong> : carnet en baisse, retour à un mix recherche, valorisation &gt; 6× le CA sans accélération.</li></ul>
+<hr>
+<h3>6. 📋 Tableau de suivi (check-ins)</h3>
+<blockquote>Référence : analyse du 18/07/2026 à 11,24 € (cours du 03/07 — à rafraîchir au prochain check).</blockquote>
+<div class="tblwrap"><table><thead><tr><th>Date</th><th>Cours</th><th>Δ vs analyse</th><th>Événement / publication</th><th>Ce qui a changé</th><th>Impact thèse</th><th>Action</th></tr></thead><tbody><tr><td>18/07/2026</td><td>11,24 €</td><td>—</td><td><strong>Analyse initiale</strong> (baseline)</td><td>—</td><td>Thèse posée : leader de niche MBE, valo tendue</td><td>Veille / position spéculative très réduite</td></tr><tr><td>_à remplir_</td><td></td><td></td><td>CA S1 2026 (fin juil., à confirmer)</td><td></td><td></td><td></td></tr></tbody></table></div>
+<h3>7. 📅 Agenda</h3>
+<ul><li><strong>Fin juillet 2026 (à confirmer) — CA S1 2026</strong> : prises de commandes, carnet, mix production/recherche</li><li>Fin septembre 2026 — Résultats S1 2026 (marges, trésorerie)</li></ul>
+<hr>
+<p><em>Analyse du 18/07/2026 : sources riber.com, Zonebourse, rendementbourse, Yahoo Finance, ideal-investisseur. Ne constitue pas un conseil en investissement.</em></p>
+  </div>
+
+  <footer>
+    Généré le 19/07/2026 par <code>tools/generate_pages.js</code> à partir de
+    <code>fiches/Riber_analyse.md</code>, <code>Recap_dashboard.html</code> et <code>data/</code> ·
+    Régénérer après chaque check · Ne constitue pas un conseil en investissement.
+  </footer>
+</div>
+</body>
+</html>

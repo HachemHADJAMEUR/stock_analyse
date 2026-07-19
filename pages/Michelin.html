@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Michelin — fiche détaillée</title>
+<style>
+  :root {
+    --page:#f9f9f7; --surface:#fcfcfb; --ink:#0b0b0b; --ink-2:#52514e; --muted:#898781;
+    --grid:#e1e0d9; --border:rgba(11,11,11,.10);
+    --accent:#2a78d6; --accent-wash:rgba(42,120,214,.10);
+    --good-rgb:12,163,12; --crit-rgb:208,59,59; --good:#0ca30c; --good-text:#006300;
+    --warning:#fab219; --serious:#ec835a; --critical:#d03b3b;
+    --chip-good-bg:rgba(12,163,12,.12); --chip-warn-bg:rgba(250,178,25,.16);
+    --chip-serious-bg:rgba(236,131,90,.16); --chip-crit-bg:rgba(208,59,59,.12);
+  }
+  @media (prefers-color-scheme: dark) { :root {
+    --page:#0d0d0d; --surface:#1a1a19; --ink:#fff; --ink-2:#c3c2b7; --muted:#898781;
+    --grid:#2c2c2a; --border:rgba(255,255,255,.10);
+    --accent:#3987e5; --accent-wash:rgba(57,135,229,.14);
+    --good-text:#0ca30c; --chip-good-bg:rgba(12,163,12,.18); --chip-crit-bg:rgba(208,59,59,.20);
+  } }
+  :root[data-theme="dark"] {
+    --page:#0d0d0d; --surface:#1a1a19; --ink:#fff; --ink-2:#c3c2b7; --muted:#898781;
+    --grid:#2c2c2a; --border:rgba(255,255,255,.10);
+    --accent:#3987e5; --accent-wash:rgba(57,135,229,.14);
+    --good-text:#0ca30c; --chip-good-bg:rgba(12,163,12,.18); --chip-crit-bg:rgba(208,59,59,.20);
+  }
+  :root[data-theme="light"] {
+    --page:#f9f9f7; --surface:#fcfcfb; --ink:#0b0b0b; --ink-2:#52514e; --muted:#898781;
+    --grid:#e1e0d9; --border:rgba(11,11,11,.10);
+    --accent:#2a78d6; --accent-wash:rgba(42,120,214,.10); --good-text:#006300;
+    --chip-good-bg:rgba(12,163,12,.12); --chip-crit-bg:rgba(208,59,59,.12);
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--page); color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:900px; margin:0 auto; padding:32px 20px 64px; }
+  .topnav { display:flex; justify-content:space-between; gap:10px; font-size:13px; margin-bottom:18px; flex-wrap:wrap; }
+  .topnav a { color:var(--accent); text-decoration:none; }
+  .topnav a:hover { text-decoration:underline; }
+  .eyebrow { font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); font-weight:600; margin:0 0 6px; }
+  h1 { font-size:clamp(26px,4.5vw,36px); line-height:1.15; margin:0 0 4px; letter-spacing:-.01em; }
+  .sub { color:var(--ink-2); margin:0 0 4px; font-size:14px; }
+  .profile { display:inline-block; font-size:12.5px; font-weight:600; background:var(--accent-wash); border-radius:999px; padding:3px 12px; margin:8px 0 4px; }
+  .price-row { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin:10px 0 2px; }
+  .price { font-size:34px; font-weight:600; line-height:1; }
+  .delta { font-size:14px; font-weight:600; color:var(--ink-2); }
+  .asof { font-size:12.5px; color:var(--muted); margin-bottom:8px; }
+  .chip { display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600; border-radius:999px; padding:3px 12px; white-space:nowrap; }
+  .chip::before { content:""; width:7px; height:7px; border-radius:50%; }
+  .chip.good { background:var(--chip-good-bg); } .chip.good::before { background:var(--good); }
+  .chip.warn { background:var(--chip-warn-bg); } .chip.warn::before { background:var(--warning); }
+  .chip.serious { background:var(--chip-serious-bg); } .chip.serious::before { background:var(--serious); }
+  .chip.crit { background:var(--chip-crit-bg); } .chip.crit::before { background:var(--critical); }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; margin:16px 0; }
+  .stat { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:10px 12px; }
+  .stat .l { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
+  .stat .v { font-size:16px; font-weight:600; font-variant-numeric:tabular-nums; }
+  .scorebar { display:flex; gap:4px; flex-wrap:wrap; margin:14px 0 4px; }
+  .scorebar .cell { display:flex; flex-direction:column; align-items:center; justify-content:center;
+    min-width:74px; border-radius:8px; padding:7px 6px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .scorebar .cell small { font-weight:600; font-size:10px; opacity:.85; letter-spacing:.03em; text-transform:uppercase; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:18px 22px; margin-top:18px; }
+  .card.sharia { border-left:4px solid var(--accent); }
+  .fiche h2 { font-size:14px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); font-weight:600; margin:28px 0 10px; padding-bottom:8px; border-bottom:1px solid var(--grid); }
+  .fiche h3 { font-size:16px; margin:20px 0 8px; }
+  .fiche blockquote { margin:10px 0; padding:10px 14px; border-left:3px solid var(--accent); background:var(--accent-wash); border-radius:0 8px 8px 0; font-size:14px; }
+  .fiche hr { border:none; border-top:1px solid var(--grid); margin:22px 0; }
+  .fiche ul, .fiche ol { padding-left:22px; font-size:14.5px; }
+  .fiche li { margin:4px 0; }
+  .fiche p { font-size:14.5px; }
+  .fiche p.muted { color:var(--muted); font-size:12.5px; }
+  .tblwrap { overflow-x:auto; margin:10px 0; }
+  table { border-collapse:collapse; width:100%; font-size:13.5px; }
+  th { text-align:left; font-size:11.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:600; padding:7px 12px 7px 0; border-bottom:1px solid var(--grid); white-space:nowrap; }
+  td { padding:8px 12px 8px 0; border-bottom:1px solid var(--grid); vertical-align:top; }
+  tr:last-child td { border-bottom:none; }
+  .next { margin-top:14px; padding:12px 14px; border-radius:8px; background:var(--accent-wash); font-size:14px; }
+  footer { margin-top:36px; font-size:12px; color:var(--muted); }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav">
+    <span><a href="index.html">📊 Index</a> · <a href="../Recap_dashboard.html">Vue d'ensemble</a></span>
+    <span><a href="Spie.html">← SPIE</a> · <a href="Micron.html">Micron →</a></span>
+  </nav>
+  <header>
+    <p class="eyebrow">Industrie · 🇫🇷 France</p>
+    <h1>🇫🇷 Michelin <span style="font-size:16px;color:var(--ink-2);font-weight:600">· 6,6/10</span></h1>
+    <p class="sub">ML.PA · CAC 40 · PEA ✅</p>
+    <span class="profile">🛞 Value pneus — marque premium</span>
+    <div class="price-row">
+      <span class="price">≈ 34,22 €</span>
+      <span class="delta">52 sem. : 25,51-35,72 €</span>
+      <span class="chip good">🟦 Accumulation sur repli — check 27/07</span>
+    </div>
+    <div class="asof">Cours ~10/07/2026 (à rafraîchir) · guidance 2026 maintenue malgré les devises</div>
+  </header>
+
+  <div class="stats"><div class="stat"><div class="l">Capitalisation</div><div class="v">≈ 23,4 Md€</div></div><div class="stat"><div class="l">PER normalisé</div><div class="v">≈ 12×</div></div><div class="stat"><div class="l">Rendement</div><div class="v">≈ 4,0 %</div></div><div class="stat"><div class="l">Dette nette</div><div class="v">2,35 Md€ (gearing 13 %)</div></div></div>
+
+  <div class="scorebar"><div class="cell" style="background:rgba(var(--good-rgb),0.41);color:var(--ink)"><small>Business</small>7</div><div class="cell" style="background:rgba(var(--good-rgb),0.41);color:var(--ink)"><small>Moat</small>7</div><div class="cell" style="background:rgba(var(--good-rgb),0.24);color:var(--ink)"><small>Résilience</small>6</div><div class="cell" style="background:var(--grid);color:var(--ink)"><small>Croissance</small>5</div><div class="cell" style="background:rgba(var(--good-rgb),0.41);color:var(--ink)"><small>Rentabilité</small>7</div><div class="cell" style="background:rgba(var(--good-rgb),0.41);color:var(--ink)"><small>Valorisation</small>7</div><div class="cell" style="background:rgba(var(--good-rgb),0.41);color:var(--ink)"><small>Risque</small>7</div><div class="cell" style="background:rgba(var(--good-rgb),0.34);color:var(--ink)"><small>Global</small>6,6</div></div>
+  <p class="asof">Scorecard /10 — 🟢 &gt; 5 &gt; 🔴 · Risque : 10 = peu risqué · Global = moyenne des 7 critères</p>
+
+  <div class="card">
+    <div class="tblwrap"><table><tbody><tr><td style="color:var(--muted);white-space:nowrap;font-size:12.5px">Croissance</td><td>Remplacement ≈ 3/4 des volumes (récurrent) + spécialités à fortes marges</td></tr><tr><td style="color:var(--muted);white-space:nowrap;font-size:12.5px">Point fort</td><td>12× + 4 % de rendement + FCF 2,1 Md€ — le value du bloc industrie</td></tr><tr><td style="color:var(--muted);white-space:nowrap;font-size:12.5px">Point faible</td><td>Cycle auto, devises, concurrence asiatique — et cours proche du haut de fourchette</td></tr></tbody></table></div>
+    <div class="next">📅 <strong>27/07 (17h45) — Résultats S1</strong> : volumes, mix prix, marge, FCF</div>
+  </div>
+
+  <div class="card sharia">☪️ <strong>Charia :</strong> ok (dette nette 2,35 Md EUR fin 2025 ~10% capi, gearing 13%)</div>
+  <div class="card">📝 <strong>Notes du dernier snapshot (2026-07-18) :</strong> 52sem: 25,51-35,72 - proche du haut. 2025: ROC sectoriel 2,9 Md (tcc), FCF avant M&amp;A 2,1 Md, dette nette réduite (2,35 vs 3,11). T1 2026: CA en baisse optique (devises), guidance maintenue. Cours ~10/07 - à rafraîchir.</div>
+
+  <div class="fiche">
+    <h2 style="margin-top:36px">📄 Fiche complète (fiches/Michelin_analyse.md)</h2>
+    <blockquote><strong>Analyse initiale : 18/07/2026</strong> · Source : recherche web · Vue d'ensemble : <code>../RECAP.md</code><br>Thèse : <strong>value industrielle de rendement — marque premium mondiale à ~12× les bénéfices avec 4 % de dividende</strong></blockquote>
+<hr>
+<h3>1. Identité</h3>
+<div class="tblwrap"><table><thead><tr><th>Élément</th><th>Valeur</th><th>Interprétation</th></tr></thead><tbody><tr><td>Société</td><td>Compagnie Générale des Établissements Michelin</td><td>N°1-2 mondial du pneumatique</td></tr><tr><td>Ticker / ISIN</td><td>ML.PA · FR0000121261</td><td>Euronext Paris, CAC 40</td></tr><tr><td>Secteur</td><td>Industrie (équipement auto)</td><td>Pneus tourisme, poids lourd, spécialités (mines, agro, avion)</td></tr><tr><td>Éligibilité</td><td><strong>PEA ✅</strong></td><td></td></tr><tr><td>Prix (~10/07/2026)</td><td><strong>≈ 34,22 €</strong></td><td>52 sem. : 25,51 – 35,72 € — proche du haut de fourchette</td></tr><tr><td>Capitalisation</td><td>≈ 23,4 Md€</td><td></td></tr><tr><td>PER normalisé</td><td>≈ 12,2×</td><td>Valorisation value classique du secteur</td></tr><tr><td>Rendement</td><td><strong>≈ 4,0 %</strong></td><td>Dividende 1,38 €</td></tr><tr><td>☪️ Charia</td><td><strong>✅</strong></td><td>Dette nette 2,35 Md€ (fin 2025) ≈ 10 % capi · gearing 13 %</td></tr></tbody></table></div>
+<h3>2. Business &amp; moat</h3>
+<ul><li><strong>Métier</strong> : pneumatiques (remplacement ≈ 3/4 des volumes — récurrent, moins cyclique que la première monte) + <strong>spécialités à fortes marges</strong> (mines, agricole, avion, le vrai joyau) + diversifications (matériaux, cartes/guides).</li><li><strong>Moat</strong> : marque n°1 mondiale (pricing premium ~10-15 % vs marché), R&amp;D inégalée (pneus haute performance, 18 pouces+), réseau de distribution ; le pneu premium profite de l'électrification (véhicules plus lourds, usure plus rapide → remplacement accéléré).</li><li><strong>2025</strong> : résultat opérationnel sectoriel 2,9 Md€ (tcc), <strong>FCF avant M&amp;A 2,1 Md€</strong>, dette nette réduite à 2,35 Md€ (gearing 13 % vs 16,7 %).</li><li><strong>T1 2026</strong> : CA en baisse optique (devises), volumes résilients — <strong>guidance 2026 maintenue</strong> malgré l'environnement incertain.</li></ul>
+<h3>3. Scorecard (/10)</h3>
+<div class="tblwrap"><table><thead><tr><th>Business</th><th>Moat</th><th>Résilience</th><th>Croissance</th><th>Rentabilité</th><th>Valorisation</th><th>Risque global</th></tr></thead><tbody><tr><td>7</td><td>7</td><td>6</td><td>5</td><td>7</td><td><strong>7</strong></td><td>7</td></tr></tbody></table></div>
+<p><em>Le « TotalEnergies de l'industrie » : on n'achète pas la croissance (~+2-4 %/an) mais le rendement (4 %), la décote (12×) et la solidité du bilan.</em></p>
+<h3>4. Risques</h3>
+<div class="tblwrap"><table><thead><tr><th>Risque</th><th>Gravité</th><th>Note</th></tr></thead><tbody><tr><td>Cycle auto / poids lourd</td><td>Moyenne/Élevée</td><td>La première monte souffre quand les ventes auto calent</td></tr><tr><td>Devises</td><td>Moyenne</td><td>Déjà visible au T1 2026 (CA publié en baisse)</td></tr><tr><td>Matières premières (caoutchouc, pétrole)</td><td>Moyenne</td><td>Répercutées avec délai dans les prix</td></tr><tr><td>Concurrence asiatique</td><td>Moyenne</td><td>Pression sur l'entrée de gamme — Michelin monte en gamme en réponse</td></tr><tr><td>Cours proche du haut de fourchette</td><td>Faible/Moyenne</td><td>34,2 € vs plus haut 35,72 € — le point d'entrée n'est pas optimal</td></tr></tbody></table></div>
+<h3>5. Plan d'action</h3>
+<ul><li><strong>Profil</strong> : ligne value/rendement — accumulation sur repli vers 30-31 € plutôt qu'au plus haut.</li><li><strong>À vérifier à chaque publication</strong> : volumes par segment, mix prix (premium ≥ 18 pouces), marge sectorielle, FCF, guidance.</li><li><strong>Signaux de vente</strong> : perte de pricing power (mix négatif durable), FCF &lt; 1,5 Md€ hors exceptionnels, coupe du dividende.</li></ul>
+<hr>
+<h3>6. 📋 Tableau de suivi (check-ins)</h3>
+<blockquote>Référence : analyse du 18/07/2026 à ≈ 34,22 € (cours ~10/07 — à rafraîchir au prochain check).</blockquote>
+<div class="tblwrap"><table><thead><tr><th>Date</th><th>Cours</th><th>Δ vs analyse</th><th>Événement / publication</th><th>Ce qui a changé</th><th>Impact thèse</th><th>Action</th></tr></thead><tbody><tr><td>18/07/2026</td><td>≈ 34,22 €</td><td>—</td><td><strong>Analyse initiale</strong> (baseline)</td><td>—</td><td>Thèse posée : value rendement, gearing 13 %</td><td>Accumulation sur repli</td></tr><tr><td>_à remplir_</td><td></td><td></td><td>S1 2026 (27/07/2026, 17h45)</td><td></td><td></td><td></td></tr></tbody></table></div>
+<h3>7. 📅 Agenda</h3>
+<ul><li><strong>27/07/2026 (17h45) — Résultats S1 2026</strong> : volumes, mix prix, marge sectorielle, FCF, guidance</li></ul>
+<hr>
+<p><em>Analyse du 18/07/2026 : sources michelin.com, Yahoo Finance, Morningstar, GlobeNewswire (T1 2026), companiesmarketcap. Ne constitue pas un conseil en investissement.</em></p>
+  </div>
+
+  <footer>
+    Généré le 19/07/2026 par <code>tools/generate_pages.js</code> à partir de
+    <code>fiches/Michelin_analyse.md</code>, <code>Recap_dashboard.html</code> et <code>data/</code> ·
+    Régénérer après chaque check · Ne constitue pas un conseil en investissement.
+  </footer>
+</div>
+</body>
+</html>

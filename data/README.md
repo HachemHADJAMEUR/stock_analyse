@@ -15,3 +15,5 @@ Chaque fichier `AAAA-MM-JJ.json` est un **instantané daté** des données tél�
 | Fichier | Contenu |
 |---|---|
 | `2026-07-17.json` | Snapshot initial : 12 sociétés (baselines de toutes sauf Essilor, baseline 14/05/2026) |
+| `2026-07-18.json` | Ajout de 20 sociétés : Eli Lilly, TotalEnergies, L'Oréal, SPIE, Engie (❌ charia, veille), Sanofi, Bénéteau, Hermès, SAP, Legrand, Ferrari, Moncler, Inditex, Danone, GTT, Chevron, Safran (⚠️ défense), Michelin, Uber, Riber — baselines 18/07/2026 |
+| `2026-07-19.json` | Ajout de 7 lignes : TSMC, Micron (⚠️ pic de cycle), Qualcomm, Broadcom (« pioches et pelles » IA), puis ETF HSBC MSCI World Islamic (composition du 15/07, top 10 + pays inclus), SK Hynix, Western Digital — baselines 19/07/2026 |

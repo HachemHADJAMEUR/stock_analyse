@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engie — fiche détaillée</title>
+<style>
+  :root {
+    --page:#f9f9f7; --surface:#fcfcfb; --ink:#0b0b0b; --ink-2:#52514e; --muted:#898781;
+    --grid:#e1e0d9; --border:rgba(11,11,11,.10);
+    --accent:#2a78d6; --accent-wash:rgba(42,120,214,.10);
+    --good-rgb:12,163,12; --crit-rgb:208,59,59; --good:#0ca30c; --good-text:#006300;
+    --warning:#fab219; --serious:#ec835a; --critical:#d03b3b;
+    --chip-good-bg:rgba(12,163,12,.12); --chip-warn-bg:rgba(250,178,25,.16);
+    --chip-serious-bg:rgba(236,131,90,.16); --chip-crit-bg:rgba(208,59,59,.12);
+  }
+  @media (prefers-color-scheme: dark) { :root {
+    --page:#0d0d0d; --surface:#1a1a19; --ink:#fff; --ink-2:#c3c2b7; --muted:#898781;
+    --grid:#2c2c2a; --border:rgba(255,255,255,.10);
+    --accent:#3987e5; --accent-wash:rgba(57,135,229,.14);
+    --good-text:#0ca30c; --chip-good-bg:rgba(12,163,12,.18); --chip-crit-bg:rgba(208,59,59,.20);
+  } }
+  :root[data-theme="dark"] {
+    --page:#0d0d0d; --surface:#1a1a19; --ink:#fff; --ink-2:#c3c2b7; --muted:#898781;
+    --grid:#2c2c2a; --border:rgba(255,255,255,.10);
+    --accent:#3987e5; --accent-wash:rgba(57,135,229,.14);
+    --good-text:#0ca30c; --chip-good-bg:rgba(12,163,12,.18); --chip-crit-bg:rgba(208,59,59,.20);
+  }
+  :root[data-theme="light"] {
+    --page:#f9f9f7; --surface:#fcfcfb; --ink:#0b0b0b; --ink-2:#52514e; --muted:#898781;
+    --grid:#e1e0d9; --border:rgba(11,11,11,.10);
+    --accent:#2a78d6; --accent-wash:rgba(42,120,214,.10); --good-text:#006300;
+    --chip-good-bg:rgba(12,163,12,.12); --chip-crit-bg:rgba(208,59,59,.12);
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--page); color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:900px; margin:0 auto; padding:32px 20px 64px; }
+  .topnav { display:flex; justify-content:space-between; gap:10px; font-size:13px; margin-bottom:18px; flex-wrap:wrap; }
+  .topnav a { color:var(--accent); text-decoration:none; }
+  .topnav a:hover { text-decoration:underline; }
+  .eyebrow { font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); font-weight:600; margin:0 0 6px; }
+  h1 { font-size:clamp(26px,4.5vw,36px); line-height:1.15; margin:0 0 4px; letter-spacing:-.01em; }
+  .sub { color:var(--ink-2); margin:0 0 4px; font-size:14px; }
+  .profile { display:inline-block; font-size:12.5px; font-weight:600; background:var(--accent-wash); border-radius:999px; padding:3px 12px; margin:8px 0 4px; }
+  .price-row { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin:10px 0 2px; }
+  .price { font-size:34px; font-weight:600; line-height:1; }
+  .delta { font-size:14px; font-weight:600; color:var(--ink-2); }
+  .asof { font-size:12.5px; color:var(--muted); margin-bottom:8px; }
+  .chip { display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600; border-radius:999px; padding:3px 12px; white-space:nowrap; }
+  .chip::before { content:""; width:7px; height:7px; border-radius:50%; }
+  .chip.good { background:var(--chip-good-bg); } .chip.good::before { background:var(--good); }
+  .chip.warn { background:var(--chip-warn-bg); } .chip.warn::before { background:var(--warning); }
+  .chip.serious { background:var(--chip-serious-bg); } .chip.serious::before { background:var(--serious); }
+  .chip.crit { background:var(--chip-crit-bg); } .chip.crit::before { background:var(--critical); }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; margin:16px 0; }
+  .stat { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:10px 12px; }
+  .stat .l { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
+  .stat .v { font-size:16px; font-weight:600; font-variant-numeric:tabular-nums; }
+  .scorebar { display:flex; gap:4px; flex-wrap:wrap; margin:14px 0 4px; }
+  .scorebar .cell { display:flex; flex-direction:column; align-items:center; justify-content:center;
+    min-width:74px; border-radius:8px; padding:7px 6px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .scorebar .cell small { font-weight:600; font-size:10px; opacity:.85; letter-spacing:.03em; text-transform:uppercase; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:18px 22px; margin-top:18px; }
+  .card.sharia { border-left:4px solid var(--accent); }
+  .fiche h2 { font-size:14px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); font-weight:600; margin:28px 0 10px; padding-bottom:8px; border-bottom:1px solid var(--grid); }
+  .fiche h3 { font-size:16px; margin:20px 0 8px; }
+  .fiche blockquote { margin:10px 0; padding:10px 14px; border-left:3px solid var(--accent); background:var(--accent-wash); border-radius:0 8px 8px 0; font-size:14px; }
+  .fiche hr { border:none; border-top:1px solid var(--grid); margin:22px 0; }
+  .fiche ul, .fiche ol { padding-left:22px; font-size:14.5px; }
+  .fiche li { margin:4px 0; }
+  .fiche p { font-size:14.5px; }
+  .fiche p.muted { color:var(--muted); font-size:12.5px; }
+  .tblwrap { overflow-x:auto; margin:10px 0; }
+  table { border-collapse:collapse; width:100%; font-size:13.5px; }
+  th { text-align:left; font-size:11.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:600; padding:7px 12px 7px 0; border-bottom:1px solid var(--grid); white-space:nowrap; }
+  td { padding:8px 12px 8px 0; border-bottom:1px solid var(--grid); vertical-align:top; }
+  tr:last-child td { border-bottom:none; }
+  .next { margin-top:14px; padding:12px 14px; border-radius:8px; background:var(--accent-wash); font-size:14px; }
+  footer { margin-top:36px; font-size:12px; color:var(--muted); }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav">
+    <span><a href="index.html">📊 Index</a> · <a href="../Recap_dashboard.html">Vue d'ensemble</a></span>
+    <span><a href="WesternDigital.html">← Western Digital</a> · <a href="Riber.html">Riber →</a></span>
+  </nav>
+  <header>
+    <p class="eyebrow">Infrastructures / Énergie · 🇫🇷 France</p>
+    <h1>🇫🇷 Engie <span style="font-size:16px;color:var(--ink-2);font-weight:600">· 5,9/10</span></h1>
+    <p class="sub">ENGI.PA · CAC 40 · PEA ✅</p>
+    <span class="profile">⚡ Utility rendement — ❌ veille charia</span>
+    <div class="price-row">
+      <span class="price">26,65 €</span>
+      <span class="delta">obj. analystes 31,08 €</span>
+      <span class="chip crit">❌ ☪️ Non conforme — veille uniquement</span>
+    </div>
+    <div class="asof">17/07/2026 · ☪️ ❌ dette nette 38,9 Md€ ≈ 57 % capi — NON CONFORME</div>
+  </header>
+
+  <div class="stats"><div class="stat"><div class="l">Capitalisation</div><div class="v">≈ 67,7 Md€</div></div><div class="stat"><div class="l">PER</div><div class="v">18,4×</div></div><div class="stat"><div class="l">Rendement</div><div class="v">5,07 %</div></div><div class="stat"><div class="l">Dette nette</div><div class="v">38,9 Md€</div></div></div>
+
+  <div class="scorebar"><div class="cell" style="background:rgba(var(--good-rgb),0.24);color:var(--ink)"><small>Business</small>6</div><div class="cell" style="background:rgba(var(--good-rgb),0.24);color:var(--ink)"><small>Moat</small>6</div><div class="cell" style="background:rgba(var(--good-rgb),0.24);color:var(--ink)"><small>Résilience</small>6</div><div class="cell" style="background:var(--grid);color:var(--ink)"><small>Croissance</small>5</div><div class="cell" style="background:rgba(var(--good-rgb),0.24);color:var(--ink)"><small>Rentabilité</small>6</div><div class="cell" style="background:rgba(var(--good-rgb),0.41);color:var(--ink)"><small>Valorisation</small>7</div><div class="cell" style="background:var(--grid);color:var(--ink)"><small>Risque</small>5</div><div class="cell" style="background:rgba(var(--good-rgb),0.21);color:var(--ink)"><small>Global</small>5,9</div></div>
+  <p class="asof">Scorecard /10 — 🟢 &gt; 5 &gt; 🔴 · Risque : 10 = peu risqué · Global = moyenne des 7 critères</p>
+
+  <div class="card">
+    <div class="tblwrap"><table><tbody><tr><td style="color:var(--muted);white-space:nowrap;font-size:12.5px">Croissance</td><td>UKPN (réseaux Londres) intégré 01/07/2026 · RNRpg 2026e 4,6-5,2 Md€</td></tr><tr><td style="color:var(--muted);white-space:nowrap;font-size:12.5px">Point fort</td><td>Rendement 5 %+, réseaux régulés, décote vs objectif analystes</td></tr><tr><td style="color:var(--muted);white-space:nowrap;font-size:12.5px">Point faible</td><td>☪️ Le modèle repose sur le levier (57 % capi) — structurellement non conforme</td></tr></tbody></table></div>
+    <div class="next">📅 <strong>~31/07 — Résultats S1</strong> (à confirmer) : UKPN, dette nette — suivi en veille</div>
+  </div>
+
+  <div class="card sharia">☪️ <strong>Charia :</strong> NON CONFORME - dette financière nette 38,9 Md EUR ~57% capi (dette éco 45,2 Md ~67%). Veille uniquement, pas de position.</div>
+  <div class="card">📝 <strong>Notes du dernier snapshot (2026-07-18) :</strong> Objectif analystes moyen 31,08 EUR. Guidance 2026: RNRpg 4,6-5,2 Md EUR. UKPN (réseaux Londres) intégré au 01/07/2026. Dette +5,7 Md en 2025. Ratio dette éco/EBITDA 3,1x.</div>
+
+  <div class="fiche">
+    <h2 style="margin-top:36px">📄 Fiche complète (fiches/Engie_analyse.md)</h2>
+    <blockquote><strong>Analyse initiale : 18/07/2026</strong> · Source : recherche web · Vue d'ensemble : <code>../RECAP.md</code><br>Thèse : <strong>utility de rendement (5 %+) sur la transition énergétique — MAIS ☪️ NON CONFORME au filtre charia (dette ≈ 57 % de la capi)</strong></blockquote>
+<hr>
+<h3>⚠️ Verdict charia : ❌ NON CONFORME</h3>
+<div class="tblwrap"><table><thead><tr><th>Ratio AAOIFI</th><th>Valeur Engie</th><th>Seuil</th><th>Verdict</th></tr></thead><tbody><tr><td>Dette porteuse d'intérêts / capitalisation</td><td><strong>38,9 Md€ / 67,7 Md€ ≈ 57 %</strong></td><td>&lt; 30-33 %</td><td>❌ <strong>Très au-dessus</strong></td></tr><tr><td>Dette nette économique (incl. provisions nucléaires)</td><td>45,2 Md€ ≈ 67 % capi</td><td>—</td><td>Aggrave le constat</td></tr></tbody></table></div>
+<p>Le business (électricité, gaz, renouvelables, réseaux) est licite, mais le <strong>niveau d'endettement structurel d'une utility régulée rend le titre non conforme</strong> — et ce n'est pas conjoncturel : la dette a <em>augmenté</em> de 5,7 Md€ en 2025 (UKPN). <strong>Fiche conservée à titre de veille uniquement — pas de position tant que le ratio reste &gt; 33 %.</strong></p>
+<hr>
+<h3>1. Identité</h3>
+<div class="tblwrap"><table><thead><tr><th>Élément</th><th>Valeur</th><th>Interprétation</th></tr></thead><tbody><tr><td>Société</td><td>Engie SA</td><td>Utility française n°1 (gaz, électricité, réseaux, renouvelables)</td></tr><tr><td>Ticker / ISIN</td><td>ENGI.PA · FR0010208488</td><td>Euronext Paris, CAC 40</td></tr><tr><td>Secteur</td><td>Utilities / Transition énergétique</td><td>Renouvelables + flexibilité + infrastructures gazières</td></tr><tr><td>Éligibilité</td><td>PEA ✅</td><td>(sans objet vu le verdict charia)</td></tr><tr><td>Prix (17/07/2026)</td><td><strong>26,65 €</strong></td><td>Objectif analystes moyen ≈ 31,08 €</td></tr><tr><td>Capitalisation</td><td>≈ 67,7 Md€</td><td></td></tr><tr><td>PER TTM</td><td>≈ 18,4×</td><td>~13-14× sur le résultat net récurrent 2026e (4,6-5,2 Md€)</td></tr><tr><td>Rendement</td><td><strong>≈ 5,07 %</strong></td><td>Dividende 1,35 €, payout ~67 %</td></tr><tr><td>☪️ Charia</td><td><strong>❌ NON CONFORME</strong></td><td>Voir encadré ci-dessus</td></tr></tbody></table></div>
+<h3>2. Business (pour mémoire)</h3>
+<ul><li><strong>Métier</strong> : production d'électricité (renouvelables, gaz, nucléaire belge en sortie), réseaux et infrastructures (GRTgaz, et désormais <strong>UKPN — réseaux de distribution électrique de Londres, intégré au 01/07/2026</strong>), fourniture d'énergie, services de flexibilité (batteries).</li><li><strong>Guidance 2026</strong> : résultat net récurrent part du groupe <strong>4,6-5,2 Md€</strong> (intègre UKPN à partir de juillet).</li><li><strong>2025</strong> : dette financière nette 38,9 Md€ (+5,7 Md€), dette nette économique 45,2 Md€, ratio dette éco/EBITDA 3,1× (objectif ≤ 4,0×).</li><li>Attrait théorique : rendement 5 %+, décote vs objectif analystes, exposition réseaux régulés (cash-flows prévisibles). Mais ce modèle <em>fonctionne précisément grâce au levier</em> — incompatible avec le filtre.</li></ul>
+<h3>3. Scorecard (/10) — à titre indicatif</h3>
+<div class="tblwrap"><table><thead><tr><th>Business</th><th>Moat</th><th>Résilience</th><th>Croissance</th><th>Rentabilité</th><th>Valorisation</th><th>Risque global</th></tr></thead><tbody><tr><td>6</td><td>6</td><td>6</td><td>5</td><td>6</td><td>7</td><td>5</td></tr></tbody></table></div>
+<h3>4. Risques principaux</h3>
+<div class="tblwrap"><table><thead><tr><th>Risque</th><th>Gravité</th><th>Note</th></tr></thead><tbody><tr><td><strong>☪️ Non-conformité charia</strong></td><td><strong>Bloquante</strong></td><td>Dette/capi ≈ 57 % — structurel, pas conjoncturel</td></tr><tr><td>Endettement élevé</td><td>Élevée</td><td>38,9 Md€ + provisions nucléaires belges ; sensibilité aux taux</td></tr><tr><td>Régulation</td><td>Moyenne</td><td>Tarifs réseaux, taxation, interventions politiques récurrentes</td></tr><tr><td>Prix de l'énergie</td><td>Moyenne</td><td>Marges de production exposées aux prix de marché</td></tr></tbody></table></div>
+<h3>5. Plan d'action</h3>
+<ul><li><strong>❌ Pas de position</strong> tant que dette porteuse d'intérêts / capi &gt; 33 % (très improbable à moyen terme pour une utility).</li><li><strong>Veille uniquement</strong> : suivre le S1 pour l'intégration UKPN et l'évolution de la dette — utile aussi comme point de comparaison sectoriel pour Constellation Energy.</li><li>Alternative conforme sur le même thème déjà en portefeuille : <strong>Constellation Energy</strong> (dette/capi ≈ 10 %) ; TotalEnergies pour le rendement.</li></ul>
+<hr>
+<h3>6. 📋 Tableau de suivi (check-ins)</h3>
+<blockquote>Référence : analyse du 18/07/2026 à 26,65 €. <strong>Suivi en veille — pas d'objectif de position.</strong></blockquote>
+<div class="tblwrap"><table><thead><tr><th>Date</th><th>Cours</th><th>Δ vs analyse</th><th>Événement / publication</th><th>Ce qui a changé</th><th>Impact thèse</th><th>Action</th></tr></thead><tbody><tr><td>18/07/2026</td><td>26,65 €</td><td>—</td><td><strong>Analyse initiale</strong> (baseline)</td><td>—</td><td>❌ Non conforme charia (dette ≈ 57 % capi)</td><td>Veille uniquement</td></tr><tr><td>_à remplir_</td><td></td><td></td><td>S1 2026 (~31/07, à confirmer)</td><td></td><td></td><td></td></tr></tbody></table></div>
+<h3>7. 📅 Agenda</h3>
+<ul><li><strong>~31/07/2026 (à confirmer) — Résultats S1 2026</strong> : intégration UKPN, dette nette, guidance 4,6-5,2 Md€</li></ul>
+<hr>
+<p><em>Analyse du 18/07/2026 : sources engie.com (FY 2025, T1 2026), Boursorama, rendementbourse, ideal-investisseur. Ne constitue pas un conseil en investissement.</em></p>
+  </div>
+
+  <footer>
+    Généré le 19/07/2026 par <code>tools/generate_pages.js</code> à partir de
+    <code>fiches/Engie_analyse.md</code>, <code>Recap_dashboard.html</code> et <code>data/</code> ·
+    Régénérer après chaque check · Ne constitue pas un conseil en investissement.
+  </footer>
+</div>
+</body>
+</html>
