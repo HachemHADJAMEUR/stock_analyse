@@ -1,0 +1,76 @@
+{
+  "snapshotDate": "2026-07-23",
+  "note": "Check événementiel (publication) déclenché par le CA T1'27 de Soitec, publié ce jour à 8h00 (conférence analystes), puis ajout de Tesla (nouvelle ligne) suite à ses résultats T2 2026 publiés le 22/07 après clôture US et à la baisse du titre à l'ouverture du 23/07. Sources : PDF officiel Soitec (data/soitec---cp-q1'27---fr.pdf), PDF officiel Tesla Q2 2026 Update (data/TSLA-Q2-2026-Update.pdf), cours de marché lus via WebSearch (Boursorama/Fortuneo/Zonebourse pour Soitec ; TradingKey/CNBC/agrégateurs pour Tesla) — marchés US encore fermés/en pré-ouverture au moment de la lecture Tesla, forte volatilité.",
+  "companies": [
+    {
+      "name": "Soitec",
+      "price": 119.0,
+      "priceApprox": true,
+      "priceDate": "2026-07-23 (intraday, séance en cours)",
+      "previousClose": 96.02,
+      "intradayRange": [113.40, 128.00],
+      "deltaPctSeance": 24,
+      "baselinePrice": 87.34,
+      "baselineDate": "2026-07-17",
+      "deltaPctVsBaseline": 36.2,
+      "confidence": "medium",
+      "note": "Cours indicatif intrajournalier (marché ouvert), reconstruit à partir de +24% annoncé par l'utilisateur sur la clôture veille de 96,02€. Lecture WebSearch simultanée montrait 115,70€ (+20,5%) avec un plus haut de séance à 128,00€ (+33,3%) — forte volatilité, à revérifier à la clôture.",
+      "publication": {
+        "type": "Chiffre d'affaires T1 2026-2027 (période close 28/06/2026), publication anticipée",
+        "revenueT1": 113,
+        "revenueT1PriorYear": 92,
+        "revenueGrowthPct": 23,
+        "revenueGrowthGuidancePct": 15,
+        "segments": {
+          "CommunicationsMobiles": { "revenue": 39, "growthPct": -10, "shareOfRevenuePct": 34 },
+          "EdgeCloudAI": { "revenue": 65, "growthPct": 46, "shareOfRevenuePct": 57 },
+          "AutomobileIndustrie": { "revenue": 10, "growthPct": 108, "shareOfRevenuePct": 8 }
+        },
+        "photonicsSOI": "CA doublé sur un an, principal moteur de la croissance Edge & Cloud AI",
+        "singaporeFab": "Usine SOI 300mm de Singapour qualifiée auprès de premiers clients pour la production en grande série de Photonics-SOI",
+        "guidanceT2": "CA T2'27 attendu en hausse de plus de 30% sur un an",
+        "guidanceFY27Photonics": "CA Photonics-SOI FY27 attendu > 2x celui de FY26 (~100 M$)",
+        "capexFY27": "Confirmé à environ 100 M€",
+        "nextEvents": ["AG annuelle 29/07/2026", "Résultats S1'27 le 18/11/2026 après clôture"]
+      }
+    },
+    {
+      "name": "Tesla",
+      "isNewCompany": true,
+      "price": 345.0,
+      "priceApprox": true,
+      "priceDate": "2026-07-23 (ouverture/pré-marché US)",
+      "previousClose": 380.0,
+      "deltaPctSeance": -8,
+      "confidence": "low",
+      "note": "Cours volatil et sources divergentes en pré-marché/ouverture (lectures entre 344 $ et 353 $ selon le moment, clôture veille ~374-380 $ selon la source) — à revérifier en clôture avant toute décision. Baisse déclenchée par le rapport Q2 2026 (marge opérationnelle 1,4% vs 4,1% un an plus tôt, BPA non-GAAP 0,33$ vs consensus ~0,54$).",
+      "publication": {
+        "type": "Q2 2026 Update (calendrier US, période close 30/06/2026), publié le 22/07/2026 après clôture",
+        "revenueQ2": 28236,
+        "revenueQ2PriorYear": 22496,
+        "revenueGrowthPct": 26,
+        "segments": {
+          "Automotive": { "revenue": 20516, "growthPct": 23 },
+          "EnergyGenerationStorage": { "revenue": 3139, "growthPct": 13 },
+          "ServicesOther": { "revenue": 4581, "growthPct": 50 }
+        },
+        "deliveriesQ2": 480126,
+        "deliveriesGrowthPct": 25,
+        "operatingMarginPct": 1.4,
+        "operatingMarginPriorYearPct": 4.1,
+        "operatingIncomeM": 398,
+        "operatingIncomeGrowthPct": -57,
+        "epsNonGaap": 0.33,
+        "epsNonGaapConsensus": 0.54,
+        "netIncomeGaapM": 1114,
+        "netIncomeGaapNote": "Inclut un gain non récurrent de 1,0 Md$ sur la participation SpaceX (exclu du non-GAAP)",
+        "freeCashFlowM": -1092,
+        "capexM": 5789,
+        "capexGrowthPct": 142,
+        "cashM": 43524,
+        "keyEvents": ["Cybercab : début de production à Gigafactory Texas", "Robotaxi non supervisé étendu à Miami/Orlando/Tampa en juillet, 7 métros au total", "FSD : 1,48M d'abonnements actifs (+56%), taux d'attache >55% en Amérique du Nord", "Optimus : construction de la ligne de production 1ʳᵉ génération à Fremont"],
+        "nextEvents": ["Résultats T3 2026 ~mi-octobre 2026 (date à confirmer)"]
+      }
+    }
+  ]
+}

@@ -37,7 +37,8 @@ const FICHE = {
   "SPIE": "Spie", "Michelin": "Michelin", "Chevron": "Chevron", "Engie": "Engie",
   "Bénéteau": "Beneteau", "Soitec": "Soitec", "Uber": "Uber", "Riber": "Riber",
   "TSMC": "TSMC", "Micron": "Micron", "Qualcomm": "Qualcomm", "Broadcom": "Broadcom",
-  "ETF HSBC World Islamic": "ETF_HSBC_Islamic", "SK Hynix": "SKHynix", "Western Digital": "WesternDigital"
+  "ETF HSBC World Islamic": "ETF_HSBC_Islamic", "SK Hynix": "SKHynix", "Western Digital": "WesternDigital",
+  "Tesla": "Tesla"
 };
 
 /* ---------- helpers ---------- */

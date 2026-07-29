@@ -13,7 +13,7 @@
 | Ticker / ISIN | OR.PA · FR0000120321 | Euronext Paris, CAC 40 |
 | Secteur | Consommation / Beauté | Luxe, dermato, grand public, professionnel |
 | Éligibilité | **PEA ✅** | Pilier classique des PEA long terme |
-| Prix (17/07/2026) | **379,65 €** | ≈ 380 € mi-juillet |
+| Prix (29/07/2026) | **383,50 €** (+1,0 % vs baseline 379,65 €) | Résultats S1 record accueillis avec calme (+0,16 % en séance) |
 | Capitalisation | ≈ 204,6 Md€ | 3ᵉ capitalisation française |
 | PER TTM | ≈ 33,5× | Premium qualité (secteur ~18×) |
 | Rendement | ≈ 1,88 % | Dividende 7,20 € — 30 ans sans baisse, payout ~60 % |
@@ -60,11 +60,11 @@
 | Date | Cours | Δ vs analyse | Événement / publication | Ce qui a changé | Impact thèse | Action |
 |---|---|---|---|---|---|---|
 | 18/07/2026 | 379,65 € | — | **Analyse initiale** (baseline) | — | Thèse posée : n°1 beauté, T1 +7,6 % LFL, valo exigeante | Accumulation sur repli |
-| _à remplir_ | | | S1 2026 (29/07/2026) | | | |
+| 29/07/2026 | 383,50 € | **+1,0 %** | **Résultats S1 2026** | CA S1 23,8 Md€ (**+6,8 % comparable**, +5,8 % publié) — accélération confirmée au T2, au-dessus des attentes. Marge d'exploitation **record à 21,3 % (+20 pbs)**, résultat opérationnel +6,8 % à 5,06 Md€. Résultat net part du groupe 3,55 Md€ (vs 3,37 Md€). Réaction en séance modeste (+0,16 % à la clôture après une ouverture volatile 378,80-388,60 €) — la bonne nouvelle semblait déjà en grande partie intégrée par le marché. | **Thèse confirmée et renforcée** : le momentum T1 (+7,6 % LFL) se confirme et s'accompagne d'une expansion de marge inédite — pas de signe de dégradation Chine/luxe évoqué comme risque. | Pas de repli à ce jour (titre au-dessus de la baseline) — accumulation sur repli reste le plan, pas de renfort exceptionnel |
 
 ## 7. 📅 Agenda
 
-- **29/07/2026 — Résultats S1 2026** : croissance LFL T2 (confirmation du +7,6 % du T1 ?), Chine, marge opérationnelle, guidance
+- ~~**29/07/2026 — Résultats S1 2026**~~ ✅ publiés — voir ligne de suivi ci-dessus
 
 ---
 

@@ -58,12 +58,12 @@
 
 | Date | Cours | Δ vs analyse | Événement / publication | Ce qui a changé | Impact thèse | Action |
 |---|---|---|---|---|---|---|
-| 18/07/2026 | 192,50 € | — | **Analyse initiale** (baseline) | — | Thèse posée : monopole GNL, rendement 5 % | Position modérée possible |
-| _à remplir_ | | | S1 2026 (28/07/2026) | | | |
+| 18/07/2026 | 192,50 € | — | **Analyse initiale** (baseline, cours du 09/07 — stale) | — | Thèse posée : monopole GNL, rendement 5 % | Position modérée possible |
+| 28/07/2026 | 186,00 € | **−3,4 %** | **Résultats S1 2026** | CA quasi stable à 387,3 M€ (**−0,4 %**), EBITDA 263,6 M€ (**−0,3 %**), marge EBITDA 68,1 % (stable). Résultat net publié **210,4 M€ (+16,9 %)**, BPA 5,68 € (vs 4,86 €) — la hausse du résultat net vient surtout d'éléments financiers/fiscaux, pas d'une accélération opérationnelle (CA/EBITDA plats). **65 commandes prises au S1 dont 56 nouveaux méthaniers**, carnet record de **1,853 Md€** de revenus sécurisés 2026-2029+. Guidance 2026 **confirmée** (non relevée) : CA 740-780 M€, EBITDA 490-530 M€. Acompte sur dividende maintenu à 4,30 €/action (versé 10/12/2026). Titre **−2,8 % en séance** malgré le résultat net en forte hausse — le marché semble sanctionner le CA/EBITDA plat et une guidance simplement confirmée (pas de relèvement, contrairement à Safran le même jour). | **Thèse globalement intacte** (monopole, rendement, carnet record) mais le CA/EBITDA plat casse la dynamique de croissance attendue du cycle GNL — à surveiller au prochain trimestre pour confirmer que ce n'est qu'un creux ponctuel. Le rendement (~5 %) reste le pilier de la thèse, pas la croissance. | Pas de signal d'alerte fort (pas 2 années de commandes faibles, dividende maintenu), mais pas non plus un signal d'achat renforcé — position modérée toujours d'actualité, baseline à rafraîchir |
 
 ## 7. 📅 Agenda
 
-- **28/07/2026 — Résultats S1 2026** : prises de commandes, carnet, marges, guidance, Elogen
+- ~~**28/07/2026 — Résultats S1 2026**~~ ✅ publiés — voir ligne de suivi ci-dessus
 
 ---
 

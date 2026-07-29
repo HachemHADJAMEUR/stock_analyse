@@ -13,7 +13,7 @@
 | Ticker / ISIN | RMS.PA · FR0000052292 | Euronext Paris, CAC 40 |
 | Secteur | Luxe | Maroquinerie (~45 %), prêt-à-porter, soie, parfums, horlogerie |
 | Éligibilité | **PEA ✅** | |
-| Prix (17/07/2026) | **1 641,50 €** | |
+| Prix (29/07/2026) | **≈ 1 508,50 €** (−8,1 % vs baseline 1 641,50 €) | Chute de −11,6 % en séance le jour des résultats S1 (inquiétude Chine) |
 | Capitalisation | ≈ 171,9 Md€ | 2ᵉ capitalisation du luxe mondial |
 | PER TTM | ≈ 38× | **Bas de fourchette historique** (habituellement 45-55×) |
 | Rendement | ≈ 1,10 % | Dividende 18,00 € (AG du 17/04/2026) |
@@ -60,11 +60,11 @@
 | Date | Cours | Δ vs analyse | Événement / publication | Ce qui a changé | Impact thèse | Action |
 |---|---|---|---|---|---|---|
 | 18/07/2026 | 1 641,50 € | — | **Analyse initiale** (baseline) | — | Thèse posée : qualité maximale, valo en bas de fourchette | Construction progressive possible |
-| _à remplir_ | | | S1 2026 (29/07/2026) | | | |
+| 29/07/2026 | ≈ 1 508,50 € | **−8,1 %** | **Résultats S1 2026** | CA S1 8,2 Md€ (**+6 % tcc**, +2 % publié — impact devises défavorable > 360 M€). T2 en légère accélération (+7 % tcc vs T1). Marge opérationnelle courante **41,0 %** (résultat opérationnel 3,4 Md€), en légère hausse. Maroquinerie +10,2 %, Amériques et Japon en double digit. Résultats objectivement solides mais titre en **chute de −11,6 % en séance** (plus forte baisse journalière de la ligne) — le marché sanctionne l'absence de rebond confirmé en Chine, jugée être la principale faiblesse persistante du secteur luxe. | **Thèse fragilisée sur le point Chine, pas sur le business lui-même** : la marge à 41 % et la maroquinerie confirment la qualité maximale de la thèse initiale, mais le marché price désormais un risque Chine plus sévère que prévu — à surveiller au prochain trimestre. | Le titre passe sous la baseline (−8,1 %) après une chute violente et isolée — **fenêtre d'accumulation progressive qui s'ouvre**, cohérente avec le plan initial (construction progressive) ; pas encore le niveau de correction forte (−15/−20 %) qui déclencherait un renfort marqué |
 
 ## 7. 📅 Agenda
 
-- **29/07/2026 (9h, Paris) — Résultats S1 2026** : croissance tcc par zone, marge opérationnelle, commentaires Chine/devises
+- ~~**29/07/2026 (9h, Paris) — Résultats S1 2026**~~ ✅ publiés — voir ligne de suivi ci-dessus
 
 ---
 

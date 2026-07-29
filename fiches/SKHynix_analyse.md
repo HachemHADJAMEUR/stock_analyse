@@ -13,9 +13,9 @@
 | Ticker / ISIN | 000660 (KRX Séoul) · ADR **SKHY** (Nasdaq, récent) | Société coréenne 🇰🇷 |
 | Secteur | Mémoire / Stockage | DRAM, HBM, NAND |
 | Éligibilité | **PEA ❌** (hors UE) | CTO via l'ADR Nasdaq SKHY |
-| Prix (18/07/2026) | **1 842 000 KRW** · ADR ≈ 154,03 $ | |
-| Capitalisation | ≈ **878 Md$** | Entrée dans le top mondial grâce au supercycle |
-| PER TTM | ≈ 18× (sources divergentes selon référentiel ADR/KRX) | Plus sage que le trailing de Micron au même stade |
+| Prix (29/07/2026) | **≈ 1 401 000 KRW** (**−23,9 %** vs baseline 1 842 000 KRW du 19/07) | Chute du jour de publication (−9,6 %) malgré des résultats records — le marché avait pricé plus que le T2 livré |
+| Capitalisation | ≈ **878 Md$** (baseline, à rafraîchir au nouveau cours) | Entrée dans le top mondial grâce au supercycle |
+| PER TTM | ≈ 18× (baseline) — mécaniquement plus bas désormais (prix −24 %, résultat opérationnel +557 %) | Multiple à recalculer ; reste à confirmer que le repli est excessif vs les fondamentaux HBM4 |
 | Rendement | Faible (~1 % historique) | Priorité aux capex HBM |
 | ☪️ Charia | **✅** | Dette totale 14,5 Md$ ≈ 1,7 % capi (D/E 13 %) |
 
@@ -31,9 +31,9 @@
 
 | Business | Moat | Résilience | Croissance | Rentabilité | Valorisation | Risque global |
 |---|---|---|---|---|---|---|
-| 8 | 8 | **🔴4** | **10** | 9 | 6 | **🔴4** |
+| 8 | 8 | **🔴4** | **10** | 9 | 7 ↗ | **🔴4** |
 
-*Le « champion en titre » de la HBM vs Micron le « challenger » : score quasi identique (7,0 vs 6,6), mêmes forces, même talon d'Achille — la cyclicité mémoire. Le multiple (~18×) laisse un peu plus de marge que le prix de Micron.*
+*Le « champion en titre » de la HBM vs Micron le « challenger » : score quasi identique, mêmes forces, même talon d'Achille — la cyclicité mémoire. Mise à jour 29/07/2026 : Valorisation remonte légèrement — le titre a perdu 23,9 % vs baseline pendant que le résultat opérationnel bondissait de +557 %, ce qui rend le multiple structurellement moins cher qu'au 19/07, même si le marché signale par ce repli que les attentes étaient encore plus hautes.*
 
 ## 4. Risques
 
@@ -59,11 +59,11 @@
 | Date | Cours | Δ vs analyse | Événement / publication | Ce qui a changé | Impact thèse | Action |
 |---|---|---|---|---|---|---|
 | 19/07/2026 | 1 842 000 KRW | — | **Analyse initiale** (baseline) | — | Thèse posée : n°1 HBM (62 %), supercycle | Satellite mémoire, taille contenue |
-| _à remplir_ | | | T2 2026 (29/07/2026, 9h Séoul) | | | |
+| 29/07/2026 | ≈ 1 401 000 KRW | **−23,9 %** | **Résultats T2 2026** (publiés le 28/07, rattrapés dans ce check) | CA **79,32 Md KRW T (+257 % YoY, +51 % QoQ)**, résultat opérationnel **60,54 Md KRW T (+557 % YoY)**, marge opérationnelle record **76 %**. Résultat net 93,92 Md KRW T (×13+, dopé par 63,3 Md KRW T de plus-values d'investissement). **HBM4 entré en production de masse**, rendements déjà proches de HBM3E ; accords d'approvisionnement pluriannuels avec ~10 clients ; capex 2026 relevé vers le haut de fourchette ~40 Md KRW T. Malgré des résultats records en absolu, **le marché sanctionne un manque vs consensus** (attendu 84 Md KRW T de CA, 64 Md KRW T de résultat opérationnel) — titre −9,6 % le jour de la publication, −23,9 % vs la baseline du 19/07. | **Signal d'alerte à prendre au sérieux** : c'est le même schéma que le risque identifié dans la thèse Micron (pic de cycle mémoire) — même une croissance à trois chiffres ne suffit plus à satisfaire des attentes déjà très élevées. Le business (leadership HBM, HBM4 en production) reste solide, mais le titre a été pricé pour une perfection qu'il n'a pas totalement délivrée. | **Franchit le seuil d'alerte informel (−20 %)** défini pour les lignes spéculatives/cycliques — à traiter comme les autres lignes mémoire (Micron, WDC) : rester en position satellite taille contenue, pas de renfort avant confirmation que le repli est excessif vs les fondamentaux (HBM4, carnet 10 clients) |
 
 ## 7. 📅 Agenda
 
-- **29/07/2026 (9h Séoul) — Résultats T2 2026** : part et prix HBM, HBM4, capex, marges
+- ~~**29/07/2026 (9h Séoul) — Résultats T2 2026**~~ ✅ publiés (28/07) — voir ligne de suivi ci-dessus
 
 ---
 

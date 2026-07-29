@@ -59,11 +59,13 @@
 | Date | Cours | Δ vs analyse | Événement / publication | Ce qui a changé | Impact thèse | Action |
 |---|---|---|---|---|---|---|
 | 17/07/2026 | 176,46 € | — | **Analyse initiale** (baseline) | — | Thèse posée : fond de portefeuille défensif | Accumulation régulière possible |
-| _à remplir_ | | | S1 2026 (28/07/2026) | | | |
+| 28/07/2026 | ≈ 173,54 € | **−1,7 %** | **Résultats S1 2026** (avant bourse) | CA 13 828 M€ (+2,6 % comparable, accélération T2 à +3,5 % vs +1,9 % T1). ROC 2 893 M€ (+10,2 % hors change), marge opérationnelle 20,9 % (+110 pbs hors énergie/PPA) — effet de levier net supérieur à la croissance des ventes. Résultat net récurrent 1 923 M€ (+9,9 % hors change). Mais **dette nette bondit à 13,9 Md€** (vs 8,4 Md€ fin S1 2025), ratio dette/fonds propres 45,1 % (vs 31,2 % fin 2025) — financement de l'acquisition DIG Airgas (Corée du Sud, ~3 Md€, finalisée mi-janvier) + 2,2 Md€ de dividendes versés en mai. Investissements décidés record 2,9 Md€ (+27 %), dont > 1 Md€ en Électronique (+46 % vs tout 2025) tiré par SK hynix (HBM/IA) — carnet de projets en cours record à 6,0 Md€. Guidance 2026 confirmée (+100 pbs marge hors énergie, croissance résultat net récurrent à change constant). Titre en repli de -2,05 % en séance malgré des résultats solides — le marché semble sanctionner la hausse rapide du levier financier plutôt que la performance opérationnelle. | **Thèse intacte, renforcée même** : la marge et le cash-flow (CAF +7,9 % hors change) confirment l'« amélioration continue de la performance ». La dette plus élevée est un choix stratégique (acquisition + capex électronique) assumé et financé (émission obligataire CHF 640 M à <1 %), pas un signal d'alerte fondamental. | Accumulation régulière inchangée ; surveiller le désendettement au S2 et le Capital Markets Day du 05/10/2026 |
 
 ## 7. 📅 Agenda
 
-- **28/07/2026 — Résultats S1 2026** : croissance comparable, marge opérationnelle, commentaires hydrogène/électronique
+- ~~**28/07/2026 — Résultats S1 2026**~~ ✅ publiés — voir ligne de suivi ci-dessus
+- **05/10/2026 — Capital Markets Day** : nouvelle stratégie moyen terme
+- **29/10/2026 — CA T3 2026**
 
 ---
 

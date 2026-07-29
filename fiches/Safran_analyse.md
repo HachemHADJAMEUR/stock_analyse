@@ -61,11 +61,11 @@
 | Date | Cours | Δ vs analyse | Événement / publication | Ce qui a changé | Impact thèse | Action |
 |---|---|---|---|---|---|---|
 | 18/07/2026 | 329,50 € | — | **Analyse initiale** (baseline) | — | Thèse posée : duopole moteurs, rente MRO montante | ⚠️ Valider la question défense d'abord |
-| _à remplir_ | | | S1 2026 (28/07/2026) | | | |
+| 28/07/2026 | 343,00 € | **+4,1 %** | **Résultats S1 2026 — publication record** | CA ajusté ≈ 17,5 Md€ (**+19 % en comparable**, T2 +17,1 %) porté par les services moteurs civils (+40,4 %) et pièces de rechange (+27,9 %) — la rente MRO monte en puissance plus vite que prévu. ROC ajusté ≈ 3,24 Md€ (**+27-29 %**), marge opérationnelle **18,4 %** (vs 17 % un an plus tôt), marge Propulsion 24,5 %. Résultat net 1,92 Md€ (+21 %), BPA 4,63 € (vs 3,80 €). **FCF 2,6 Md€ au S1, +28 % au-dessus du consensus.** Safran **relève toute sa guidance 2026** : CA ≈ +15 % (vs +12-15 %), ROC 6,4-6,5 Md€ (vs 6,1-6,2), FCF 4,7-4,9 Md€ (vs 4,4-4,6) ; livraisons LEAP guidées +16-19 %, pièces de rechange ≈ +25 %, services ≈ +25 %. Titre **+2,9 % en séance**, accueil très positif des analystes ("plus ambitieux que ce qu'espérait le marché"). *Sources : agrégation Boursorama/TradingSat/BFM Bourse — le communiqué officiel safran-group.com était inaccessible au moment du check (403), à recouper si besoin.* | **Thèse largement confirmée, voire dépassée** : le momentum LEAP + rente MRO se matérialise plus vite que la guidance initiale ne le suggérait. Le seul point toujours en suspens reste **charia** (part défense ~15-20 % du CA), pas la performance opérationnelle. | Cœur de portefeuille industriel toujours valide — **la décision charia reste le seul bloqueur avant toute position**, indépendamment de l'excellente publication |
 
 ## 7. 📅 Agenda
 
-- **28/07/2026 — Résultats S1 2026** : livraisons LEAP, services civils, marge ROC, FCF, guidance +12-15 %
+- ~~**28/07/2026 — Résultats S1 2026**~~ ✅ publiés, guidance 2026 relevée — voir ligne de suivi ci-dessus
 
 ---
 

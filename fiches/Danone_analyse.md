@@ -13,7 +13,7 @@
 | Ticker / ISIN | BN.PA · FR0000120644 | Euronext Paris, CAC 40 |
 | Secteur | Consommation / Alimentaire | Défensif par excellence |
 | Éligibilité | **PEA ✅** | |
-| Prix (18/07/2026) | **72,18 €** | |
+| Prix (29/07/2026) | **70,58 €** (−2,2 % vs baseline 72,18 €) | Repli malgré un T2 au-dessus des attentes — marché focalisé sur le ralentissement Chine |
 | Capitalisation | ≈ 46,3 Md€ | |
 | PER | ≈ 16,7× (2026e) · 25,6× TTM | Valorisation raisonnable pour du défensif |
 | Rendement | **≈ 3,1 %** | Dividende 2,25 € (+4,7 %) |
@@ -58,11 +58,11 @@
 | Date | Cours | Δ vs analyse | Événement / publication | Ce qui a changé | Impact thèse | Action |
 |---|---|---|---|---|---|---|
 | 18/07/2026 | 72,18 € | — | **Analyse initiale** (baseline) | — | Thèse posée : défensif rendement, volumes positifs | Accumulation tranquille |
-| _à remplir_ | | | S1 2026 (29/07/2026, 7h30) | | | |
+| 29/07/2026 | 70,58 € | **−2,2 %** | **Résultats S1 2026** | CA S1 13,936 Md€ (**+3,5 % comparable**). T2 à 7,22 Md€, **+4,2 % comparable, au-dessus du consensus (+3,7 %)** — mix volume +1,9 %, prix +2,3 %. Marge opérationnelle courante 13,3 % (vs 13,2 %). Guidance 2026 **confirmée** (CA +3-5 % comparable, croissance du résultat opérationnel > CA). Point noir : ralentissement net en **Chine (+3,6 % comparable vs +10,3 % au T1, sous l'estimation Jefferies +7,1 %)** et yaourts US en sous-performance. Titre en repli de −2,3 % à −4,3 % en séance malgré un T2 supérieur aux attentes. | **Thèse globalement intacte** (défensif, volumes positifs, guidance confirmée) mais le ralentissement Chine est un signal à surveiller — ce n'est pas encore une cassure de thèse (le cœur défensif tient : marge stable, guidance confirmée). | Repli limité (−2,2 % vs baseline), cohérent avec un profil défensif — accumulation tranquille reste le plan, pas de signal de renfort exceptionnel |
 
 ## 7. 📅 Agenda
 
-- **29/07/2026 (7h30) — Résultats S1 2026** : LFL (volumes/prix), marge, protéines Amérique du Nord, guidance
+- ~~**29/07/2026 (7h30) — Résultats S1 2026**~~ ✅ publiés — voir ligne de suivi ci-dessus
 
 ---
 

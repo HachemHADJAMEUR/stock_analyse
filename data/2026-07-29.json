@@ -1,0 +1,122 @@
+{
+  "snapshotDate": "2026-07-29",
+  "note": "Check événementiel journée S1/T2 2026 : L'Oréal, Hermès, Danone (résultats publiés le matin, cours lus en séance via Boursorama/WebSearch). SK Hynix (résultats T2 publiés le 28/07 9h Séoul, non couverts la veille — rattrapés ici). Microsoft et Qualcomm publient après la clôture US ce soir (29/07) — résultats non encore disponibles au moment du check, à traiter au prochain point (30/07).",
+  "companies": [
+    {
+      "name": "L'Oréal",
+      "price": 383.50,
+      "priceApprox": true,
+      "priceDate": "2026-07-29 (intraday, séance en cours)",
+      "previousClose": 382.90,
+      "deltaPctSeance": 0.16,
+      "baselinePrice": 379.65,
+      "baselineDate": "2026-07-18",
+      "deltaPctVsBaseline": 1.01,
+      "confidence": "medium",
+      "publication": {
+        "type": "Résultats S1 2026 (publiés le 29/07/2026)",
+        "revenueS1": 23800,
+        "revenueGrowthPctReported": 5.8,
+        "revenueGrowthPctComparable": 6.8,
+        "operatingProfit": 5060,
+        "operatingProfitGrowthPct": 6.8,
+        "operatingMarginPct": 21.3,
+        "operatingMarginChangeBpsYoY": 20,
+        "operatingMarginNote": "Marge d'exploitation record",
+        "netIncomeGroupShare": 3550,
+        "netIncomeGroupSharePriorYear": 3370,
+        "note": "Accélération des ventes au T2, résultats au-dessus des attentes. Réaction en séance modeste (+0,16%) après une ouverture plus volatile (378,80-388,60 €) — le marché semble déjà avoir intégré la bonne nouvelle après le pré-announcement/consensus.",
+        "nextEvent": "à confirmer — prochain point T3 2026"
+      }
+    },
+    {
+      "name": "Hermès",
+      "price": 1508.50,
+      "priceApprox": true,
+      "priceDate": "2026-07-29 (intraday, séance en cours)",
+      "deltaPctSeance": -11.6,
+      "baselinePrice": 1641.50,
+      "baselineDate": "2026-07-18",
+      "deltaPctVsBaseline": -8.10,
+      "confidence": "medium",
+      "publication": {
+        "type": "Résultats S1 2026 (publiés le 29/07/2026)",
+        "revenueS1": 8200,
+        "revenueGrowthPctConstantFx": 6,
+        "revenueGrowthPctReported": 2,
+        "revenueQ2": 4100,
+        "revenueGrowthPctQ2ConstantFx": 7,
+        "operatingProfit": 3400,
+        "operatingMarginPct": 41.0,
+        "leatherGoodsGrowthPct": 10.2,
+        "fxImpactMnEur": -360,
+        "note": "Résultats solides (marge 41%, cuir +10,2%, Amériques/Japon en double digit) mais le titre chute fortement en séance (-11,6%) — le marché sanctionne l'absence de rebond confirmé en Chine, perçue comme la principale faiblesse du secteur luxe. Plus forte baisse journalière de la ligne à ce jour.",
+        "nextEvent": "à confirmer — prochain point T3 2026"
+      }
+    },
+    {
+      "name": "Danone",
+      "price": 70.58,
+      "priceApprox": true,
+      "priceDate": "2026-07-29 (intraday, séance en cours)",
+      "previousClose": 72.24,
+      "deltaPctSeance": -2.30,
+      "baselinePrice": 72.18,
+      "baselineDate": "2026-07-18",
+      "deltaPctVsBaseline": -2.22,
+      "confidence": "medium",
+      "publication": {
+        "type": "Résultats S1 2026 (publiés le 29/07/2026, 7h30)",
+        "revenueS1": 13936,
+        "revenueGrowthPctComparable": 3.5,
+        "revenueQ2": 7220,
+        "revenueGrowthPctQ2Comparable": 4.2,
+        "revenueGrowthPctQ2ConsensusExpected": 3.7,
+        "volumeMixContributionPct": 1.9,
+        "priceContributionPct": 2.3,
+        "operatingIncome": 1850,
+        "operatingMarginPct": 13.3,
+        "operatingMarginPriorYearPct": 13.2,
+        "chinaGrowthPctComparable": 3.6,
+        "chinaGrowthPctQ1Comparable": 10.3,
+        "chinaVsJefferiesEstimatePct": 7.1,
+        "guidance2026Confirmed": {
+          "revenueGrowthPct": "3-5% comparable",
+          "note": "Croissance du résultat opérationnel courant attendue supérieure à celle du CA"
+        },
+        "note": "T2 au-dessus des attentes (+4,2% vs +3,7% consensus) mais le titre plonge (-2,3% à -4,3% en cours de séance) — le marché se concentre sur le net ralentissement en Chine (+3,6% vs +10,3% au T1, sous l'estimation Jefferies de +7,1%) et une sous-performance des yaourts aux États-Unis.",
+        "nextEvent": "à confirmer — prochain point T3 2026"
+      }
+    },
+    {
+      "name": "SK Hynix",
+      "price": 1401000,
+      "priceApprox": true,
+      "priceDate": "2026-07-29 (après la publication du 28/07, 9h Séoul)",
+      "previousClose": 1550000,
+      "deltaPctSeance": -9.6,
+      "baselinePrice": 1842000,
+      "baselineDate": "2026-07-19",
+      "deltaPctVsBaseline": -23.94,
+      "confidence": "medium",
+      "publication": {
+        "type": "Résultats T2 2026 (publiés le 28/07/2026, 9h Séoul — rattrapé dans ce check du 29/07)",
+        "revenueKrwBn": 79320,
+        "revenueGrowthPctYoY": 257,
+        "revenueGrowthPctQoQ": 51,
+        "operatingProfitKrwBn": 60540,
+        "operatingProfitGrowthPctYoY": 557,
+        "operatingMarginPct": 76,
+        "netProfitKrwBn": 93920,
+        "netProfitGrowthPctYoY": "×13+",
+        "investmentGainsKrwBn": 63300,
+        "hbm4MassProduction": true,
+        "hbm4YieldsNote": "Approchent déjà le niveau de maturité de HBM3E",
+        "capexGuidanceRevisedKrwTn": "haut de fourchette ~40",
+        "multiyearSupplyAgreements": "~10 clients",
+        "note": "Résultats record en absolu (marge opérationnelle 76%, CA x2,6 sur un an) mais **ratés vs consensus** (attendu : 84 000 Md KRW de CA, 64 000 Md KRW de résultat opérationnel) — le titre chute de -9,6% le jour de la publication, -23,9% vs la baseline du 19/07. Signal à surveiller de près : le marché price déjà une trajectoire de croissance/marge que même des résultats en hausse de +557% ne suffisent plus à satisfaire — risque de sommet de cycle mémoire évoqué dans la thèse initiale (cf. Micron).",
+        "nextEvent": "à confirmer — prochain point T3 2026"
+      }
+    }
+  ]
+}
