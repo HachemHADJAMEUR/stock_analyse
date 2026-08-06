@@ -31,9 +31,9 @@
 
 | Business | Moat | Résilience | Croissance | Rentabilité | Valorisation | Risque global |
 |---|---|---|---|---|---|---|
-| 7 | 7 | **🔴4** | **10** | 9 | 5 | **🔴4** |
+| 7 | 7 | 5 ↗ | **10** | 9 | 5 | 5 ↗ |
 
-*La croissance la plus explosive du tableau ET l'un des profils les plus dangereux : acheter un cyclique à marges record est historiquement le pire timing. La thèse n'est valable que si la structure HBM (contrats, rareté) a vraiment changé la nature du cycle.*
+*La croissance la plus explosive du tableau ET l'un des profils les plus dangereux : acheter un cyclique à marges record est historiquement le pire timing. La thèse n'est valable que si la structure HBM (contrats, rareté) a vraiment changé la nature du cycle. Mise à jour 31/07/2026 : Résilience remonte légèrement — l'alerte pénurie mémoire de Samsung (jusqu'en 2028) est un signal externe qui corrobore la thèse de rareté structurelle, pas juste un narratif Micron.*
 
 ## 4. Risques
 
@@ -60,6 +60,7 @@
 | Date | Cours | Δ vs analyse | Événement / publication | Ce qui a changé | Impact thèse | Action |
 |---|---|---|---|---|---|---|
 | 19/07/2026 | 853,20 $ | — | **Analyse initiale** (baseline, après le T3 FY26 record du 24/06) | — | Thèse posée : jambe HBM de l'IA, pic de cycle assumé | Taille réduite, entrée progressive |
+| 30/07/2026 | 851,56 $ | ≈ stable | **Rallye sectoriel mémoire** (pas une publication Micron) | Titre **+15 % dans la séance** avec tout le secteur mémoire (SK Hynix, Western Digital, SanDisk, Seagate) après que **Samsung a averti d'une pénurie mondiale de puces mémoire s'étendant jusqu'en 2028** et publié un CA puces ×257 %. Contexte : rebond du Philadelphia Semiconductor Index (+8,2 % à Wall Street). | Renforce la thèse « capacité HBM épuisée jusqu'à fin 2026 » — un concurrent (Samsung) confirme publiquement la tension d'offre, ce qui valide indirectement le narratif de Micron sans attendre ses propres résultats. | Aucun changement d'action : rester en position satellite taille réduite ; le rallye ne change pas le calendrier (prochain vrai test : Q4 FY26 le 29/09) |
 | _à remplir_ | | | Q4 FY2026 (29/09/2026) | | | |
 
 ## 7. 📅 Agenda

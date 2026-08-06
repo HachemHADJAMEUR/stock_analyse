@@ -58,12 +58,16 @@
 |---|---|---|---|---|---|---|
 | 17/07/2026 | ~~139,60 €~~ | — | **Analyse initiale** (baseline erronée) | — | Thèse posée : rendement + concessions pas chères | ☪️ Vérifier conformité charia d'abord |
 | 19/07/2026 | **117,95 €** (nouvelle baseline) | — | **☪️ Charia VALIDÉE par l'utilisateur (screener)** + correction du cours (~118-119 € réels) | À ~118 € : PER ≈ 10-11×, rendement > 5 % — encore moins chère que prévu | Thèse renforcée, dernier bloqueur levé | 🟢 Renfort possible ; S1 fin juil. à suivre |
-| _à remplir_ | | | S1 2026 (fin juillet 2026) | | | |
+| 30/07/2026 | ≈ 124,20 € (**+5 % en séance**, confirmé par l'utilisateur) | **+5 %** vs 118,30 € (29/07) | **S1 2026 publié — communiqué officiel lu intégralement** (« Excellente performance économique ») | CA **35,6 Md€ (+2,1 %, +1,3 % organique)**, **accélération au T2 (+4,2 % vs −0,3 % au T1)**. ROPA **4,4 Md€ (+5,4 %)**, marge **12,3 % (vs 11,9 %)**, EBITDA +4,5 % à 6,4 Md€. Résultat net part groupe **2,1 Md€ (+9,6 %)**, résultat net par action **+11 % à 3,70 €** (rachats d'actions). FCF **264 M€ (+218 % vs 46 M€)**. **Prises de commandes +8 % (34,4 Md€)** et **carnet de commandes record +8 % (76,8 Md€)**. **Acompte dividende 2026 relevé à 1,10 €/action** (vs 1,05 € en 2025, +4,8 %). Rachats d'actions 1,0 Md€ au S1. Par métier : Services à l'énergie +6,8 % (14,6 Md€, marges en hausse) ; Concessions +1,5 % (aéroports +5,3 % comparable malgré Moyen-Orient/tensions Chine-Japon, mais **trafic autoroutes françaises −2,9 %** — hausse carburant + canicules) ; Construction −1,3 % (cycle électoral France, marges stables). Dette nette **22,4 Md€** (−0,9 Md€ sur un an, +3,4 Md€ vs fin 2025 — dividende + rachats), notations crédit confirmées (S&P A-, Moody's A3). **Perspectives 2026 confirmées** (pas relevées), avec nuance : guidance trafic autoroutes légèrement dégradée (repli attendu vs croissance espérée avant) et trafic aéroports vu stable (vs croissance avant). Nouveau DAF : Thierry Mirville (remplace Christian Labeyrie, retraite fin 2026). Pipeline M&A actif : Safeway Concessions en Inde (9 autoroutes à péage, ~700 km), nouvelle concession A154-A120 en France (97 km, 35 ans, signature attendue T3), OPA sur All for One en Allemagne (infrastructures digitales, 500 M€ de CA). Data centers : ~900 M€ de prises de commandes au S1, carnet >1,2 Md€. | Résultats solides mais **guidance confirmée, pas relevée** (contrairement à Sanofi/Schneider) — le +5 % semble surtout récompenser le carnet record, la hausse du dividende et le début de matérialisation du pipeline data centers/M&A, plutôt qu'un beat organique majeur. Le trafic autoroutier français en repli est un point de vigilance à surveiller. | 🟢 Thèse confirmée et validée par le marché — se rapproche du PRU réel (127,50 €) |
 
 ## 7. 📅 Agenda
 
-- **Fin juillet 2026 — Résultats S1 2026** (date exacte à confirmer, historiquement ~31/07) : trafic, carnet énergie, cash-flow
+- ✅ **30/07/2026 — Résultats S1 2026 publiés** : CA +2,1 % (accélération T2), ROPA +5,4 %, carnet de commandes record, dividende relevé, **perspectives 2026 confirmées** (pas relevées)
+- **27/08/2026** — Trafics juillet (Autoroutes/Airports)
+- **13/10/2026** — Détachement coupon acompte dividende (1,10 €)
+- **15/10/2026** — Paiement acompte dividende
+- **22/10/2026** — Information trimestrielle T3 2026
 
 ---
 
-*Analyse du 17/07/2026 : sources Boursorama, vinci.com, Zonebourse, revenusetdividendes. Ne constitue pas un conseil en investissement.*
+*Analyse du 17/07/2026 : sources Boursorama, vinci.com, Zonebourse, revenusetdividendes. Check-in du 30/07/2026 : communiqué officiel VINCI (`data/CP VINCI S1 2026 FR_0.pdf`). Ne constitue pas un conseil en investissement.*

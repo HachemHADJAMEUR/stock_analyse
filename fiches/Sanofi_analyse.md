@@ -60,11 +60,12 @@
 | Date | Cours | Δ vs analyse | Événement / publication | Ce qui a changé | Impact thèse | Action |
 |---|---|---|---|---|---|---|
 | 18/07/2026 | 75,49 € | — | **Analyse initiale** (baseline) | — | Thèse posée : value/rendement pharma, PER ~10×, 5,4 % | Accumulation possible sous 80 € |
-| _à remplir_ | | | Q2 2026 (30/07/2026) | | | |
+| 30/07/2026 | ≈ 73,03 € (**−2 % en séance**, confirmé par l'utilisateur — corrige les lectures web contradictoires) | **−2 %** vs 74,52 € (29/07) | **Q2 2026 publié** | Ventes **+17,8 %**, BPA activité **+33,3 % à tcc** (2,09 €). **Dupixent franchit 5 Md€/trimestre pour la 1ʳᵉ fois** (+37,6 %, 5,2 Md€). Lancements pharma +48,3 % (1,3 Md€, Ayvakit/ALTUVIIIO/Sarclisa). **Guidance 2026 relevée** : ventes ~+10 %, BPA activité un peu plus vite que les ventes. | Net beat sur le papier, mais le marché **vend la nouvelle (−2 %)** malgré la guidance relevée — à surveiller si c'est juste du "sell the news" ou si quelque chose inquiète (H2, patent cliff 2031, marge) | 🟡 Fondamentaux solides, réaction de marché décevante — accumulation possible à prix encore plus attractif |
 
 ## 7. 📅 Agenda
 
-- **30/07/2026 — Résultats Q2 2026** : Dupixent, vaccins, marge, guidance BPA 2026, nouvelles du pipeline
+- ✅ **30/07/2026 — Résultats Q2 2026 publiés** : Dupixent +37,6 % (>5 Md€/trim.), lancements +48,3 %, guidance 2026 relevée
+- Prochain RDV : Q3 2026 (à confirmer)
 
 ---
 
